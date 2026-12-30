@@ -1,0 +1,8025 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dce9f9">
+<title>凛冬生日贺卡</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+  --ink:#52618b;
+  --ease:cubic-bezier(.22,.74,.24,1);
+  --spring:cubic-bezier(.22,1.28,.35,1);
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+
+body{
+  background:#dce9f9;
+  color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei",
+    "Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  user-select:none;
+}
+
+button,input{
+  font:inherit;
+}
+
+button{
+  padding:0;
+  border:0;
+  background:none;
+  color:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+  appearance:none;
+  -webkit-appearance:none;
+}
+
+button:disabled{cursor:default}
+
+button:focus{outline:none}
+
+button:focus-visible{
+  outline:2px solid #a0b4db;
+  outline-offset:4px;
+}
+
+svg{display:block}
+
+svg [tabindex]:focus,
+svg [tabindex]:focus-visible,
+.hot:focus,
+.hot:focus-visible,
+#rabbitBtn:focus,
+#rabbitBtn:focus-visible,
+#earTips:focus,
+#earTips:focus-visible,
+#runGift:focus,
+#runGift:focus-visible,
+#eggButton:focus,
+#eggButton:focus-visible{
+  outline:none!important;
+  box-shadow:none!important;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+#stock{
+  position:absolute;
+  width:0;
+  height:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+#app{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.scene{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+/* ==============================
+   三个场景的背景
+============================== */
+
+#envelopeScene{
+  background:
+    radial-gradient(ellipse at 51% 40%,
+      #fbfdff 0%,#eaf6ff 28%,transparent 70%),
+    radial-gradient(ellipse at 10% 83%,
+      #b4d6ef 0%,transparent 50%),
+    linear-gradient(145deg,#cbe5f7,#a9c9e8);
+}
+
+#cardScene{
+  background:
+    radial-gradient(ellipse at 49% 39%,
+      #f3f9ff 0%,transparent 65%),
+    linear-gradient(150deg,#dcebf9,#c9dff3 55%,#dae7f7);
+}
+
+#cakeScene{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  background:
+    radial-gradient(ellipse at 49% 40%,
+      #fefcff 0%,
+      #f3f1fc 24%,
+      #e3e1f8 48%,
+      #d2d6f3 72%,
+      #c0c9ed 100%);
+}
+
+#cakeScene::before{
+  content:"";
+  position:absolute;
+  inset:-25%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    repeating-conic-gradient(
+      from -12deg at 50% 46%,
+      #ffffff22 0deg,
+      #ffffff09 6deg,
+      transparent 9deg,
+      transparent 19deg
+    );
+}
+
+#cakeScene::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 8% 34%,
+      #d8f1ffb0,transparent 32%),
+    radial-gradient(ellipse at 91% 61%,
+      #ffdeed8f,transparent 34%),
+    radial-gradient(ellipse at 40% 85%,
+      #ebe6ff90,transparent 36%),
+    radial-gradient(ellipse at 79% 14%,
+      #fff3dc65,transparent 26%);
+}
+
+.dust{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.dust i{
+  position:absolute;
+  display:block;
+  border-radius:50%;
+}
+
+.dust i.star{
+  border-radius:0;
+  clip-path:polygon(
+    50% 0%,59% 41%,100% 50%,59% 59%,
+    50% 100%,41% 59%,0% 50%,41% 41%
+  );
+}
+
+.tw{
+  animation:twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle{
+  0%,100%{
+    opacity:.28;
+    transform:scale(.78);
+  }
+  50%{
+    opacity:1;
+    transform:scale(1.14);
+  }
+}
+
+/* ==============================
+   音乐开关
+============================== */
+
+#musicBtn{
+  position:absolute;
+  z-index:50;
+  top:calc(17px + env(safe-area-inset-top));
+  right:calc(19px + env(safe-area-inset-right));
+  display:grid;
+  place-items:center;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#fff,#efeffbef);
+  border:1px solid white;
+  box-shadow:
+    0 5px 15px #5b65912a,
+    inset 0 -3px 5px #b6b4e030;
+  transition:transform .25s var(--ease);
+}
+
+#musicBtn:active{
+  transform:scale(.89);
+}
+
+#musicBtn svg{
+  width:24px;
+  height:24px;
+}
+
+#musicBtn .slash{opacity:0}
+#musicBtn.muted .slash{opacity:1}
+
+/* ==============================
+   冰蓝信封
+============================== */
+
+.introWrap{
+  position:relative;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(17px,3.3vh,34px);
+  transform:translateY(-1.8vh);
+}
+
+#sealHit{
+  position:relative;
+  display:block;
+  width:min(88vw,590px,91vh);
+  width:min(88vw,590px,91dvh);
+  aspect-ratio:600/400;
+  overflow:visible;
+}
+
+#envWrap{
+  display:block;
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:4%;
+  isolation:isolate;
+  box-shadow:
+    0 29px 55px #315b8036,
+    0 9px 14px #365d8025;
+}
+
+.envPart{
+  position:absolute;
+  top:0;
+  left:0;
+  display:block;
+  width:100%;
+  height:auto;
+  pointer-events:none;
+}
+
+#envBase{z-index:0}
+#envLetter{z-index:2}
+#envPocket{z-index:3}
+
+#envFlap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  display:block;
+  transform-origin:50% 0%;
+  transform:perspective(1450px) rotateX(0deg);
+  backface-visibility:visible;
+  z-index:4;
+  pointer-events:none;
+  will-change:transform;
+}
+
+#envFlap svg{
+  width:100%;
+  height:auto;
+}
+
+#sealArt{
+  z-index:5;
+  transform-origin:50% 52%;
+}
+
+.hintPill{
+  min-height:43px;
+  max-width:95vw;
+  padding:11px 23px;
+  border-radius:50px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(145deg,#fffffff5,#eaf6fff2);
+  border:1px solid white;
+  color:#456f93;
+  box-shadow:
+    0 7px 17px #47769e20,
+    inset 0 0 0 3px #cce6f755;
+  font-size:clamp(12px,3.5vw,16px);
+  font-weight:600;
+  letter-spacing:.8px;
+  white-space:nowrap;
+  transition:transform .22s var(--ease);
+}
+
+.hintPill:active{
+  transform:scale(.96);
+}
+
+.hintPill span{
+  color:#8cb6da;
+}
+
+/* ==============================
+   简约雪花长贺卡
+============================== */
+
+#cardBackdrop{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+#cardButton{
+  position:relative;
+  display:block;
+  width:min(85vw,48vh,420px);
+  width:min(85vw,48dvh,420px);
+  aspect-ratio:520/760;
+  border-radius:8px;
+  background:#f9fcff;
+  box-shadow:
+    0 29px 55px #3d60863b,
+    0 10px 20px #3d608625,
+    0 2px 5px #3d608619;
+  overflow:hidden;
+}
+
+#cardButton svg{
+  width:100%;
+  height:100%;
+}
+
+.cardChinese{
+  font-family:"Songti SC","STSong","SimSun",serif;
+  font-size:32px;
+  font-weight:400;
+  fill:#4e718e;
+  letter-spacing:4px;
+}
+
+.cardEnglish{
+  font-family:Georgia,"Times New Roman",serif;
+  fill:#8aafcf;
+  font-size:23px;
+  letter-spacing:3px;
+}
+
+.cardSub{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:18px;
+  letter-spacing:1.9px;
+  fill:#9bb8d1;
+}
+
+/* ==============================
+   蛋糕场景背景装饰
+============================== */
+
+#bunting{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:clamp(65px,17vh,165px);
+  z-index:2;
+  pointer-events:none;
+}
+
+#musicStaff{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  pointer-events:none;
+  opacity:.87;
+}
+
+/* ==============================
+   彩蛋计数及新增互助提示
+============================== */
+
+#huntHead{
+  position:relative;
+  flex:0 0 auto;
+  z-index:10;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin-top:max(
+    9.4vh,
+    calc(45px + env(safe-area-inset-top))
+  );
+  pointer-events:none;
+}
+
+#eggHuntTitle{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:11px 22px;
+  min-height:42px;
+  max-width:95vw;
+  border-radius:40px;
+  background:linear-gradient(155deg,#fffffff7,#f2f0fcf7);
+  border:1px solid white;
+  box-shadow:
+    0 6px 19px #5c5f9629,
+    inset 0 0 0 3px #dcd8f253;
+  color:#505e8e;
+  font-size:clamp(12px,3.55vw,17px);
+  font-weight:600;
+  white-space:nowrap;
+  letter-spacing:.4px;
+  pointer-events:auto;
+}
+
+.huntStar{
+  color:#9da7d3;
+}
+
+#eggHuntTitle.completed .huntStar{
+  display:none;
+}
+
+#eggHuntTitle.completed{
+  background:linear-gradient(140deg,#fff,#f8effa,#eeeaff);
+}
+
+#eggHuntCount{
+  display:inline-block;
+}
+
+/* 群友互助提示 */
+
+#huntAdvice{
+  position:relative;
+  display:block;
+  width:94%;
+  max-width:950px;
+  padding:0 8px;
+  margin:0;
+  color:#667199;
+  font-size:clamp(12px,1.65vmin,14px);
+  line-height:1.75;
+  letter-spacing:.45px;
+  font-weight:500;
+  text-align:center;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  text-shadow:
+    0 1px 0 #ffffff,
+    0 1px 5px #ffffffc9;
+  pointer-events:none;
+}
+
+#huntAdvice .faceText{
+  white-space:nowrap;
+  color:#6875a3;
+}
+
+/* 独立蛋糕活动区域，避免新增提示遮住蛋糕 */
+
+#gameField{
+  position:relative;
+  flex:1 1 0;
+  width:100%;
+  min-height:0;
+  z-index:5;
+  pointer-events:none;
+}
+
+#cakeStage{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:min(100vw,75vh);
+  width:min(100vw,75dvh);
+  aspect-ratio:800/780;
+  transform:translate3d(-50%,-50%,0);
+  pointer-events:none;
+}
+
+#cakeSvg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+
+#cakeSvg .hot{
+  cursor:pointer;
+  touch-action:manipulation;
+  pointer-events:auto;
+}
+
+#cakeSvg .visual{
+  pointer-events:none;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+
+#cakeSvg .zone{
+  fill:transparent;
+  pointer-events:all;
+}
+
+#cakeHint{
+  position:relative;
+  flex:0 0 auto;
+  z-index:8;
+  margin-bottom:max(
+    3.2vh,
+    calc(12px + env(safe-area-inset-bottom))
+  );
+  padding:9px 18px;
+  color:#59658e;
+  background:#faf8ffdc;
+  border:1px solid #fff;
+  border-radius:32px;
+  font-size:clamp(11px,3.1vw,14px);
+  letter-spacing:.5px;
+  white-space:nowrap;
+  pointer-events:none;
+  box-shadow:0 5px 15px #5d67971a;
+}
+
+#catBubble{
+  position:absolute;
+  left:3%;
+  top:67%;
+  z-index:8;
+  min-width:20%;
+  max-width:52%;
+  padding:10px 15px;
+  border-radius:21px;
+  color:#52618e;
+  background:#fbfafffa;
+  border:1px solid #fff;
+  box-shadow:0 6px 18px #535f922b;
+  font-size:clamp(12px,3vw,17px);
+  text-align:center;
+  font-weight:600;
+  pointer-events:none;
+}
+
+#catAngry{opacity:0}
+#catGroup.angry #catAngry{opacity:1}
+#catGroup.angry #catEyes{opacity:0}
+
+#blowMessage{
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  z-index:18;
+  color:#505c8b;
+  padding:13px 25px;
+  font-size:clamp(14px,4vw,19px);
+  font-weight:600;
+  background:#fbfafff5;
+  border:1px solid white;
+  border-radius:40px;
+  box-shadow:0 7px 19px #5c639829;
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+#cakeScene.wishing #eggHuntTitle,
+#cakeScene.wishing #huntAdvice,
+#cakeScene.wishing #cakeHint{
+  visibility:hidden;
+}
+
+/* ==============================
+   蜡烛
+============================== */
+
+.flame,.fire{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+}
+
+.flame{
+  animation:flameDance 1.18s ease-in-out infinite;
+}
+
+.flameGlow{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:glowDance 1.8s ease-in-out infinite;
+}
+
+.candle.off .live{
+  opacity:0;
+  visibility:hidden;
+}
+
+.candle.off .flame,
+.candle.off .flameGlow{
+  animation-play-state:paused;
+}
+
+@keyframes flameDance{
+  0%,100%{transform:rotate(-3deg) scale(1,.97)}
+  36%{transform:rotate(4deg) scale(.95,1.06)}
+  70%{transform:rotate(-2deg) scale(1.04,.96)}
+}
+
+@keyframes glowDance{
+  0%,100%{opacity:.55;transform:scale(.95)}
+  50%{opacity:.89;transform:scale(1.08)}
+}
+
+.smoke,.wind{
+  opacity:0;
+  pointer-events:none;
+}
+
+.smoke{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+}
+
+.candle.off .smoke{
+  animation:smokeRise 2.1s ease-out forwards;
+}
+
+@keyframes smokeRise{
+  0%{
+    opacity:0;
+    transform:translate(0,7px) scale(.35);
+  }
+  22%{
+    opacity:.92;
+    transform:translate(3px,-3px) scale(.7);
+  }
+  64%{
+    opacity:.62;
+    transform:translate(12px,-27px) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:translate(23px,-55px) scale(1.32);
+  }
+}
+
+/* ==============================
+   礼物盒打开动画
+============================== */
+
+.boxLid{
+  transform-box:fill-box;
+  transform-origin:50% 90%;
+  transform:translate(0,0) rotate(0deg);
+  transition:transform .58s cubic-bezier(.23,1.24,.32,1);
+}
+
+.boxInside{
+  opacity:0;
+  transition:opacity .22s ease;
+}
+
+.box.opened .boxInside{
+  opacity:1;
+}
+
+.box.opened .boxLid{
+  transform:translate(-7px,-32px) rotate(-19deg);
+}
+
+.box.opened .boxShadowLine{
+  opacity:0;
+}
+
+.boxRibbonTail{
+  transform-box:fill-box;
+  transform-origin:center bottom;
+  opacity:0;
+  transform:scaleY(.15);
+  transition:
+    opacity .25s ease,
+    transform .45s var(--spring);
+}
+
+.box.opened .boxRibbonTail{
+  opacity:1;
+  transform:scaleY(1);
+}
+
+/* ==============================
+   乌萨奇隐藏彩蛋
+   所有阶段共用同一张脸
+============================== */
+
+#rabbitLane{
+  position:absolute;
+  top:env(safe-area-inset-top);
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:13;
+  overflow:hidden;
+  pointer-events:none;
+  --rw:min(24vw,15.3vh,138px);
+  --rl:max(4.5vw,env(safe-area-inset-left));
+  --landing:22vh;
+}
+
+/* 初始耳朵 */
+
+#earTips{
+  position:absolute;
+  top:0;
+  left:var(--rl);
+  width:var(--rw);
+  aspect-ratio:220/120;
+  display:block;
+  transform:translate3d(0,-75%,0);
+  transform-origin:50% 0%;
+  pointer-events:auto;
+  opacity:.84;
+  z-index:3;
+  overflow:visible;
+}
+
+#earTips svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+
+#earTips::after{
+  content:"";
+  position:absolute;
+  left:3%;
+  right:3%;
+  bottom:-22px;
+  height:48px;
+  background:transparent;
+}
+
+.tipEar{
+  transform-box:fill-box;
+  transform-origin:50% 0%;
+}
+
+/* 正立兔子本体 */
+
+#rabbitDock{
+  position:absolute;
+  top:0;
+  left:var(--rl);
+  width:var(--rw);
+  aspect-ratio:220/330;
+  transform:translate3d(0,-110%,0);
+  transition:
+    transform .8s cubic-bezier(.23,1.13,.34,1);
+  pointer-events:none;
+  z-index:2;
+}
+
+#rabbitDock.peek{
+  transform:translate3d(0,-31%,0);
+}
+
+#rabbitDock.down{
+  transform:translate3d(0,var(--landing),0);
+  transition:
+    transform .88s cubic-bezier(.22,1.14,.32,1);
+}
+
+#rabbitBtn{
+  position:absolute;
+  display:block;
+  width:100%;
+  height:76%;
+  top:0;
+  left:0;
+  pointer-events:none;
+  overflow:visible;
+  transform-origin:50% 86%;
+}
+
+#rabbitDock.peek #rabbitBtn,
+#rabbitDock.down #rabbitBtn{
+  pointer-events:auto;
+}
+
+#rabbitDock.down #rabbitBtn{
+  height:100%;
+}
+
+#rabbitPose{
+  position:absolute;
+  top:0;
+  left:0;
+  display:block;
+  width:100%;
+  aspect-ratio:220/330;
+  transform-origin:50% 52%;
+  transition:transform .5s var(--ease);
+  pointer-events:none;
+}
+
+#rabbitDock.peek:not(.down) #rabbitPose{
+  transform:rotate(-5deg);
+}
+
+#rabbitSvg{
+  position:absolute;
+  width:100%;
+  height:100%;
+  left:0;
+  top:0;
+  overflow:visible;
+  --fur:#fff8cf;
+  --ear:#f5bbcb;
+}
+
+#rabbitSvg .fur{
+  fill:var(--fur);
+  stroke:#573529;
+  stroke-width:5.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:fill .58s ease;
+}
+
+#rabbitSvg .innerEar{
+  fill:var(--ear);
+  transition:fill .58s ease;
+}
+
+#rabbitSvg .realEar{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+}
+
+#rabBody{
+  opacity:0;
+  transform-box:fill-box;
+  transform-origin:50% 0%;
+  transform:translateY(-12px) scaleY(.7);
+  transition:
+    opacity .3s,
+    transform .6s var(--spring);
+}
+
+#rabbitDock.down #rabBody{
+  opacity:1;
+  transform:translateY(0) scaleY(1);
+  transition-delay:.18s;
+}
+
+#rabbitShadow{
+  opacity:0;
+  transition:opacity .45s;
+}
+
+#rabbitDock.down #rabbitShadow{
+  opacity:.23;
+  transition-delay:.4s;
+}
+
+/* 第三次点击：开始生气，只改变身体颜色 */
+
+#rabbitDock.annoyed #rabbitSvg{
+  --fur:#ffb391;
+  --ear:#f18fa3;
+}
+
+/* 第四次点击：彻底气红 */
+
+#rabbitDock.furious #rabbitSvg{
+  --fur:#f45b59;
+  --ear:#e74b6b;
+}
+
+/*
+  兔子的脸部固定不变。
+  不切换眉毛、眼睛、嘴巴、脸颊。
+*/
+
+#rabbitFace{
+  opacity:1;
+  pointer-events:none;
+}
+
+/* 装无辜的箭头 */
+
+#rabbitLabel{
+  position:absolute;
+  top:46%;
+  left:91%;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  width:max-content;
+  opacity:0;
+  transform:translate3d(12px,-50%,0) scale(.93);
+  transition:
+    opacity .3s,
+    transform .42s var(--spring);
+  pointer-events:none;
+}
+
+#rabbitDock.innocent #rabbitLabel{
+  opacity:1;
+  transform:translate3d(0,-50%,0) scale(1);
+}
+
+#rabbitLabel svg{
+  width:clamp(17px,5.3vw,50px);
+  height:32px;
+  overflow:visible;
+}
+
+#rabbitLabel span{
+  padding:7px clamp(5px,1.5vw,13px);
+  border:1px solid white;
+  border-radius:22px;
+  background:#fffdfdf0;
+  color:#6b6894;
+  box-shadow:0 5px 14px #60679724;
+  font-size:clamp(10px,3vw,16px);
+  font-weight:600;
+  white-space:nowrap;
+}
+
+/* ==============================
+   通用居中弹窗
+============================== */
+
+#veil{
+  position:fixed;
+  z-index:100;
+  inset:0;
+  display:grid;
+  place-items:center;
+  grid-template-rows:minmax(0,1fr);
+  padding:17px;
+  background:#34396550;
+  overflow:hidden;
+}
+
+#dialog{
+  width:min(404px,100%);
+  position:relative;
+  max-height:100%;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  padding:29px 26px 26px;
+  border-radius:30px;
+  border:2px solid white;
+  background:
+    radial-gradient(ellipse at 51% 0%,
+      #fff 0%,transparent 70%),
+    linear-gradient(150deg,#fbfaff,#e9e7f8);
+  box-shadow:
+    0 25px 65px #29315e3d,
+    0 8px 22px #31366320,
+    inset 0 0 0 5px #eae7f6;
+  color:#505e8d;
+  text-align:center;
+  outline:none;
+  contain:layout paint;
+  backface-visibility:hidden;
+  will-change:transform,opacity;
+}
+
+.dialogDecoration{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  color:#a4a7d4;
+  height:26px;
+  margin:0 auto 15px;
+  font-size:21px;
+}
+
+.dialogDecoration::before,
+.dialogDecoration::after{
+  content:"";
+  width:52px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#b7b5df);
+}
+
+.dialogDecoration::after{
+  transform:rotate(180deg);
+}
+
+.closeBtn{
+  display:grid;
+  place-items:center;
+  position:absolute;
+  top:16px;
+  right:17px;
+  width:32px;
+  height:32px;
+  font-size:22px;
+  line-height:1;
+  border-radius:50%;
+  background:#efedf9;
+  border:1px solid white;
+  color:#858db9;
+  z-index:4;
+  transition:transform .2s;
+}
+
+.closeBtn:active{
+  transform:scale(.88);
+}
+
+#dialogBody h2{
+  margin:5px 0 15px;
+  color:#4e5b8b;
+  font-size:20px;
+  line-height:1.65;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+
+#dialogBody p{
+  margin:11px 0 17px;
+  font-size:16px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+  white-space:pre-line;
+}
+
+#dialogBody .bigText{
+  font-size:18px;
+  font-weight:600;
+  line-height:1.9;
+}
+
+#dialogBody .smallText{
+  margin:10px 0;
+  color:#838db3;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.dialogIcon{
+  display:block;
+  margin:0 auto 9px;
+  width:99px;
+  height:105px;
+  overflow:visible;
+}
+
+.actions{
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  margin-top:18px;
+}
+
+.actions:empty{
+  display:none;
+}
+
+.primary,.secondary{
+  display:block;
+  width:100%;
+  min-height:47px;
+  padding:12px 17px;
+  border-radius:24px;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.5;
+  transition:transform .2s;
+}
+
+.primary{
+  color:white;
+  background:linear-gradient(145deg,#9baade,#7186c4);
+  border:1px solid #93a5d7;
+  box-shadow:
+    0 6px 13px #5c6cae28,
+    inset 0 1px 0 #e4e9fb;
+}
+
+.secondary{
+  background:linear-gradient(145deg,#fff,#eaedf8);
+  border:1px solid #d6dbef;
+  box-shadow:0 4px 9px #5b6ca817;
+  color:#65729e;
+}
+
+.primary:active,.secondary:active{
+  transform:scale(.965);
+}
+
+.quizInput{
+  width:100%;
+  display:block;
+  height:50px;
+  padding:0 15px;
+  background:#ffffffed;
+  border:1.5px solid #c7cce9;
+  border-radius:16px;
+  color:#52608b;
+  text-align:center;
+  font-size:16px;
+  margin-top:15px;
+  user-select:text;
+  outline:none;
+  transition:box-shadow .2s,border-color .2s;
+}
+
+.quizInput:focus{
+  border-color:#98a4d9;
+  box-shadow:0 0 0 4px #b8c1ed45;
+}
+
+.quizInput::placeholder{
+  color:#a5acc7;
+}
+
+.feedback{
+  min-height:23px;
+  color:#c96e87;
+  line-height:1.7;
+  margin-top:9px;
+  font-size:13px;
+}
+
+.rewardCard{
+  width:100%;
+  display:block;
+  margin:16px 0;
+  padding:18px 9px 15px;
+  border:1px dashed #aeb4dc;
+  border-radius:18px;
+  background:linear-gradient(135deg,#edf0fc,#fcfdff);
+  box-shadow:inset 0 0 0 4px #ffffff85;
+}
+
+.rewardCard code{
+  display:block;
+  font-family:Consolas,Monaco,monospace;
+  font-size:clamp(19px,5.8vw,27px);
+  font-weight:700;
+  letter-spacing:1.5px;
+  color:#53618f;
+  user-select:text;
+  overflow-wrap:anywhere;
+}
+
+.rewardCard small{
+  display:block;
+  font-size:12px;
+  color:#8995bc;
+  margin-top:9px;
+}
+
+.rewardItem{
+  margin:15px 0;
+  text-align:left;
+}
+
+.rewardItem strong{font-size:14px}
+
+.rewardItem .rewardCard{
+  margin-top:7px;
+  text-align:center;
+}
+
+/* ==============================
+   敲鸡蛋动画
+============================== */
+
+#eggButton{
+  width:147px;
+  height:171px;
+  display:block;
+  margin:0 auto;
+}
+
+#eggButton svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+.eggCrack{
+  opacity:0;
+  transition:opacity .22s;
+}
+
+#eggButton.stage1 .crack1,
+#eggButton.stage2 .crack1,
+#eggButton.stage2 .crack2{
+  opacity:1;
+}
+
+#eggTop,#eggBottom{
+  transform-origin:center;
+  transform-box:fill-box;
+  transition:
+    transform .68s var(--ease),
+    opacity .56s;
+}
+
+#eggButton.break #eggTop{
+  transform:translate(-15px,-36px) rotate(-25deg);
+  opacity:0;
+}
+
+#eggButton.break #eggBottom{
+  transform:translate(17px,30px) rotate(22deg);
+  opacity:0;
+}
+
+#eggSurprise{
+  transform-origin:center;
+  transform-box:fill-box;
+  transform:scale(.12);
+  opacity:0;
+  transition:
+    transform .58s var(--spring),
+    opacity .28s;
+}
+
+#eggButton.break #eggSurprise{
+  transform:scale(1);
+  opacity:1;
+}
+
+#eggButton.break .eggCrack{
+  opacity:0;
+}
+
+/* ==============================
+   抓礼物小游戏
+============================== */
+
+#runner{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  padding:
+    calc(17px + env(safe-area-inset-top))
+    calc(15px + env(safe-area-inset-right))
+    calc(17px + env(safe-area-inset-bottom))
+    calc(15px + env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at center,
+      #ede9fa66,transparent 73%);
+}
+
+#runHeader{
+  position:relative;
+  align-self:center;
+  width:max-content;
+  max-width:calc(100% - 64px);
+  text-align:center;
+  background:linear-gradient(145deg,#fff,#eeebfa);
+  border:1px solid white;
+  border-radius:24px;
+  padding:13px 24px;
+  box-shadow:0 7px 22px #4d54922c;
+  color:#566398;
+}
+
+#runHeader strong{
+  display:block;
+  font-size:clamp(14px,3.8vw,18px);
+  margin-bottom:6px;
+}
+
+#runProgress{
+  font-size:14px;
+  color:#8690bb;
+}
+
+#runClose{
+  top:calc(20px + env(safe-area-inset-top));
+  right:calc(17px + env(safe-area-inset-right));
+  width:38px;
+  height:38px;
+}
+
+#chaseField{
+  position:relative;
+  flex:1;
+  min-height:0;
+  min-width:0;
+  margin:15px 4px 5px;
+  overflow:hidden;
+  --giftSize:105px;
+}
+
+#giftMover{
+  position:absolute;
+  top:0;
+  left:0;
+  width:max(0px,calc(100% - var(--giftSize)));
+  height:max(0px,calc(100% - var(--giftSize)));
+  transform:translate3d(50%,45%,0);
+  transition:transform .42s cubic-bezier(.24,.72,.25,1);
+  will-change:transform;
+  pointer-events:none;
+}
+
+#runGift{
+  position:absolute;
+  left:0;
+  top:0;
+  display:grid;
+  place-items:center;
+  width:var(--giftSize);
+  height:var(--giftSize);
+  pointer-events:auto;
+}
+
+#runGift svg{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+#runGiftArt{
+  transform-origin:center;
+  transform-box:fill-box;
+}
+
+#runFooter{
+  color:white;
+  text-align:center;
+  font-size:13px;
+  letter-spacing:.5px;
+  text-shadow:0 1px 5px #4d5492;
+  padding:5px 0;
+}
+
+/* ==============================
+   特效与动画流畅度优化
+============================== */
+
+#confettiLayer{
+  position:fixed;
+  inset:0;
+  z-index:160;
+  pointer-events:none;
+  overflow:hidden;
+  contain:strict;
+}
+
+.fxPiece,.noteFx{
+  position:absolute;
+  display:block;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+
+.noteFx{
+  font-size:27px;
+  line-height:1;
+  color:#fff;
+  text-shadow:0 2px 5px #6a6fae;
+}
+
+body.paused .tw,
+body.paused .flame,
+body.paused .flameGlow{
+  animation-play-state:paused!important;
+}
+
+body.locked #cakeSvg .hot,
+body.locked #cakeSvg .zone,
+body.locked #rabbitBtn,
+body.locked #earTips,
+body.locked #eggHuntTitle{
+  pointer-events:none!important;
+}
+
+/* 手机竖屏 */
+
+@media(max-aspect-ratio:2/3){
+  #huntHead{
+    margin-top:max(
+      11.5vh,
+      calc(37px + env(safe-area-inset-top))
+    );
+    gap:10px;
+  }
+
+  #huntAdvice{
+    width:91%;
+    font-size:clamp(12px,3.2vw,14px);
+    line-height:1.75;
+  }
+
+  #cakeHint{
+    margin-bottom:max(
+      7.5vh,
+      calc(15px + env(safe-area-inset-bottom))
+    );
+  }
+}
+
+@media(max-width:520px){
+  #rabbitLabel{
+    left:85%;
+  }
+}
+
+/* 横屏和较矮的窗口 */
+
+@media(max-height:550px){
+  #huntHead{
+    margin-top:max(
+      5.8vh,
+      calc(12px + env(safe-area-inset-top))
+    );
+    gap:5px;
+  }
+
+  #eggHuntTitle{
+    padding:6px 13px;
+    min-height:29px;
+    font-size:12px;
+  }
+
+  #huntAdvice{
+    font-size:11px;
+    line-height:1.45;
+    width:88%;
+    letter-spacing:.1px;
+  }
+
+  #cakeHint{
+    margin-bottom:1.6vh;
+    padding:5px 12px;
+    font-size:10px;
+  }
+
+  #musicBtn{
+    width:36px;
+    height:36px;
+    top:10px;
+    right:12px;
+  }
+
+  #blowMessage{
+    font-size:13px;
+    padding:8px 18px;
+  }
+
+  #rabbitLabel span{
+    padding:5px 9px;
+    font-size:11px;
+  }
+
+  #rabbitLabel svg{
+    width:26px;
+  }
+}
+
+@media(max-height:450px){
+  #runner{
+    padding-top:9px;
+    padding-bottom:8px;
+  }
+
+  #runHeader{
+    padding:7px 16px;
+  }
+
+  #runHeader strong{
+    font-size:13px;
+    margin-bottom:2px;
+  }
+
+  #runFooter{display:none}
+
+  #chaseField{margin-top:9px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .tw,.flame,.flameGlow{
+    animation:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 公共 SVG 图形库 -->
+
+<svg id="stock"
+     xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+  <defs id="assets"></defs>
+</svg>
+
+<main id="app">
+
+  <!-- ==============================
+       第一幕：冰蓝信封
+  =============================== -->
+
+  <section id="envelopeScene" class="scene">
+
+    <div id="envelopeDust" class="dust"></div>
+
+    <div class="introWrap">
+
+      <button id="sealHit" aria-label="打开蓝宝石信封">
+
+        <span id="envWrap">
+
+          <svg id="envBase" class="envPart"
+               viewBox="0 0 600 400">
+
+            <rect x="2" y="2" width="596" height="396"
+                  rx="17" fill="url(#envBack)"
+                  stroke="#a1c8e4" stroke-width="3"/>
+
+            <path d="M8 9L300 250 592 9Z" fill="#7faacb"/>
+
+            <path d="M12 13L300 235 588 13Z" fill="#9fc5df"/>
+
+          </svg>
+
+          <svg id="envLetter" class="envPart"
+               viewBox="0 0 600 400">
+
+            <rect x="25" y="22" width="550" height="356"
+                  rx="12" fill="#f9fcff"
+                  stroke="#c8e2f4" stroke-width="3"/>
+
+            <rect x="39" y="36" width="522" height="328"
+                  rx="8" fill="none"
+                  stroke="#b4d3ea" stroke-width="1.5"/>
+
+            <path d="M48 38H72V360H48Z"
+                  fill="url(#tapePat)"/>
+
+            <g color="#aacde7">
+
+              <use href="#snowflake"
+                   transform="translate(116 84) scale(1.1)"/>
+
+              <use href="#snowflake"
+                   transform="translate(523 87) scale(.88)"/>
+
+            </g>
+
+            <text x="300" y="128"
+                  font-family="Georgia,serif"
+                  font-size="27"
+                  letter-spacing="3"
+                  text-anchor="middle"
+                  fill="#86abc9">
+              Winter Birthday
+            </text>
+
+            <path d="M222 153H378"
+                  stroke="#d5e7f5" stroke-width="2"/>
+
+          </svg>
+
+          <svg id="envPocket" class="envPart"
+               viewBox="0 0 600 400">
+
+            <defs>
+              <clipPath id="envClip">
+                <rect x="2" y="2" width="596"
+                      height="396" rx="17"/>
+              </clipPath>
+            </defs>
+
+            <g clip-path="url(#envClip)">
+
+              <path d="M0 3L308 227 0 400Z"
+                    fill="url(#iceLeft)"/>
+
+              <path d="M600 3L290 227 600 400Z"
+                    fill="url(#iceRight)"/>
+
+              <path d="M-5 405L262 194Q300 168 338 194L605 405Z"
+                    fill="#5689b1" opacity=".24"/>
+
+              <path d="M-5 404L262 202Q300 174 338 202L605 404Z"
+                    fill="url(#iceBottom)"
+                    stroke="#e1f1ff" stroke-width="2"/>
+
+              <path d="M-15 297
+                       Q90 252 155 309
+                       T312 305T471 323T610 284
+                       V420H-15Z"
+                    fill="#d1eafa" opacity=".37"/>
+
+              <path d="M-20 354
+                       Q70 311 147 358
+                       T310 347T490 370T624 328
+                       V420H-20Z"
+                    fill="#729fc6" opacity=".16"/>
+
+              <path d="M-4 305
+                       Q61 279 137 321
+                       T314 322T467 335T605 302"
+                    fill="none" stroke="#e8f6ff"
+                    stroke-width="13" opacity=".14"/>
+
+              <g color="#eaf8ff" opacity=".7">
+
+                <use href="#snowflake"
+                     transform="translate(90 303) scale(1.05)"/>
+
+                <use href="#snowflake"
+                     transform="translate(503 303) scale(1.5)"/>
+
+                <use href="#snowflake"
+                     transform="translate(185 342) scale(.68)"/>
+
+              </g>
+
+              <g id="envelopeDrops"></g>
+
+              <rect x="5" y="4" width="590"
+                    height="390" rx="15"
+                    fill="none" stroke="white"
+                    stroke-width="2" opacity=".66"/>
+
+            </g>
+
+          </svg>
+
+          <span id="envFlap">
+
+            <svg viewBox="0 0 600 255">
+
+              <path d="M3 9Q3 3 15 3H585Q597 3 597 9
+                       L327 235Q300 257 273 235Z"
+                    fill="#517da5" opacity=".2"/>
+
+              <path d="M3 5Q3 1 15 1H585Q597 1 597 5
+                       L326 226Q300 248 274 226Z"
+                    fill="url(#lidGrad)"
+                    stroke="#c9e1f2" stroke-width="2"/>
+
+              <path d="M15 8L278 218Q300 236 322 218L585 8"
+                    fill="none" stroke="#a8cbe5"
+                    stroke-width="1.5"
+                    stroke-dasharray="2 5"/>
+
+              <path d="M10 5H590"
+                    stroke="white" stroke-width="3"
+                    stroke-linecap="round"/>
+
+              <g color="#c9e3f6" opacity=".76">
+
+                <use href="#snowflake"
+                     transform="translate(146 68) scale(.84)"/>
+
+                <use href="#snowflake"
+                     transform="translate(460 51) scale(.62)"/>
+
+                <use href="#snowflake"
+                     transform="translate(337 105) scale(.52)"/>
+
+              </g>
+
+            </svg>
+
+          </span>
+
+          <svg id="sealArt" class="envPart"
+               viewBox="0 0 600 400">
+
+            <g id="pearlChain"></g>
+
+            <g transform="translate(300 214)">
+
+              <path d="M0-59L48 0 0 65-48 0Z"
+                    transform="translate(0 6)"
+                    fill="#244d76" opacity=".25"/>
+
+              <path d="M0-59L48 0 0 61-48 0Z"
+                    fill="url(#silver)"
+                    stroke="#edf8ff" stroke-width="2.4"/>
+
+              <path d="M0-49L39 0 0 51-39 0Z"
+                    fill="url(#sapphire)"
+                    stroke="#729ec6" stroke-width="2"/>
+
+              <path d="M0-47L-18-7 0-19 18-7Z"
+                    fill="#b9e6ff" opacity=".8"/>
+
+              <path d="M-38 0L-18-7 0-47Z"
+                    fill="#77c5f2"/>
+
+              <path d="M38 0L18-7 0-47Z"
+                    fill="#397dc5"/>
+
+              <path d="M-38 0L-18-7 0 49Z"
+                    fill="#3477ba"/>
+
+              <path d="M38 0L18-7 0 49Z"
+                    fill="#1e568f"/>
+
+              <path d="M-18-7L0 49 18-7 0 9Z"
+                    fill="#73b1e2" opacity=".67"/>
+
+              <path d="M0-19L-18-7 0 9 18-7Z"
+                    fill="#a3dfff" opacity=".7"/>
+
+              <path d="M-29-1L-6-31"
+                    stroke="#fff" stroke-width="2.6"
+                    stroke-linecap="round" opacity=".8"/>
+
+              <use href="#spark"
+                   transform="translate(-13 -23) scale(.8)"/>
+
+              <use href="#pearl"
+                   transform="translate(0 -59) scale(.65)"/>
+
+              <use href="#pearl"
+                   transform="translate(-48 0) scale(.65)"/>
+
+              <use href="#pearl"
+                   transform="translate(48 0) scale(.65)"/>
+
+              <use href="#pearl"
+                   transform="translate(0 61) scale(.65)"/>
+
+            </g>
+
+            <path d="M300 276V303"
+                  stroke="#e8f6ff" stroke-width="3"/>
+
+            <use href="#pearl"
+                 transform="translate(300 288) scale(.7)"/>
+
+            <use href="#shell"
+                 transform="translate(300 326) rotate(5) scale(.94)"/>
+
+            <use href="#pearl"
+                 transform="translate(299 353) scale(.72)"/>
+
+            <use href="#spark"
+                 transform="translate(267 188) scale(.7)"/>
+
+            <use href="#spark"
+                 transform="translate(328 244) scale(.55)"/>
+
+          </svg>
+
+        </span>
+
+      </button>
+
+      <button id="openHint" class="hintPill">
+        <span>✦</span>
+        轻轻点开蓝宝石封印
+        <span>✦</span>
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ==============================
+       第二幕：雪花贺卡
+  =============================== -->
+
+  <section id="cardScene" class="scene" hidden>
+
+    <svg id="cardBackdrop" aria-hidden="true"></svg>
+
+    <div class="introWrap">
+
+      <button id="cardButton"
+              aria-label="阅读凛冬生日贺卡">
+
+        <svg viewBox="0 0 520 760">
+
+          <rect width="520" height="760"
+                fill="url(#cardPaper)"/>
+
+          <path d="M0 0H38V760H0Z"
+                fill="url(#tapePat)"/>
+
+          <path d="M39 0V760"
+                stroke="#fff" stroke-width="3"/>
+
+          <path d="M47 0V760"
+                stroke="#d9eafa" stroke-width="1.2"/>
+
+          <g color="#9eb4c9">
+
+            <use href="#snowflake"
+                 transform="translate(443 110) scale(1.35)"
+                 opacity=".82"/>
+
+            <use href="#snowflake"
+                 transform="translate(382 189) scale(.59)"
+                 opacity=".67"/>
+
+            <use href="#snowflake"
+                 transform="translate(104 237) scale(.77)"
+                 opacity=".74"/>
+
+            <use href="#snowflake"
+                 transform="translate(449 503) scale(.69)"
+                 opacity=".7"/>
+
+            <use href="#snowflake"
+                 transform="translate(112 653) scale(.76)"
+                 opacity=".75"/>
+
+            <use href="#snowflake"
+                 transform="translate(266 702) scale(.48)"
+                 opacity=".62"/>
+
+          </g>
+
+          <g text-anchor="middle">
+
+            <text x="272" y="273" class="cardEnglish">
+              ✦ Winter Birthday ✦
+            </text>
+
+            <text x="272" y="348" class="cardChinese">
+              很高兴遇见你们，
+            </text>
+
+            <text x="272" y="410" class="cardChinese">
+              陪我度过又一个
+            </text>
+
+            <text x="272" y="472" class="cardChinese">
+              在凛冬的生日
+            </text>
+
+            <text x="272" y="543" class="cardSub">
+              with love, beneath the snow
+            </text>
+
+          </g>
+
+          <path d="M0-16L4-5.5 15.2-4.9 6.5 2.1
+                   9.4 12.9 0 6.8-9.4 12.9-6.5 2.1
+                   -15.2-4.9-4-5.5Z"
+                transform="translate(94 605) rotate(-10)"
+                fill="none"
+                stroke="#a7bacd"
+                stroke-width="2.4"
+                stroke-linejoin="round"/>
+
+          <rect x="325" y="656" width="148"
+                height="34" rx="17" fill="#b3d2ea"/>
+
+          <g fill="#fff">
+            <use href="#paperHeart" transform="translate(371 673)"/>
+            <use href="#paperHeart" transform="translate(399 673)"/>
+            <use href="#paperHeart" transform="translate(427 673)"/>
+          </g>
+
+          <rect x="338" y="702" width="127"
+                height="18" rx="9" fill="#d2e5f4"/>
+
+        </svg>
+
+      </button>
+
+      <button id="cardHint" class="hintPill">
+        <span>✦</span>
+        这份心意，想要亲手交给你们
+        <span>✦</span>
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ==============================
+       第三幕：生日蛋糕
+  =============================== -->
+
+  <section id="cakeScene" class="scene" hidden>
+
+    <div id="cakeDust" class="dust"></div>
+
+    <svg id="bunting" aria-hidden="true"></svg>
+
+    <svg id="musicStaff" aria-hidden="true"></svg>
+
+    <!-- 彩蛋计数与群友互助提示 -->
+
+    <div id="huntHead">
+
+      <button id="eggHuntTitle"
+              aria-label="查看已经发现的奖励">
+
+        <span class="huntStar">✦</span>
+
+        <span id="eggHuntCount" aria-live="polite">
+          总共有四个彩蛋
+        </span>
+
+        <span class="huntStar">✦</span>
+
+      </button>
+
+      <p id="huntAdvice">实在猜不出来的话可以问问群里猜出来的群友，互相给点提示，但是不能直接说答案噢，相信你们都是能猜出来的！<span class="faceText">(•̀⌄•́)</span></p>
+
+      <div id="blowMessage" hidden></div>
+
+    </div>
+
+    <!-- 蛋糕主体 -->
+
+    <div id="gameField">
+
+      <div id="cakeStage">
+
+        <svg id="cakeSvg" viewBox="0 198 800 780">
+
+          <g id="cakeDecorBack"></g>
+          <g id="cakePlate"></g>
+          <g id="lowerCake"></g>
+          <g id="betweenCake"></g>
+          <g id="upperCake"></g>
+          <g id="upperDecor"></g>
+          <g id="candleLayer"></g>
+          <g id="cakeFront"></g>
+          <g id="cakeBow"></g>
+          <g id="cakeGifts"></g>
+          <g id="cakePets"></g>
+
+        </svg>
+
+        <div id="catBubble" hidden></div>
+
+      </div>
+
+    </div>
+
+    <div id="cakeHint">
+      轻点屏幕，看看藏着什么吧 (๑╹ヮ╹๑)
+    </div>
+
+    <!-- ==============================
+         乌萨奇隐藏彩蛋
+    =============================== -->
+
+    <div id="rabbitLane">
+
+      <!-- 最开始只有两只耳朵 -->
+
+      <button id="earTips" aria-label="一双小耳朵">
+
+        <svg viewBox="0 0 220 120">
+
+          <g id="tipLeft" class="tipEar">
+
+            <path d="M73-14Q65 24 73 67
+                     C76 99 85 118 97 116
+                     C113 113 111 79 108 54
+                     L105-14Z"
+                  fill="#fff8cf"
+                  stroke="#573529"
+                  stroke-width="5.5"
+                  stroke-linejoin="round"/>
+
+            <path d="M83-10Q77 39 84 77
+                     Q88 107 97 106
+                     Q103 103 99 66L96-10Z"
+                  fill="#f5bbcb"/>
+
+          </g>
+
+          <g id="tipRight" class="tipEar">
+
+            <path d="M128-14Q116 24 118 60
+                     C116 89 123 114 137 116
+                     C153 118 162 87 164 58
+                     Q170 24 166-14Z"
+                  fill="#fff8cf"
+                  stroke="#573529"
+                  stroke-width="5.5"
+                  stroke-linejoin="round"/>
+
+            <path d="M139-10Q127 35 129 71
+                     Q130 104 138 106
+                     Q147 105 153 61L155-10Z"
+                  fill="#f5bbcb"/>
+
+          </g>
+
+        </svg>
+
+      </button>
+
+      <!-- 正立的兔子 -->
+
+      <div id="rabbitDock">
+
+        <button id="rabbitBtn"
+                tabindex="-1"
+                aria-label="探出脑袋的乌萨奇">
+
+          <span id="rabbitPose">
+
+            <svg id="rabbitSvg" viewBox="0 0 220 330">
+
+              <!-- 地面投影 -->
+
+              <ellipse id="rabbitShadow"
+                       cx="111" cy="321"
+                       rx="67" ry="9"
+                       fill="#8f7155"/>
+
+              <!-- 身体 -->
+
+              <g id="rabBody">
+
+                <!-- 小尾巴 -->
+
+                <path class="fur"
+                      d="M171 273
+                         Q185 264 195 275
+                         Q207 277 203 289
+                         Q208 300 195 304
+                         Q188 315 177 306
+                         Q167 306 168 293Z"/>
+
+                <!-- 左右小短手 -->
+
+                <path class="fur"
+                      d="M48 224
+                         Q29 238 33 257
+                         Q37 273 51 263L61 240Z"/>
+
+                <path class="fur"
+                      d="M172 224
+                         Q191 238 187 257
+                         Q183 273 169 263L159 240Z"/>
+
+                <!-- 圆滚滚的身体和小短腿 -->
+
+                <path class="fur"
+                      d="M59 222
+                         Q42 242 47 270
+                         Q50 292 65 301
+                         Q67 321 82 321
+                         Q96 321 98 307
+                         Q111 309 125 307
+                         Q127 321 141 321
+                         Q157 321 158 301
+                         Q175 292 178 268
+                         Q181 242 164 222Z"/>
+
+                <path d="M93 307Q111 310 130 307"
+                      stroke="#573529"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                      fill="none"/>
+
+              </g>
+
+              <!-- 大圆脸 -->
+
+              <path class="fur"
+                    d="M84 105
+                       C43 107 12 139 10 179
+                       C8 210 24 231 48 240
+                       Q110 258 172 240
+                       C198 229 213 208 210 177
+                       C208 140 176 112 141 106
+                       Q112 95 84 105Z"/>
+
+              <!-- 左耳 -->
+
+              <g class="realEar" id="leftEar">
+
+                <path class="fur"
+                      d="M80 110
+                         C68 75 72 14 91 7
+                         C115-2 119 37 108 107"/>
+
+                <path class="innerEar"
+                      d="M87 102
+                         C79 70 82 23 94 17
+                         C106 10 106 43 99 103Z"/>
+
+              </g>
+
+              <!-- 右耳 -->
+
+              <g class="realEar" id="rightEar">
+
+                <path class="fur"
+                      d="M112 107
+                         C117 68 136 7 155 11
+                         C180 17 159 78 145 110"/>
+
+                <path class="innerEar"
+                      d="M123 104
+                         C129 68 143 25 153 21
+                         C166 20 146 76 135 106Z"/>
+
+              </g>
+
+              <!--
+                全程固定的无辜表情。
+                不管兔子有多生气，都不会替换这组图形。
+              -->
+
+              <g id="rabbitFace">
+
+                <!-- 左右脸颊 -->
+
+                <ellipse cx="53" cy="201"
+                         rx="21" ry="14"
+                         fill="#f2a5bb"/>
+
+                <ellipse cx="169" cy="201"
+                         rx="21" ry="14"
+                         fill="#f2a5bb"/>
+
+                <!-- 脸颊上的短线 -->
+
+                <g fill="none"
+                   stroke="#573529"
+                   stroke-width="3.7"
+                   stroke-linecap="round">
+
+                  <path d="M42 196L37 206
+                           M50 196L45 207
+                           M58 197L53 208
+                           M66 198L61 208"/>
+
+                  <path d="M158 196L153 206
+                           M166 196L161 207
+                           M174 197L169 208
+                           M182 198L177 208"/>
+
+                </g>
+
+                <!-- 永远无辜的弧形眉毛 -->
+
+                <path d="M46 165Q49 132 80 133
+                         M141 133Q174 133 181 165"
+                      fill="none"
+                      stroke="#573529"
+                      stroke-width="3.8"
+                      stroke-linecap="round"/>
+
+                <!-- 圆眼睛 -->
+
+                <circle cx="80" cy="181"
+                        r="10.5" fill="#573529"/>
+
+                <circle cx="140" cy="181"
+                        r="10.5" fill="#573529"/>
+
+                <!-- 眼睛高光 -->
+
+                <circle cx="80" cy="177.5"
+                        r="4.7" fill="#fff"/>
+
+                <circle cx="140" cy="177.5"
+                        r="4.7" fill="#fff"/>
+
+                <path d="M76 186Q80 189 84 186
+                         M136 186Q140 189 144 186"
+                      fill="none"
+                      stroke="#fff7e0"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+                <!-- 固定的小嘴巴 -->
+
+                <path d="M110 199V204
+                         M98 204Q102 216 110 205
+                         Q119 216 123 204
+                         M108 211Q109 220 116 221"
+                      fill="none"
+                      stroke="#573529"
+                      stroke-width="4.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+              </g>
+
+            </svg>
+
+          </span>
+
+        </button>
+
+        <!-- 装无辜箭头 -->
+
+        <div id="rabbitLabel">
+
+          <svg viewBox="0 0 50 35">
+
+            <path d="M47 7Q29 3 7 26"
+                  fill="none"
+                  stroke="#8584b3"
+                  stroke-width="2.8"
+                  stroke-linecap="round"/>
+
+            <path d="M9 13L5 28 20 26"
+                  fill="none"
+                  stroke="#8584b3"
+                  stroke-width="2.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"/>
+
+          </svg>
+
+          <span>装无辜ing</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 音乐开关 -->
+
+  <button id="musicBtn" aria-label="关闭音乐">
+
+    <svg viewBox="0 0 32 32">
+
+      <path d="M12 23V8L26 5V20M12 12L26 9"
+            fill="none"
+            stroke="#7c86b8"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+      <ellipse cx="8" cy="24" rx="5.3" ry="4"
+               fill="#8d97c6"
+               transform="rotate(-18 8 24)"/>
+
+      <ellipse cx="22" cy="21" rx="5.3" ry="4"
+               fill="#8d97c6"
+               transform="rotate(-18 22 21)"/>
+
+      <path class="slash"
+            d="M4 4L28 28"
+            stroke="#c37f95"
+            stroke-width="3"
+            stroke-linecap="round"/>
+
+    </svg>
+
+  </button>
+
+</main>
+
+<!-- ==============================
+     居中弹窗
+=============================== -->
+
+<div id="veil" hidden>
+
+  <section id="dialog"
+           role="dialog"
+           aria-modal="true"
+           aria-label="生日小惊喜"
+           tabindex="-1">
+
+    <button class="closeBtn" id="dialogClose"
+            aria-label="关闭">×</button>
+
+    <div class="dialogDecoration">✦</div>
+
+    <div id="dialogBody"></div>
+
+  </section>
+
+  <!-- 抓礼物小游戏 -->
+
+  <section id="runner"
+           role="dialog"
+           aria-modal="true"
+           aria-label="追逐逃跑的礼物"
+           hidden>
+
+    <button class="closeBtn" id="runClose"
+            aria-label="暂时离开">×</button>
+
+    <div id="runHeader">
+
+      <strong>抓住这个会逃跑的礼物！</strong>
+
+      <div id="runProgress">
+        已经抓到 0 / 3 次
+      </div>
+
+    </div>
+
+    <div id="chaseField">
+
+      <div id="giftMover">
+
+        <button id="runGift" aria-label="抓住礼物">
+
+          <svg viewBox="-70 -100 140 165">
+
+            <g id="runGiftArt"></g>
+
+          </svg>
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div id="runFooter">
+      点中三次，才能打开礼物哦！
+    </div>
+
+  </section>
+
+</div>
+
+<div id="confettiLayer" aria-hidden="true"></div>
+
+<script>
+"use strict";
+
+/* =====================================
+   1. 基础工具
+===================================== */
+
+const $=id=>document.getElementById(id);
+
+const wait=ms=>
+  new Promise(resolve=>setTimeout(resolve,ms));
+
+const rand=(a,b)=>a+Math.random()*(b-a);
+
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+
+const ease="cubic-bezier(.22,.74,.24,1)";
+
+const spring="cubic-bezier(.22,1.28,.35,1)";
+
+const reducedMotion=
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let sceneBusy=false;
+
+let currentScene="envelope";
+
+function lockScene(value){
+
+  sceneBusy=value;
+
+  document.body.classList.toggle("locked",value);
+}
+
+async function motion(
+  el,frames,duration,easing=ease,fill="none"
+){
+
+  if(!el) return;
+
+  if(typeof frames[0]==="string"){
+
+    frames=frames.map(transform=>({transform}));
+  }
+
+  if(!el.animate){
+
+    if(fill==="forwards"){
+
+      const last=frames[frames.length-1];
+
+      if(last.transform){
+        el.style.transform=last.transform;
+      }
+
+      if(last.opacity!==undefined){
+        el.style.opacity=last.opacity;
+      }
+    }
+
+    return wait(duration);
+  }
+
+  const animation=el.animate(frames,{
+    duration,
+    easing,
+    fill
+  });
+
+  try{
+    await animation.finished;
+  }catch(error){}
+}
+
+function use(id,x=0,y=0,s=1,r=0,extra=""){
+
+  return `
+    <use href="#${id}"
+         transform="translate(${x} ${y})
+                    rotate(${r})
+                    scale(${s})"
+         ${extra}/>
+  `;
+}
+
+function circle(x,y,r,fill,opacity=1){
+
+  return `
+    <circle cx="${x}" cy="${y}"
+            r="${r}"
+            fill="${fill}"
+            opacity="${opacity}"/>
+  `;
+}
+
+function ellipse(x,y,rx,ry,fill,opacity=1){
+
+  return `
+    <ellipse cx="${x}" cy="${y}"
+             rx="${rx}" ry="${ry}"
+             fill="${fill}"
+             opacity="${opacity}"/>
+  `;
+}
+
+function path(d,fill,extra=""){
+
+  return `<path d="${d}" fill="${fill}" ${extra}/>`;
+}
+
+function line(d,color,width,opacity=1){
+
+  return `
+    <path d="${d}"
+          fill="none"
+          stroke="${color}"
+          stroke-width="${width}"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity="${opacity}"/>
+  `;
+}
+
+function centerOf(el){
+
+  const r=el.getBoundingClientRect();
+
+  return {
+    x:r.left+r.width/2,
+    y:r.top+r.height/2
+  };
+}
+
+function interactive(id,fn){
+
+  const el=$(id);
+
+  el.setAttribute("tabindex","0");
+  el.setAttribute("role","button");
+
+  const activate=event=>{
+
+    if(
+      sceneBusy ||
+      currentScene!=="cake" ||
+      !$("veil").hidden
+    ) return;
+
+    event.stopPropagation();
+
+    fn(event);
+  };
+
+  el.addEventListener("click",activate);
+
+  el.addEventListener("keydown",event=>{
+
+    if(event.key==="Enter" || event.key===" "){
+
+      event.preventDefault();
+
+      if(!event.repeat) activate(event);
+    }
+  });
+}
+
+/* =====================================
+   2. SVG 渐变和公共图形
+===================================== */
+
+function gradient(id,stops,mode="h"){
+
+  const tag=(mode==="r" || mode==="center")
+    ? "radialGradient"
+    : "linearGradient";
+
+  const attrs={
+    h:'x1="0" y1="0" x2="1" y2="0"',
+    v:'x1="0" y1="0" x2="0" y2="1"',
+    d:'x1="0" y1="0" x2=".85" y2="1"',
+    reverse:'x1="1" y1="0" x2=".2" y2="1"',
+    r:'cx=".31" cy=".23" r=".86"',
+    center:'cx=".5" cy=".5" r=".5"'
+  };
+
+  const entries=stops.trim().split(/\s+/);
+
+  return `
+    <${tag} id="${id}" ${attrs[mode]}>
+
+      ${entries.map((entry,i)=>{
+
+        const [color,offset,opacity]=entry.split("/");
+
+        return `
+          <stop offset="${offset ?? i/(entries.length-1)}"
+                stop-color="#${color}"
+                stop-opacity="${opacity ?? 1}"/>
+        `;
+
+      }).join("")}
+
+    </${tag}>
+  `;
+}
+
+/* 玫瑰 */
+
+function roseAsset(id,paint,edge,pale,core){
+
+  return `
+    <g id="${id}">
+
+      ${ellipse(2,8,36,29,"#4b6386",.17)}
+
+      <path d="M-3 31Q-27 40-32 16
+               Q-48 3-32-13
+               Q-33-36-9-33
+               Q8-46 21-30
+               Q44-25 34-5
+               Q48 15 25 24
+               Q17 40-3 31Z"
+            fill="url(#${paint})"
+            stroke="${edge}"
+            stroke-width="1.5"/>
+
+      <path d="M-30-15Q-9-28 8-20
+               Q-4-8-5 3Q-29 4-30-15Z"
+            fill="${pale}" opacity=".48"/>
+
+      <path d="M16-26Q39-15 29 6
+               Q24-9 4-12Z"
+            fill="${pale}" opacity=".42"/>
+
+      <path d="M-29 7Q-9 16 3 11
+               Q11 24-4 29Q-25 29-29 7Z"
+            fill="${pale}" opacity=".33"/>
+
+      ${line(
+        "M-26-17Q-24 9 2 11Q28 14 29-8 M-21 20Q1 34 17 15Q30-1 8-16Q-12-31-22-9Q-28 11-8 20",
+        pale,3.6
+      )}
+
+      ${line(
+        "M-12 9Q-26-2-8-15Q13-26 20-5Q23 13 4 14Q-13 13-10-2Q-4-13 7-6Q14 1 5 5Q0 8-2 2",
+        core,3.7
+      )}
+
+      ${line("M-13-5Q-4-19 11-8","#fff",2.7,.94)}
+
+      ${line("M-26 12Q-17 26-5 26",pale,2.6,.85)}
+
+    </g>
+  `;
+}
+
+/* 贝壳 */
+
+function shellAsset(id,paint,edge,rib){
+
+  return `
+    <g id="${id}">
+
+      ${ellipse(0,15,27,13,"#607ca0",.15)}
+
+      <path d="M-8 21
+               C-20 18-38 4-38-10
+               Q-38-20-29-19
+               Q-27-32-17-29
+               Q-9-39 0-34
+               Q11-38 17-29
+               Q29-32 29-19
+               Q40-18 38-8
+               Q34 9 8 21Z"
+            fill="url(#${paint})"
+            stroke="${edge}"
+            stroke-width="1.9"/>
+
+      ${line(
+        "M-7 18Q-27-2-29-18 M-4 19Q-15-9-17-28 M0 20V-32 M4 19Q15-9 17-28 M7 18Q27-2 29-18",
+        rib,2.3
+      )}
+
+      ${line(
+        "M-5 17Q-21-8-21-23 M-1 18Q-7-11-7-30 M3 18Q9-12 9-30 M6 17Q22-6 23-22",
+        "#ffffff",2.7,.95
+      )}
+
+      <rect x="-10" y="16"
+            width="20" height="9" rx="4.5"
+            fill="#f7f8ff"
+            stroke="${edge}"/>
+
+      ${use("pearl",0,20,.55)}
+
+    </g>
+  `;
+}
+
+/* 海星 */
+
+function starfishAsset(id,paint,edge){
+
+  return `
+    <g id="${id}">
+
+      <path d="M0-38
+               Q7-40 10-13
+               Q13-9 35-13
+               Q44-13 37-5
+               L17 8
+               Q14 12 24 30
+               Q25 39 17 34
+               L0 20
+               L-21 34
+               Q-29 37-25 28
+               L-17 8
+               L-37-5
+               Q-44-13-35-13
+               L-11-12
+               Q-6-16-4-33Q-3-38 0-38Z"
+            fill="url(#${paint})"
+            stroke="${edge}"
+            stroke-width="1.9"
+            stroke-linejoin="round"/>
+
+      <path d="M0-29V0L28-8M0 0L18 25
+               M0 0L-18 25M0 0L-28-8"
+            fill="none"
+            stroke="#fffaf6"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-dasharray="1 6"/>
+
+      ${circle(0,0,5.2,"#fff9f3")}
+
+    </g>
+  `;
+}
+
+/* 珊瑚 */
+
+function coralAsset(id,color,highlight){
+
+  return `
+    <g id="${id}">
+
+      ${line(
+        "M0 48Q-7 10 3-37 M-1 26Q-25 10-26-11 M-14 15Q-34 19-39 0 M-23 1Q-15-9-19-22 M1 7Q24-7 22-29 M11-2Q34-1 36-19 M1-13Q-9-25-8-39 M-2 37Q19 21 18 6 M13 25Q29 24 34 12",
+        color,8
+      )}
+
+      ${line(
+        "M-2 44Q-6 9 2-35 M-3 23Q-23 10-26-10 M2 4Q20-8 21-27",
+        highlight,2.7
+      )}
+
+    </g>
+  `;
+}
+
+function buildAssets(){
+
+  let a="";
+
+  const gradients=[
+
+    ["envBack","e9f8ff aad4ee 709fc5","d"],
+    ["iceLeft","e9f7ff b5ddf5 7eadd4","d"],
+    ["iceRight","e4f6ff b4d6f0 77a5c9","reverse"],
+    ["iceBottom","e4f6ff c2e1f5 96bfe1 79a8cc","d"],
+    ["lidGrad","ffffff f8fcff d5eaf9","v"],
+
+    ["silver","ffffff adc8df f9feff 96b5d0 f9fdff","d"],
+    ["sapphire","c6f3ff 65b6ee 3a80c9 21548e","r"],
+
+    ["cardPaper","ffffff f9fcff edf5fc","d"],
+
+    ["pearlWhite",
+     "ffffff f8fcff dcebf8 a9c5df 789bbb","r"],
+
+    ["pearlGold",
+     "fffdf4 f9efd8 ecd3a0 d3ab67 a97f42","r"],
+
+    ["dropPaint",
+     "ffffff/0/.98 e3f7ff/.26/.72 78b9e2/.72/.42 528ab7/1/.81",
+     "r"],
+
+    ["shellBlue","ffffff eaf5ff b6d5ed 86aaca","d"],
+    ["shellPink","ffffff fdeef3 f2cdd9 d8a2b5","d"],
+
+    ["starBlue","f7fcff bfdef4 78acd1","d"],
+    ["starPeach","fff6ea ffd9b4 eca26c","d"],
+
+    ["roseBlueG","eef8ff b7d9f3 78aed7 4e82b0","r"],
+    ["rosePinkG","fff5f8 f8ccd9 eda9bd cf7f9b","r"],
+    ["roseLilacG","f7f5ff d9d2f2 b1a6df 8b7ac5","r"],
+
+    ["creamPaint","ffffff f6f5fd c9c4e2","v"],
+
+    ["bowGrad","f3faff d7edff a8d1f1 c7e6fc 7daed8","d"],
+    ["bowShade","e7a9bf f3cdda fdeff4","h"],
+
+    ["giftBlue","d5eeff 9ec8eb 628fbd","d"],
+    ["giftPink","ffeafa edc7df c38fb5","d"],
+    ["giftViolet","eeecff c8c7f0 8588c3","d"],
+    ["giftRibbon","c2d9ef ffffff a7c4de","h"],
+
+    ["cakeBody",
+     "6997bc/0 99c5e4/.09 c3e3f7/.25 e2f3fc/.42 c7e7f8/.6 9cc8e8/.79 75a6ce/.94 94c1df/1",
+     "h"],
+
+    ["cakeUpper",
+     "8bb9dc/0 b5d8f0/.09 d8effb/.26 eaf7fe/.43 d6eefb/.62 b1d7ed/.79 90bce0/.94 b0d4ed/1",
+     "h"],
+
+    ["cakeDepth",
+     "ffffff/0/.27 e6f3fc/.34/.04 587bbb/.62/0 435795/1/.29",
+     "v"],
+
+    ["cakeLight",
+     "ffffff/0/.26 ffffff/.55/.07 ffffff/1/0",
+     "r"],
+
+    ["cakeTop","f7fcff e7f5fe d1e8f8 aed2eb","r"],
+
+    ["platePaint","fafcff e1ebfa a9c1de","d"],
+
+    ["plateShade",
+     "45518b/0/.36 45518b/.68/.2 45518b/1/0",
+     "center"],
+
+    ["candlePaint",
+     "acbadd f0f3ff fefeff c5cbea 929fcc","h"],
+
+    ["flamePaint","fff9de ffe9a7 ffb966 ef8d4f","v"],
+
+    ["flameHalo",
+     "fff4c7/0/.94 ffe2a0/.43/.43 ffe6af/1/0",
+     "center"],
+
+    ["eggShellPaint","ffffff f4f4fc ccd0ea 9aa2cf","r"]
+
+  ];
+
+  gradients.forEach(g=>{
+    a+=gradient(...g);
+  });
+
+  a+=`
+
+    <pattern id="tapePat"
+             width="26" height="26"
+             patternUnits="userSpaceOnUse"
+             patternTransform="rotate(30)">
+
+      <rect width="26" height="26" fill="#ecf6ff"/>
+
+      <rect width="12" height="26" fill="#aacde9"/>
+
+    </pattern>
+
+    <path id="paperHeart"
+          d="M0-2C-5-11-13-5-7 2
+             L0 9L7 2C13-5 5-11 0-2Z"/>
+
+    <g id="pearl">
+
+      ${circle(0,2.2,8.1,"#477da3",.19)}
+
+      <circle r="8" fill="url(#pearlWhite)"
+              stroke="#eaf7ff" stroke-width=".6"/>
+
+      ${circle(-2.5,-3,2.3,"white",.9)}
+
+    </g>
+
+    <g id="goldPearl">
+
+      ${circle(0,2.2,8.1,"#8a6a3a",.22)}
+
+      <circle r="8" fill="url(#pearlGold)"
+              stroke="#fbf3e2" stroke-width=".6"/>
+
+      ${circle(-2.5,-3,2.3,"#fffdf2",.95)}
+
+    </g>
+
+    <g id="drop">
+
+      ${ellipse(0,3,8.4,10.2,"#4a81ad",.18)}
+
+      <ellipse rx="8" ry="10"
+               fill="url(#dropPaint)"
+               stroke="#e6f7ff" stroke-width=".8"/>
+
+      ${ellipse(-2.8,-3.5,2.3,3.5,"white",.9)}
+
+      ${line("M-3 7Q3 9 5 4","#fff",1.2)}
+
+    </g>
+
+    <g id="spark">
+
+      <path d="M0-15Q2-2 12 0Q2 2 0 15
+               Q-2 2-12 0Q-2-2 0-15Z"
+            fill="#fff"/>
+
+    </g>
+
+    <g id="tinyStar">
+
+      <path d="M0-13L3.4-4.5 13-4 5.5 2
+               8 11 0 6-8 11-5.5 2-13-4-3.4-4.5Z"
+            fill="#f5f8ff"
+            stroke="#9eb9d8"
+            stroke-width="1.5"
+            stroke-linejoin="round"/>
+
+    </g>
+
+    <g id="snowArm">
+
+      <path d="M0 0V-27
+               M0-18L-7-23M0-18L7-23
+               M0-10L-5-14M0-10L5-14"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            fill="none"/>
+
+    </g>
+
+    <g id="snowflake">
+
+      ${Array.from({length:6},(_,i)=>
+        `<use href="#snowArm" transform="rotate(${i*60})"/>`
+      ).join("")}
+
+      <path d="M0-5L4.3-2.5V2.5L0 5-4.3 2.5V-2.5Z"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.5"/>
+
+    </g>
+
+    <g id="cream">
+
+      ${ellipse(0,5,14,7,"#687fa8",.2)}
+
+      <path d="M-14 3Q-15-5-7-7
+               Q-4-14 4-15
+               Q14-12 11-5
+               Q18 0 12 6
+               Q0 13-12 7Q-15 6-14 3Z"
+            fill="url(#creamPaint)"
+            stroke="#c9c3e2"
+            stroke-width=".85"/>
+
+      ${line(
+        "M-8 4Q-10-5 0-10M-2 7Q-1-5 7-8M5 6Q9 3 10-3",
+        "#fff",2.3
+      )}
+
+    </g>
+
+  `;
+
+  a+=roseAsset(
+    "rose","roseBlueG",
+    "#6596be","#e4f4ff","#6c9ec7"
+  );
+
+  a+=roseAsset(
+    "rosePink","rosePinkG",
+    "#df98b1","#fdf1f5","#d48ba4"
+  );
+
+  a+=roseAsset(
+    "roseLilac","roseLilacG",
+    "#a294d4","#f1edfc","#9583c8"
+  );
+
+  a+=shellAsset(
+    "shell","shellBlue","#8eb8d7","#85b1d3"
+  );
+
+  a+=shellAsset(
+    "shellBlush","shellPink","#dfb0c0","#d9a4b8"
+  );
+
+  a+=starfishAsset(
+    "starfish","starBlue","#81accc"
+  );
+
+  a+=starfishAsset(
+    "starfishPeach","starPeach","#e5a271"
+  );
+
+  a+=coralAsset("coral","#72b5d6","#c8eaf6");
+
+  a+=coralAsset("coralPink","#f0a7bb","#ffdce5");
+
+  /* 荷叶边蝴蝶结 */
+
+  a+=`
+
+    <g id="bowWing">
+
+      <path d="M-6-8
+               C-21-22-34-35-47-36
+               Q-54-42-61-35
+               Q-73-39-76-28
+               Q-87-25-83-15
+               Q-92-5-84 3
+               Q-89 13-78 18
+               Q-80 30-68 30
+               Q-61 39-50 32
+               Q-37 38-31 29
+               Q-19 29-6 11Z"
+            fill="url(#bowGrad)"
+            stroke="#6696c1"
+            stroke-width="3"
+            stroke-linejoin="round"/>
+
+      <path d="M-10-4Q-31-12-58-26
+               Q-76-33-77-13
+               Q-79 8-67 17
+               Q-57 22-43 16
+               Q-27 9-10 6Z"
+            fill="url(#bowShade)"
+            opacity=".94"/>
+
+      <path d="M-11-1Q-34-16-55-20
+               Q-71-22-74-9
+               Q-74 8-62 12
+               Q-39 18-11 6Z"
+            fill="#f2c6d6"
+            stroke="#dda3b8"
+            stroke-width="2"/>
+
+      ${line(
+        "M-8-5Q-29-28-51-30 M-10 8Q-29 24-53 26 M-9 1Q-31-2-50-9",
+        "#fff5f8",3.4
+      )}
+
+      ${line(
+        "M-11-2Q-25-17-39-18 M-11 6Q-25 13-43 14",
+        "#c98ba3",1.8
+      )}
+
+      ${line(
+        "M-48-33Q-53-27-60-33Q-65-26-73-27Q-70-19-80-14Q-75-6-81 2Q-74 9-76 16Q-67 18-67 26Q-57 23-50 30",
+        "#f7fcff",2.4
+      )}
+
+    </g>
+
+    <g id="bow">
+
+      <path d="M-12 3
+               C-20 22-44 37-49 66
+               Q-55 75-44 78
+               Q-42 88-32 83
+               Q-25 91-17 80
+               Q-5 85-4 71
+               Q-8 45 9 9Z"
+            fill="url(#bowGrad)"
+            stroke="#6695c0"
+            stroke-width="3"/>
+
+      <path d="M6 4
+               C17 26 45 33 53 54
+               Q62 60 55 69
+               Q58 82 45 79
+               Q39 90 29 81
+               Q17 86 16 73
+               Q18 44-9 11Z"
+            fill="url(#bowGrad)"
+            stroke="#6798c3"
+            stroke-width="3"/>
+
+      ${line(
+        "M-7 15Q-34 40-36 72 M3 14Q28 37 36 72",
+        "#c994ab",2.3
+      )}
+
+      ${line(
+        "M-13 22Q-40 49-43 68 M11 20Q39 40 47 65",
+        "#fff0f5",3.5
+      )}
+
+      ${line(
+        "M-45 73Q-40 68-34 76Q-29 70-22 78Q-17 71-9 73 M20 72Q27 67 32 76Q38 70 44 75Q46 68 52 70",
+        "#fdf3f7",2.7
+      )}
+
+      <use href="#bowWing"/>
+
+      <use href="#bowWing"
+           transform="scale(-1 1) rotate(-7)"/>
+
+      <path d="M-12-13Q0-21 13-12
+               Q18 1 10 15
+               Q-1 20-13 12Q-18 0-12-13Z"
+            fill="url(#bowGrad)"
+            stroke="#6495bf"
+            stroke-width="3"/>
+
+      ${line(
+        "M-7-10Q-13 3-5 11M5-10Q11 0 5 11",
+        "#f4fbff",2.5
+      )}
+
+      ${use("pearl",0,0,.68)}
+
+    </g>
+
+  `;
+
+  $("assets").innerHTML=a;
+}
+
+buildAssets();
+
+/* =====================================
+   3. Web Audio 背景音乐和互动音效
+===================================== */
+
+let audioContext=null;
+let masterGain=null;
+let bgGain=null;
+
+let musicEnabled=true;
+let musicTimer=null;
+
+let nextNoteTime=0;
+let melodyIndex=0;
+
+const beat=.62;
+
+/*
+  公版乐谱：
+  Mildred J. Hill，《Good-Morning to All》，
+  1893年初版 Song Stories for the Kindergarten。
+  使用其公版旋律，以钟琴音色演奏。
+*/
+
+const MELODY=[
+  [67,.5],[67,.5],[69,1],[67,1],[72,1],[71,2],
+  [67,.5],[67,.5],[69,1],[67,1],[74,1],[72,2],
+  [67,.5],[67,.5],[79,1],[76,1],[72,1],[71,1],[69,2],
+  [77,.5],[77,.5],[76,1],[72,1],[74,1],[72,2],
+  [0,3]
+];
+
+function synth(
+  frequency,start,duration,volume,destination,type="sine"
+){
+
+  if(!audioContext || !destination) return;
+
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  osc.type=type;
+
+  osc.frequency.setValueAtTime(frequency,start);
+
+  gain.gain.setValueAtTime(.0001,start);
+
+  gain.gain.exponentialRampToValueAtTime(
+    Math.max(.0002,volume),start+.023
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .0001,start+duration
+  );
+
+  osc.connect(gain);
+  gain.connect(destination);
+
+  osc.start(start);
+  osc.stop(start+duration+.03);
+
+  osc.onended=()=>{
+    osc.disconnect();
+    gain.disconnect();
+  };
+}
+
+function scheduleMusic(){
+
+  if(
+    !musicEnabled ||
+    !audioContext ||
+    document.hidden ||
+    audioContext.state!=="running"
+  ) return;
+
+  const now=audioContext.currentTime;
+
+  if(nextNoteTime<now-.2){
+    nextNoteTime=now+.05;
+  }
+
+  while(nextNoteTime<now+.23){
+
+    const [midi,length]=MELODY[melodyIndex];
+
+    if(midi){
+
+      const hz=440*Math.pow(2,(midi-69)/12);
+
+      const duration=length*beat;
+
+      synth(
+        hz,nextNoteTime,
+        duration+1.05,.19,bgGain
+      );
+
+      synth(
+        hz*2,nextNoteTime+.008,
+        duration*.55+.39,.033,bgGain
+      );
+
+      synth(
+        hz/2,nextNoteTime+.004,
+        duration+.35,.038,bgGain
+      );
+    }
+
+    nextNoteTime+=length*beat;
+
+    melodyIndex=(melodyIndex+1)%MELODY.length;
+  }
+}
+
+function startMusic(){
+
+  if(!audioContext || !musicEnabled || musicTimer) return;
+
+  nextNoteTime=audioContext.currentTime+.08;
+
+  bgGain.gain.cancelScheduledValues(
+    audioContext.currentTime
+  );
+
+  bgGain.gain.setTargetAtTime(
+    .38,audioContext.currentTime,.12
+  );
+
+  scheduleMusic();
+
+  musicTimer=setInterval(scheduleMusic,110);
+}
+
+function ensureAudio(){
+
+  if(!musicEnabled) return false;
+
+  try{
+
+    if(!audioContext){
+
+      const AudioClass=
+        window.AudioContext || window.webkitAudioContext;
+
+      if(!AudioClass) return false;
+
+      audioContext=new AudioClass();
+
+      masterGain=audioContext.createGain();
+
+      masterGain.gain.value=.65;
+
+      masterGain.connect(audioContext.destination);
+
+      bgGain=audioContext.createGain();
+
+      bgGain.gain.value=.38;
+
+      bgGain.connect(masterGain);
+    }
+
+    if(audioContext.state==="suspended"){
+
+      audioContext.resume().catch(()=>{});
+    }
+
+    startMusic();
+
+    return true;
+
+  }catch(error){
+
+    return false;
+  }
+}
+
+function sound(type="tap"){
+
+  if(!musicEnabled || !ensureAudio()) return;
+
+  const at=audioContext.currentTime+.008;
+
+  const sounds={
+
+    tap:[[820,0,.21,.095]],
+
+    jewel:[
+      [980,0,.44,.1],
+      [1480,.07,.65,.065]
+    ],
+
+    gift:[
+      [630,0,.26,.13],
+      [1050,.085,.36,.09],
+      [1570,.16,.52,.065]
+    ],
+
+    reward:[
+      [760,0,.38,.1],
+      [1140,.11,.47,.085],
+      [1520,.22,.68,.08],
+      [2280,.34,.85,.05]
+    ],
+
+    cat:[
+      [570,0,.18,.1],
+      [760,.07,.24,.09]
+    ],
+
+    guitar:[
+      [329.63,0,.66,.13],
+      [659.26,.012,.34,.045]
+    ],
+
+    egg:[
+      [210,0,.12,.13],
+      [430,.035,.1,.07]
+    ],
+
+    bunny:[
+      [910,0,.18,.1],
+      [1170,.06,.21,.07]
+    ],
+
+    peek:[
+      [720,0,.19,.09],
+      [1040,.09,.26,.08],
+      [1380,.155,.34,.045]
+    ],
+
+    annoyed:[
+      [290,0,.14,.1],
+      [230,.12,.19,.08]
+    ],
+
+    bite:[
+      [250,0,.12,.12],
+      [170,.08,.15,.1]
+    ],
+
+    error:[
+      [310,0,.22,.1],
+      [236,.09,.23,.08]
+    ],
+
+    light:[
+      [980,0,.28,.08],
+      [1320,.06,.26,.05]
+    ]
+  };
+
+  const list=sounds[type] || sounds.tap;
+
+  list.forEach(([hz,offset,duration,volume])=>{
+
+    synth(
+      hz,at+offset,duration,volume,masterGain
+    );
+  });
+}
+
+let noiseBuffer=null;
+
+function windSound(duration=1.25){
+
+  if(!musicEnabled || !ensureAudio()) return;
+
+  const ctx=audioContext;
+
+  if(!noiseBuffer){
+
+    noiseBuffer=ctx.createBuffer(
+      1,Math.floor(ctx.sampleRate*2),ctx.sampleRate
+    );
+
+    const data=noiseBuffer.getChannelData(0);
+
+    for(let i=0;i<data.length;i++){
+      data[i]=Math.random()*2-1;
+    }
+  }
+
+  const source=ctx.createBufferSource();
+
+  const filter=ctx.createBiquadFilter();
+
+  const gain=ctx.createGain();
+
+  const now=ctx.currentTime;
+
+  filter.type="lowpass";
+
+  filter.frequency.setValueAtTime(1150,now);
+
+  filter.frequency.linearRampToValueAtTime(
+    420,now+duration
+  );
+
+  gain.gain.setValueAtTime(.0001,now);
+
+  gain.gain.linearRampToValueAtTime(
+    .105,now+Math.min(.22,duration*.3)
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .0001,now+duration
+  );
+
+  source.buffer=noiseBuffer;
+
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(masterGain);
+
+  source.start(now);
+  source.stop(now+duration+.03);
+
+  source.onended=()=>{
+    source.disconnect();
+    filter.disconnect();
+    gain.disconnect();
+  };
+}
+
+$("musicBtn").onclick=event=>{
+
+  event.stopPropagation();
+
+  musicEnabled=!musicEnabled;
+
+  $("musicBtn").classList.toggle("muted",!musicEnabled);
+
+  $("musicBtn").setAttribute(
+    "aria-label",
+    musicEnabled ? "关闭音乐" : "开启音乐"
+  );
+
+  if(musicEnabled){
+
+    ensureAudio();
+
+  }else{
+
+    clearInterval(musicTimer);
+
+    musicTimer=null;
+
+    if(audioContext && bgGain){
+
+      bgGain.gain.setTargetAtTime(
+        0,audioContext.currentTime,.05
+      );
+    }
+  }
+};
+
+document.addEventListener("pointerdown",event=>{
+
+  if(event.target.closest("#musicBtn")) return;
+
+  if(musicEnabled) ensureAudio();
+
+},{passive:true});
+
+document.addEventListener("keydown",event=>{
+
+  if(
+    musicEnabled &&
+    (event.key==="Enter" || event.key===" ")
+  ){
+    ensureAudio();
+  }
+});
+
+document.addEventListener("visibilitychange",()=>{
+
+  refreshPause();
+
+  if(!audioContext) return;
+
+  if(document.hidden){
+
+    audioContext.suspend().catch(()=>{});
+
+  }else if(musicEnabled){
+
+    audioContext.resume().catch(()=>{});
+  }
+});
+
+/* =====================================
+   4. 星光和彩纸
+===================================== */
+
+function makeDust(id,count,colors=["#ffffff"]){
+
+  const fragment=document.createDocumentFragment();
+
+  for(let i=0;i<count;i++){
+
+    const el=document.createElement("i");
+
+    const star=i%5===0;
+
+    const size=star ? rand(8,19) : rand(1.6,5.2);
+
+    el.style.cssText=`
+      left:${rand(0,100)}%;
+      top:${rand(0,100)}%;
+      width:${size}px;
+      height:${size}px;
+      background:${colors[i%colors.length]};
+      opacity:${rand(.3,.88)};
+      animation-duration:${rand(2.8,5.8)}s;
+      animation-delay:${-rand(0,5)}s;
+    `;
+
+    if(star) el.classList.add("star");
+
+    if(i<18) el.classList.add("tw");
+
+    fragment.appendChild(el);
+  }
+
+  $(id).appendChild(fragment);
+}
+
+makeDust("envelopeDust",48);
+
+makeDust("cakeDust",65,[
+  "#ffffff",
+  "#ffdce9",
+  "#fff0cf",
+  "#dfd7ff",
+  "#d3edff",
+  "#ffffff"
+]);
+
+function burst(x,y,count=18){
+
+  if(reducedMotion) count=Math.min(count,7);
+
+  const colors=[
+    "#ffffff",
+    "#ffdcea",
+    "#c9c4f2",
+    "#ffe8bd",
+    "#bfe3f7",
+    "#f4c3d5"
+  ];
+
+  for(let i=0;i<count;i++){
+
+    const el=document.createElement("i");
+
+    const angle=rand(0,Math.PI*2);
+
+    const distance=rand(45,125);
+
+    const dx=Math.cos(angle)*distance;
+    const dy=Math.sin(angle)*distance;
+
+    el.className="fxPiece";
+
+    el.style.cssText=`
+      left:${x}px;
+      top:${y}px;
+      width:${rand(4,8)}px;
+      height:${rand(5,11)}px;
+      background:${colors[i%colors.length]};
+      border-radius:${i%3===0 ? "50%" : "2px"};
+    `;
+
+    $("confettiLayer").appendChild(el);
+
+    motion(el,[
+
+      {
+        opacity:0,
+        transform:"translate3d(0,0,0) scale(.3)"
+      },
+
+      {
+        offset:.16,
+        opacity:1,
+        transform:`translate3d(${dx*.4}px,${dy*.4-15}px,0)
+                   rotate(65deg) scale(1)`
+      },
+
+      {
+        opacity:0,
+        transform:`translate3d(${dx}px,${dy+65}px,0)
+                   rotate(${rand(200,560)}deg) scale(.55)`
+      }
+
+    ],rand(690,1120),"cubic-bezier(.18,.65,.35,1)")
+    .then(()=>el.remove());
+  }
+}
+
+function burstAt(el,count=16){
+
+  const p=centerOf(el);
+
+  burst(p.x,p.y,count);
+}
+
+function floatNote(){
+
+  const p=centerOf($("guitarGroup"));
+
+  const note=document.createElement("span");
+
+  note.className="noteFx";
+
+  note.textContent="🎵";
+
+  note.style.left=p.x+"px";
+
+  note.style.top=(p.y-25)+"px";
+
+  $("confettiLayer").appendChild(note);
+
+  motion(note,[
+
+    {
+      opacity:0,
+      transform:"translate3d(0,0,0) scale(.4) rotate(-15deg)"
+    },
+
+    {
+      offset:.23,
+      opacity:1,
+      transform:"translate3d(0,-18px,0) scale(1.2) rotate(9deg)"
+    },
+
+    {
+      opacity:0,
+      transform:`translate3d(${rand(-32,35)}px,-105px,0)
+                 scale(.84) rotate(-13deg)`
+    }
+
+  ],1150).then(()=>note.remove());
+}
+
+/* =====================================
+   5. 信封珍珠链与水滴
+===================================== */
+
+function drawEnvelope(){
+
+  let chain="";
+
+  function strand(x1,y1,cx,cy,x2,y2,n,size){
+
+    chain+=line(
+      `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`,
+      "#d9ebfa",2.3
+    );
+
+    for(let i=0;i<=n;i++){
+
+      const t=i/n;
+
+      const x=
+        (1-t)*(1-t)*x1+
+        2*(1-t)*t*cx+t*t*x2;
+
+      const y=
+        (1-t)*(1-t)*y1+
+        2*(1-t)*t*cy+t*t*y2;
+
+      chain+=use(
+        "pearl",x,y,
+        size*(.9+.12*Math.sin(i*.6))
+      );
+    }
+  }
+
+  strand(4,92,105,224,265,209,24,.76);
+
+  strand(335,209,473,245,596,78,25,.76);
+
+  strand(13,96,118,255,272,219,31,.43);
+
+  strand(329,217,490,272,587,90,30,.43);
+
+  $("pearlChain").innerHTML=chain;
+
+  const drops=[
+    [43,175,.65,-18],
+    [102,224,.85,25],
+    [78,347,.52,11],
+    [161,286,.76,-11],
+    [228,327,.65,12],
+    [378,321,.84,-15],
+    [427,349,.48,21],
+    [528,240,.91,7],
+    [565,291,.52,-22],
+    [484,270,.44,6],
+    [120,343,.34,-10],
+    [535,327,.55,15]
+  ];
+
+  $("envelopeDrops").innerHTML=
+    drops.map(a=>use("drop",...a)).join("");
+}
+
+drawEnvelope();
+
+/* =====================================
+   6. 贺卡背景雪花
+===================================== */
+
+function drawCardBackground(){
+
+  const svg=$("cardBackdrop");
+
+  const w=svg.clientWidth || innerWidth;
+
+  const h=svg.clientHeight || innerHeight;
+
+  svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+
+  const size=clamp(Math.min(w,h)/390,.78,1.65);
+
+  const flakes=[
+    [.09,.12,.95,15],
+    [.27,.08,.44,-6],
+    [.83,.14,.87,13],
+    [.94,.31,.58,-14],
+    [.055,.43,.7,8],
+    [.945,.65,.78,16],
+    [.1,.79,.85,-14],
+    [.79,.87,1.05,9],
+    [.25,.93,.5,12],
+    [.91,.97,.55,-9]
+  ];
+
+  svg.innerHTML=flakes.map(([x,y,s,r],i)=>
+
+    use(
+      "snowflake",
+      x*w,y*h,s*size,r,
+      `color="${i%3===0 ? "#9dbad4" : "#ffffff"}"
+       opacity="${i%3===0 ? .55 : .74}"`
+    )
+
+  ).join("");
+}
+
+/* =====================================
+   7. 三幕场景切换
+===================================== */
+
+async function switchScene(oldID,newID){
+
+  const oldScene=$(oldID);
+
+  const newScene=$(newID);
+
+  newScene.hidden=false;
+
+  oldScene.style.zIndex="6";
+
+  newScene.style.zIndex="7";
+
+  if(newID==="cardScene"){
+
+    drawCardBackground();
+  }
+
+  if(newID==="cakeScene"){
+
+    drawBackgroundDecor();
+
+    layoutCakeScene();
+  }
+
+  await Promise.all([
+
+    motion(oldScene,[
+      {opacity:1},
+      {opacity:0}
+    ],720,ease,"forwards"),
+
+    motion(newScene,[
+      {opacity:0,transform:"scale(1.025)"},
+      {opacity:1,transform:"scale(1)"}
+    ],830)
+
+  ]);
+
+  oldScene.hidden=true;
+
+  oldScene.style.zIndex="";
+
+  newScene.style.zIndex="";
+
+  if(newID==="cakeScene"){
+
+    layoutCakeScene();
+  }
+}
+
+async function openEnvelope(){
+
+  if(sceneBusy || currentScene!=="envelope") return;
+
+  lockScene(true);
+
+  try{
+
+    ensureAudio();
+
+    sound("jewel");
+
+    burstAt($("sealArt"),15);
+
+    motion($("openHint"),[
+      {opacity:1},
+      {opacity:0,transform:"translateY(8px)"}
+    ],280,ease,"forwards");
+
+    await motion($("sealArt"),[
+
+      {
+        opacity:1,
+        transform:"translate3d(0,0,0) scale(1)"
+      },
+
+      {
+        offset:.36,
+        opacity:1,
+        transform:"translate3d(0,-4px,0) scale(1.035)"
+      },
+
+      {
+        opacity:0,
+        transform:"translate3d(0,23px,0) scale(.94)"
+      }
+
+    ],490,ease,"forwards");
+
+    motion($("envWrap"),[
+      "translate3d(0,0,0)",
+      "translate3d(0,21%,0)"
+    ],1190,ease,"forwards");
+
+    await motion($("envFlap"),[
+
+      {
+        transform:"perspective(1450px) rotateX(0deg)"
+      },
+
+      {
+        offset:.49,
+        transform:"perspective(1450px) rotateX(91deg)"
+      },
+
+      {
+        transform:"perspective(1450px) rotateX(179deg)"
+      }
+
+    ],1320,"cubic-bezier(.42,.04,.25,1)","forwards");
+
+    $("envFlap").style.zIndex="1";
+
+    await wait(100);
+
+    await motion($("envLetter"),[
+      "translate3d(0,0,0)",
+      "translate3d(0,-53%,0)"
+    ],900,ease,"forwards");
+
+    await wait(130);
+
+    await switchScene("envelopeScene","cardScene");
+
+    currentScene="card";
+
+  }finally{
+
+    lockScene(false);
+  }
+}
+
+$("sealHit").onclick=openEnvelope;
+
+$("openHint").onclick=openEnvelope;
+
+async function openCard(){
+
+  if(sceneBusy || currentScene!=="card") return;
+
+  lockScene(true);
+
+  try{
+
+    sound("gift");
+
+    burstAt($("cardButton"),22);
+
+    await motion($("cardButton"),[
+
+      {
+        transform:"scale(1)",
+        opacity:1
+      },
+
+      {
+        offset:.4,
+        transform:"scale(1.025)",
+        opacity:1
+      },
+
+      {
+        transform:"scale(.95)",
+        opacity:.25
+      }
+
+    ],590,ease,"forwards");
+
+    await switchScene("cardScene","cakeScene");
+
+    currentScene="cake";
+
+  }finally{
+
+    lockScene(false);
+  }
+}
+
+$("cardButton").onclick=openCard;
+
+$("cardHint").onclick=openCard;
+
+/* =====================================
+   8. 多彩旗帜和五线谱
+===================================== */
+
+function drawBackgroundDecor(){
+
+  const svg=$("bunting");
+
+  const w=svg.clientWidth || innerWidth;
+
+  const h=svg.clientHeight || 125;
+
+  svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+
+  const colors=[
+    "#fefefe",
+    "#f6c9d8",
+    "#a5c4e8",
+    "#d8ccf0",
+    "#f7e6bc",
+    "#b3e0d6",
+    "#f9d3c4"
+  ];
+
+  let html="";
+
+  function strand(x1,y1,cx,cy,x2,y2,n,scale){
+
+    const point=t=>({
+
+      x:(1-t)*(1-t)*x1+
+        2*(1-t)*t*cx+t*t*x2,
+
+      y:(1-t)*(1-t)*y1+
+        2*(1-t)*t*cy+t*t*y2
+    });
+
+    html+=line(
+      `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`,
+      "#7d84ad",3.7,.32
+    );
+
+    html+=line(
+      `M${x1} ${y1-2}
+       Q${cx} ${cy-2} ${x2} ${y2-2}`,
+      "#f8f7ff",2.3
+    );
+
+    for(let i=0;i<n;i++){
+
+      const a=point((i+.08)/n);
+
+      const b=point((i+.89)/n);
+
+      const x=(a.x+b.x)/2;
+      const y=(a.y+b.y)/2;
+
+      const length=
+        Math.min(h*.35,Math.abs(b.x-a.x)*1.1)*
+        scale*(.93+.13*Math.sin(i*2.7));
+
+      const shift=Math.sin(i*1.9)*4;
+
+      html+=path(
+        `M${a.x} ${a.y}
+         L${b.x} ${b.y}
+         L${x+shift} ${y+length}Z`,
+        colors[i%colors.length],
+        'stroke="#fffdf8" stroke-width="1.3"'
+      );
+
+      html+=path(
+        `M${a.x+2} ${a.y+2}
+         L${x} ${y+3}
+         L${x+shift} ${y+length-3}Z`,
+        "#fff",'opacity=".15"'
+      );
+
+      if(i%3===0){
+
+        html+=circle(
+          x,y+length*.36,
+          Math.min(3.5,length*.09),"#fff"
+        );
+
+      }else if(i%3===1){
+
+        html+=line(
+          `M${a.x+(x-a.x)*.48} ${y+length*.28}
+           L${b.x+(x-b.x)*.48} ${y+length*.28}`,
+          "#fff",2,.7
+        );
+      }
+    }
+  }
+
+  const n=Math.max(9,Math.round(w/58));
+
+  strand(
+    -28,-h*.16,
+    w*.31,h*1.01,
+    w+40,-h*.29,
+    n,1
+  );
+
+  strand(
+    -30,-h*.39,
+    w*.62,h*.58,
+    w+35,-h*.08,
+    n+4,.68
+  );
+
+  svg.innerHTML=html;
+
+  const staff=$("musicStaff");
+
+  const H=staff.clientHeight || innerHeight;
+
+  staff.setAttribute("viewBox",`0 0 ${w} ${H}`);
+
+  const gap=clamp(w*.011,5,13);
+
+  let notes="";
+
+  for(let i=0;i<5;i++){
+
+    const y=i*gap;
+
+    notes+=line(
+      `M-40 ${H*.37+y}
+       C${w*.16} ${H*.25+y}
+        ${w*.26} ${H*.56+y}
+        ${w*.45} ${H*.38+y}
+       S${w*.73} ${H*.27+y}
+        ${w*.85} ${H*.48+y}
+       Q${w*.95} ${H*.55+y}
+        ${w+40} ${H*.38+y}`,
+      "#ffffff",
+      clamp(w*.0018,1.4,2.8),.57
+    );
+  }
+
+  function note(x,y,s,r){
+
+    return `
+      <g transform="translate(${x*w} ${y*H})
+                    rotate(${r}) scale(${s})"
+         fill="#fff">
+
+        <ellipse cx="-9" cy="23"
+                 rx="13" ry="9"
+                 transform="rotate(-22 -9 23)"/>
+
+        <path d="M1 22V-36Q31-24 22-4Q20-17 1-19"
+              stroke="#fff"
+              stroke-width="4.7"
+              stroke-linejoin="round"/>
+
+      </g>
+    `;
+  }
+
+  const s=clamp(w/1150,.42,1.1);
+
+  notes+=note(.075,.37,s,-13);
+
+  notes+=note(.22,.48,s*.78,15);
+
+  notes+=note(.345,.32,s*.87,-9);
+
+  notes+=note(.75,.33,s,12);
+
+  notes+=note(.916,.48,s*.88,-14);
+
+  notes+=note(.955,.35,s*.7,17);
+
+  staff.innerHTML=notes;
+}
+
+/* =====================================
+   9. 双层渐变蛋糕
+===================================== */
+
+function frontY(x,cx,cy,rx,ry){
+
+  const t=clamp((x-cx)/rx,-1,1);
+
+  return cy+ry*Math.sqrt(1-t*t);
+}
+
+function scallop(cx,cy,rx,ry,n,depth){
+
+  let d="";
+
+  for(let i=0;i<n;i++){
+
+    const a=i/n*Math.PI*2;
+    const b=(i+.5)/n*Math.PI*2;
+    const c=(i+1)/n*Math.PI*2;
+
+    const x=cx+Math.cos(a)*rx;
+    const y=cy+Math.sin(a)*ry;
+
+    const mx=cx+Math.cos(b)*(rx+depth);
+    const my=cy+Math.sin(b)*(ry+depth*.66);
+
+    const ex=cx+Math.cos(c)*rx;
+    const ey=cy+Math.sin(c)*ry;
+
+    if(i===0) d+=`M${x} ${y}`;
+
+    d+=`Q${mx} ${my} ${ex} ${ey}`;
+  }
+
+  return d+"Z";
+}
+
+function makeRnd(seed){
+
+  let value=seed;
+
+  return ()=>{
+
+    value=(value*9301+49297)%233280;
+
+    return value/233280;
+  };
+}
+
+/* 奶油抹面纹理 */
+
+function frostStrokes(
+  cx,top,bottom,rx,ry,seed,count
+){
+
+  const rnd=makeRnd(seed);
+
+  let html="";
+
+  for(let i=0;i<count;i++){
+
+    const w=rx*(.24+rnd()*.92);
+
+    const x=cx-rx*.93+(rx*1.86-w)*rnd();
+
+    const y=top+10+(bottom-top-24)*rnd();
+
+    const y1=frontY(x,cx,y,rx,ry);
+
+    const y2=frontY(x+w,cx,y,rx,ry);
+
+    const middle=
+      frontY(x+w*.5,cx,y,rx,ry)+rnd()*6-3;
+
+    const height=2+rnd()*8;
+
+    const color=i%3===0 ? "#6086b7" : "#ffffff";
+
+    html+=path(
+      `M${x} ${y1}
+       Q${x+w*.5} ${middle*2-(y1+y2)/2} ${x+w} ${y2}
+       Q${x+w*.62} ${middle*2-(y1+y2)/2+height}
+       ${x} ${y1+height*.35}Z`,
+      color,
+      `opacity="${.045+rnd()*.085}"`
+    );
+  }
+
+  return html;
+}
+
+/* 蕾丝垫纸 */
+
+function drawPlate(){
+
+  let html=ellipse(
+    405,809,376,126,"url(#plateShade)"
+  );
+
+  html+=path(
+    scallop(400,792,331,108,48,23),
+    "#98a6d1",
+    'stroke="#8794c8" stroke-width="1.5"'
+  );
+
+  html+=path(
+    scallop(400,782,331,108,48,23),
+    "url(#platePaint)",
+    'stroke="#eef4ff" stroke-width="3"'
+  );
+
+  html+=path(
+    scallop(400,779,318,100,48,15),
+    "#edf3fc",
+    'stroke="#fff" stroke-width="2"'
+  );
+
+  for(let i=0;i<56;i++){
+
+    const a=i/56*Math.PI*2;
+
+    const x=400+Math.cos(a)*315;
+
+    const y=782+Math.sin(a)*100;
+
+    html+=`
+      <ellipse cx="${x}" cy="${y}"
+               rx="6.6" ry="3.6"
+               fill="#a9b8de"
+               opacity=".72"
+               transform="rotate(${a*180/Math.PI} ${x} ${y})"/>
+    `;
+
+    html+=circle(
+      400+Math.cos(a)*301,
+      782+Math.sin(a)*91,
+      2.5,"#fff"
+    );
+  }
+
+  html+=`
+    <ellipse cx="400" cy="765"
+             rx="291" ry="91"
+             fill="#dce7fa"
+             stroke="#f6f9ff"
+             stroke-width="4"/>
+  `;
+
+  html+=ellipse(
+    402,762,270,89,"#7891b8",.24
+  );
+
+  html+=ellipse(
+    402,746,252,83,"#5879a9",.22
+  );
+
+  $("cakePlate").innerHTML=html;
+}
+
+/* 绘制单层蛋糕 */
+
+function tier(cx,top,bottom,rx,ry,small=false){
+
+  const left=cx-rx;
+  const right=cx+rx;
+
+  const clipID=small
+    ? "upperBodyClip"
+    : "lowerBodyClip";
+
+  const body=`
+    M${left} ${top}
+    V${bottom}
+    A${rx} ${ry} 0 0 0 ${right} ${bottom}
+    V${top}Z
+  `;
+
+  let html=`
+    <defs>
+      <clipPath id="${clipID}">
+        <path d="${body}"/>
+      </clipPath>
+    </defs>
+  `;
+
+  html+=path(
+    body,
+    small ? "url(#cakeUpper)" : "url(#cakeBody)",
+    'stroke="#a6c5df" stroke-width=".85"'
+  );
+
+  html+=path(body,"url(#cakeDepth)");
+
+  html+=path(body,"url(#cakeLight)");
+
+  html+=`
+    <g clip-path="url(#${clipID})">
+
+      ${frostStrokes(
+        cx,top,bottom,rx,ry,
+        small ? 7 : 19,
+        small ? 20 : 30
+      )}
+
+    </g>
+  `;
+
+  html+=line(
+    `M${left+8} ${top+9}V${bottom-5}`,
+    "#fff",4.4,.28
+  );
+
+  html+=line(
+    `M${right-7} ${top+9}V${bottom-4}`,
+    "#eff8ff",3,.43
+  );
+
+  /* 顶面 */
+
+  html+=`
+    <ellipse cx="${cx}" cy="${top}"
+             rx="${rx}" ry="${ry}"
+             fill="url(#cakeTop)"
+             stroke="#e4f1fc"
+             stroke-width="2.5"/>
+
+    <ellipse cx="${cx-2}" cy="${top-2}"
+             rx="${rx-10}" ry="${ry-5}"
+             fill="none"
+             stroke="#fff"
+             stroke-width="2.2"
+             opacity=".84"/>
+  `;
+
+  if(small){
+
+    for(let i=0;i<30;i++){
+
+      const a=i/30*Math.PI*2;
+
+      html+=use(
+        i%9===4 ? "goldPearl" : "pearl",
+        cx+Math.cos(a)*(rx-7),
+        top+Math.sin(a)*(ry-5),
+        .39
+      );
+    }
+  }
+
+  /* 奶油裙边 */
+
+  const drips=small ? 13 : 18;
+
+  for(let i=0;i<drips;i++){
+
+    const x1=left+5+(rx*2-10)*i/drips;
+
+    const x2=left+5+(rx*2-10)*(i+1)/drips;
+
+    const y1=frontY(x1,cx,top,rx,ry);
+
+    const y2=frontY(x2,cx,top,rx,ry);
+
+    const mid=(x1+x2)/2;
+
+    const avg=(y1+y2)/2;
+
+    const depth=small
+      ? 13+Math.sin(i*1.5)*3
+      : 17+Math.sin(i*1.8)*4;
+
+    html+=path(
+      `M${x1} ${y1-1}
+       Q${mid} ${avg+depth+4} ${x2} ${y2-1}
+       L${x2} ${y2-7}
+       Q${mid} ${avg-3} ${x1} ${y1-7}Z`,
+      "#5f75a8",
+      'opacity=".14"'
+    );
+
+    html+=path(
+      `M${x1} ${y1-3}
+       Q${mid} ${avg+depth} ${x2} ${y2-3}
+       L${x2} ${y2-9}
+       Q${mid} ${avg-7} ${x1} ${y1-9}Z`,
+      "url(#creamPaint)"
+    );
+
+    html+=line(
+      `M${x1} ${y1-2}
+       Q${mid} ${avg+depth} ${x2} ${y2-2}`,
+      "#fbfaff",2.5
+    );
+  }
+
+  /* 白金珍珠垂链 */
+
+  const swags=small ? 5 : 7;
+
+  for(let i=0;i<swags;i++){
+
+    const x1=left+9+(rx*2-18)*i/swags;
+
+    const x2=left+9+(rx*2-18)*(i+1)/swags;
+
+    const y1=frontY(x1,cx,top,rx,ry)+18;
+
+    const y2=frontY(x2,cx,top,rx,ry)+18;
+
+    const depth=small ? 31 : 38;
+
+    const mid=(x1+x2)/2;
+
+    const cy=(y1+y2)/2+depth;
+
+    html+=line(
+      `M${x1} ${y1}
+       Q${mid} ${cy} ${x2} ${y2}`,
+      "#f5f8ff",3.2
+    );
+
+    html+=line(
+      `M${x1} ${y1+6}
+       Q${mid} ${cy+7} ${x2} ${y2+6}`,
+      "#b7c6e8",1.5
+    );
+
+    for(let j=0;j<=9;j++){
+
+      const t=j/9;
+
+      const xx=
+        (1-t)*(1-t)*x1+
+        2*(1-t)*t*mid+t*t*x2;
+
+      const yy=
+        (1-t)*(1-t)*y1+
+        2*(1-t)*t*cy+t*t*y2;
+
+      html+=use(
+        j%4===2 ? "goldPearl" : "pearl",
+        xx,yy+5,
+        small ? .32 : .39
+      );
+    }
+
+    html+=use(
+      "pearl",x1,y1+2,
+      small ? .65 : .8
+    );
+
+    html+=use(
+      "tinyStar",
+      mid,(y1+y2)/2+depth*.5+14,
+      small ? .43 : .56,
+      i%2===0 ? 12 : -9
+    );
+  }
+
+  /* 底部奶油花边 */
+
+  html+=line(
+    `M${left} ${bottom+2}
+     A${rx} ${ry} 0 0 0 ${right} ${bottom+2}`,
+    "#718ab9",16,.34
+  );
+
+  html+=line(
+    `M${left} ${bottom-1}
+     A${rx} ${ry} 0 0 0 ${right} ${bottom-1}`,
+    "#dfe7f8",15
+  );
+
+  const creamCount=small ? 28 : 41;
+
+  for(let i=0;i<=creamCount;i++){
+
+    const t=i/creamCount;
+
+    const x=left+rx*2*t;
+
+    const y=frontY(x,cx,bottom,rx,ry)+1;
+
+    const scale=
+      (small ? .76 : .96)*
+      (.9+.1*Math.sin(t*Math.PI));
+
+    html+=use(
+      "cream",x,y,scale,Math.sin(i*.9)*10
+    );
+
+    if(i%2===0){
+
+      html+=use(
+        i%6===4 ? "goldPearl" : "pearl",
+        x,y-9,
+        small ? .43 : .52
+      );
+    }
+  }
+
+  return html;
+}
+
+function drawCake(){
+
+  drawPlate();
+
+  $("cakeDecorBack").innerHTML=[
+
+    use("coral",179,646,1.35,-19),
+    use("coralPink",615,642,1.18,24),
+
+    use("drop",161,574,2.1,-14),
+    use("drop",629,527,1.6,18),
+
+    use("spark",211,433,1.2,7),
+    use("spark",575,330,.86),
+    use("spark",239,345,.69),
+    use("spark",685,619,1.14),
+
+    use("tinyStar",190,522,.8,-18),
+    use("tinyStar",613,439,.65,13)
+
+  ].join("");
+
+  $("lowerCake").innerHTML=
+    tier(400,563,735,243,72);
+
+  $("betweenCake").innerHTML=[
+
+    ellipse(400,559,177,47,"#52699f",.16),
+    ellipse(400,552,161,43,"#52699f",.15),
+
+    use("coralPink",265,537,.84,-17),
+    use("coral",553,516,.86,19),
+
+    use("rosePink",211,559,1.08,-12),
+    use("rose",245,578,.82,20),
+
+    use("shellBlush",566,575,.98,24),
+    use("starfishPeach",598,553,.66,10),
+
+    use("pearl",275,582,1.28),
+    use("goldPearl",289,592,.82),
+    use("pearl",524,592,1.03),
+    use("pearl",623,590,1.08),
+
+    use("drop",227,499,1.3,-18)
+
+  ].join("");
+
+  $("upperCake").innerHTML=
+    tier(400,389,544,157,47,true);
+
+  $("upperDecor").innerHTML=[
+
+    use("coralPink",283,373,.64,-21),
+
+    use("roseLilac",279,389,.84,-12),
+    use("rosePink",311,404,.59,18),
+
+    use("shell",499,383,.72,23),
+    use("starfishPeach",526,366,.52,21),
+
+    use("pearl",322,377,.93),
+    use("pearl",470,383,1.1),
+    use("goldPearl",486,400,.75),
+    use("pearl",265,420,.78),
+
+    use("drop",305,347,1.3,-15)
+
+  ].join("");
+
+  let front=`
+
+    <text x="400" y="726"
+          font-family="Georgia,serif"
+          font-size="30"
+          font-style="italic"
+          font-weight="600"
+          text-anchor="middle"
+          letter-spacing="1.3"
+          fill="#6f7cae"
+          opacity=".74">
+      Happy Birthday
+    </text>
+
+    <text x="400" y="723"
+          font-family="Georgia,serif"
+          font-size="30"
+          font-style="italic"
+          font-weight="600"
+          text-anchor="middle"
+          letter-spacing="1.3"
+          fill="#fbfcff">
+      Happy Birthday
+    </text>
+
+  `;
+
+  front+=[
+
+    use("spark",270,708,.75),
+    use("spark",531,709,.59),
+
+    use("shellBlush",190,745,1.05,-25),
+    use("rosePink",245,778,1.08,-15),
+    use("rose",283,795,.75,12),
+    use("starfishPeach",328,795,.68,13),
+
+    use("coralPink",574,740,.86,15),
+    use("shell",576,782,1.13,13),
+    use("roseLilac",616,742,.8,-18),
+    use("starfish",518,798,.93,17),
+
+    use("goldPearl",201,784,1.28),
+    use("pearl",224,798,.78),
+    use("pearl",302,812,1.07),
+
+    use("pearl",466,807,1.4),
+    use("goldPearl",442,816,.95),
+    use("pearl",489,816,.71),
+
+    use("pearl",608,783,.96),
+    use("goldPearl",636,758,.7),
+
+    use("drop",347,831,1.1,-12),
+    use("drop",555,831,.86,15),
+
+    use("starfishPeach",294,513,.54,-23),
+    use("pearl",327,529,.72)
+
+  ].join("");
+
+  $("cakeFront").innerHTML=front;
+
+  $("cakeBow").innerHTML=
+    use("bow",508,425,.98,-7);
+}
+
+drawCake();
+
+/* =====================================
+   10. 三根独立蜡烛
+===================================== */
+
+const candleData=[
+  {x:358,y:382,h:74,color:"#8bbce2"},
+  {x:400,y:378,h:86,color:"#efb0c5"},
+  {x:442,y:382,h:72,color:"#b7a7e4"}
+];
+
+const candleLit=[true,true,true];
+
+let candleState="idle";
+
+function drawCandles(){
+
+  let html="";
+
+  candleData.forEach(({x,y,h,color},i)=>{
+
+    let stripes="";
+
+    for(let j=0;j<7;j++){
+
+      const sy=-h+9+j*15;
+
+      stripes+=line(
+        `M-10 ${sy}L10 ${sy-10}`,
+        color,4.4,.87
+      );
+    }
+
+    const hitLeft=i===0 ? -34 : -21;
+
+    const hitWidth=i===1 ? 42 : 55;
+
+    html+=`
+
+      <g id="candle${i}"
+         class="candle hot"
+         transform="translate(${x} ${y})"
+         aria-label="第${i+1}根蜡烛">
+
+        <g class="visual">
+
+          <defs>
+
+            <clipPath id="waxClip${i}">
+
+              <rect x="-10" y="${-h}"
+                    width="20" height="${h}" rx="4"/>
+
+            </clipPath>
+
+          </defs>
+
+          ${ellipse(0,2,17,7,"#7c85b5",.36)}
+
+          <rect x="-10" y="${-h}"
+                width="20" height="${h}" rx="4"
+                fill="url(#candlePaint)"
+                stroke="#9aa9cf"
+                stroke-width="1.3"/>
+
+          <g clip-path="url(#waxClip${i})">
+            ${stripes}
+          </g>
+
+          ${line(
+            `M-6 ${-h+6}V-5`,
+            "#fff",2.6,.75
+          )}
+
+          <ellipse cy="${-h}"
+                   rx="10" ry="4.5"
+                   fill="#f6f7ff"
+                   stroke="#a8b1d8"
+                   stroke-width="1.3"/>
+
+          <path d="M-9 ${-h+1}
+                   Q-8 ${-h+16} -4 ${-h+11}
+                   L-1 ${-h+3}
+                   Q5 ${-h+8} 9 ${-h+1}"
+                fill="#f0f3ff"/>
+
+          ${line(
+            `M0 ${-h}Q-2 ${-h-5} 0 ${-h-13}`,
+            "#656878",2.6
+          )}
+
+          <g transform="translate(0 ${-h-9})">
+
+            <g class="live">
+
+              <g class="haloControl">
+
+                <ellipse class="flameGlow"
+                         cx="0" cy="-17"
+                         rx="43" ry="49"
+                         fill="url(#flameHalo)"
+                         style="animation-delay:${-i*.38}s"/>
+
+              </g>
+
+              <g class="fire">
+
+                <g class="flame"
+                   style="animation-delay:${-i*.31}s">
+
+                  <path d="M0 0
+                           C-19-7-10-25 2-40
+                           C2-28 17-21 11-8
+                           Q8 0 0 0Z"
+                        fill="url(#flamePaint)"
+                        stroke="#fff0be"
+                        stroke-width="1.3"/>
+
+                  <path d="M0-2
+                           Q-9-7 0-24
+                           Q9-8 0-2Z"
+                        fill="#fffbe5"/>
+
+                </g>
+
+              </g>
+
+            </g>
+
+            <g class="smoke">
+
+              ${line(
+                "M0 0C-9-13 13-20 5-32C-4-45 13-52 9-62",
+                "#f5f4ff",4.4,.9
+              )}
+
+              ${line(
+                "M2-4C12-16 3-21 15-32Q25-43 13-51",
+                "#a3a8c9",2.2,.75
+              )}
+
+            </g>
+
+            <g class="wind">
+
+              ${line(
+                "M-123-35Q-90-45-57-33T-14-30",
+                "#fff",3.3
+              )}
+
+              ${line(
+                "M-109-17Q-79-25-46-17T-7-16",
+                "#d9e6fd",2.8
+              )}
+
+              ${line(
+                "M-82-5Q-47-13-19-5",
+                "#fff",2.3
+              )}
+
+            </g>
+
+          </g>
+
+          <ellipse cy="1"
+                   rx="15" ry="6"
+                   fill="url(#creamPaint)"
+                   stroke="#c3c7df"
+                   stroke-width="1.2"/>
+
+          ${use("cream",-11,2,.44,-12)}
+          ${use("cream",0,3,.49)}
+          ${use("cream",11,2,.44,13)}
+
+        </g>
+
+        <rect class="zone"
+              x="${hitLeft}"
+              y="${-h-61}"
+              width="${hitWidth}"
+              height="${h+75}"
+              rx="10"/>
+
+      </g>
+    `;
+  });
+
+  $("candleLayer").innerHTML=html;
+
+  candleData.forEach((item,i)=>{
+
+    interactive("candle"+i,()=>{
+      toggleCandle(i);
+    });
+  });
+}
+
+drawCandles();
+
+function setCandle(i,on){
+
+  const candle=$("candle"+i);
+
+  candleLit[i]=on;
+
+  candle.classList.toggle("off",!on);
+
+  candle.setAttribute(
+    "aria-label",
+    `第${i+1}根蜡烛，${on ? "燃烧中" : "已熄灭"}`
+  );
+
+  if(on){
+
+    motion(candle.querySelector(".fire"),[
+
+      {
+        opacity:0,
+        transform:"scale(.15,.28)"
+      },
+
+      {
+        offset:.68,
+        opacity:1,
+        transform:"scale(1.1,1.15)"
+      },
+
+      {
+        opacity:1,
+        transform:"scale(1)"
+      }
+
+    ],430);
+  }
+}
+
+function toggleCandle(i){
+
+  if(sceneBusy || candleState==="blowing") return;
+
+  const next=!candleLit[i];
+
+  setCandle(i,next);
+
+  if(next){
+    sound("light");
+  }else{
+    windSound(.4);
+  }
+
+  if(candleState==="done") return;
+
+  if(
+    candleState==="idle" &&
+    candleLit.every(v=>!v)
+  ){
+
+    candleState="complained";
+
+    /*
+      这里只出现抱怨的那句话，
+      不直接告诉玩家下一步需要做什么。
+    */
+
+    showStory(
+      "我还没有许愿，怎么把我的蜡烛全吹灭了！"
+    );
+
+    return;
+  }
+
+  if(
+    (candleState==="complained" ||
+     candleState==="forgiven") &&
+    candleLit.every(Boolean)
+  ){
+
+    candleState="forgiven";
+
+    showWishDialog();
+  }
+}
+
+function showWishDialog(){
+
+  showPanel(`
+
+    <h2>原谅你了，跟我一起许个愿吧</h2>
+
+    <p class="smallText">把愿望悄悄写在这里，
+然后我们一起吹灭蜡烛。</p>
+
+    <form id="wishForm">
+
+      <input id="wishInput"
+             class="quizInput"
+             type="text"
+             maxlength="180"
+             autocomplete="off"
+             placeholder="在这里写下你的愿望……">
+
+      <div class="feedback"
+           id="wishFeedback"
+           aria-live="polite"></div>
+
+      <div class="actions">
+
+        <button class="primary" type="submit">
+          许好愿啦，一起吹蜡烛！
+        </button>
+
+      </div>
+
+    </form>
+
+  `);
+
+  $("wishForm").onsubmit=async event=>{
+
+    event.preventDefault();
+
+    if(candleState==="blowing" || closing) return;
+
+    if(!$("wishInput").value.trim()){
+
+      $("wishFeedback").textContent=
+        "还没有写下愿望呢～";
+
+      shakeInput($("wishInput"));
+
+      return;
+    }
+
+    $("wishInput").blur();
+
+    candleState="blowing";
+
+    lockScene(true);
+
+    await closeDialog();
+
+    await blowCandlesSlowly();
+  };
+}
+
+/* =====================================
+   11. 慢速许愿吹蜡烛动画
+===================================== */
+
+const BLOW_TIMING={
+  prepare:950,
+  flameOut:1450,
+  interval:480,
+  smoke:1550
+};
+
+async function blowOneCandle(index){
+
+  const candle=$("candle"+index);
+
+  const fire=candle.querySelector(".fire");
+
+  const glow=candle.querySelector(".haloControl");
+
+  const wind=candle.querySelector(".wind");
+
+  const duration=BLOW_TIMING.flameOut;
+
+  windSound(1.48);
+
+  await Promise.all([
+
+    motion(wind,[
+
+      {
+        opacity:0,
+        transform:"translate3d(-33px,0,0)"
+      },
+
+      {
+        offset:.22,
+        opacity:.95,
+        transform:"translate3d(-15px,-2px,0)"
+      },
+
+      {
+        offset:.65,
+        opacity:.88,
+        transform:"translate3d(12px,1px,0)"
+      },
+
+      {
+        opacity:0,
+        transform:"translate3d(37px,-3px,0)"
+      }
+
+    ],duration,"cubic-bezier(.22,.54,.38,1)"),
+
+    motion(glow,[
+
+      {
+        opacity:.85,
+        transform:"scale(1)"
+      },
+
+      {
+        offset:.36,
+        opacity:.66,
+        transform:"translateX(7px) scale(1.14,.92)"
+      },
+
+      {
+        offset:.7,
+        opacity:.3,
+        transform:"translateX(12px) scale(.78,.65)"
+      },
+
+      {
+        opacity:0,
+        transform:"translateX(17px) scale(.34)"
+      }
+
+    ],duration,"linear","forwards"),
+
+    motion(fire,[
+
+      {
+        offset:0,
+        opacity:1,
+        transform:"rotate(0deg) scale(1,1)"
+      },
+
+      {
+        offset:.16,
+        opacity:1,
+        transform:"rotate(9deg) scale(1.04,1.02)"
+      },
+
+      {
+        offset:.3,
+        opacity:1,
+        transform:"rotate(20deg) scale(.97,.94)"
+      },
+
+      {
+        offset:.42,
+        opacity:1,
+        transform:"rotate(12deg) scale(1.08,.98)"
+      },
+
+      {
+        offset:.56,
+        opacity:.98,
+        transform:"rotate(32deg) scale(1.08,.83)"
+      },
+
+      {
+        offset:.7,
+        opacity:.88,
+        transform:"rotate(45deg) scale(.92,.64)"
+      },
+
+      {
+        offset:.82,
+        opacity:.65,
+        transform:"rotate(55deg) scale(.67,.45)"
+      },
+
+      {
+        offset:.93,
+        opacity:.29,
+        transform:"rotate(64deg) scale(.35,.22)"
+      },
+
+      {
+        offset:1,
+        opacity:0,
+        transform:"rotate(69deg) scale(.05,.04)"
+      }
+
+    ],duration,"linear","forwards")
+
+  ]);
+
+  setCandle(index,false);
+
+  if(fire.getAnimations){
+
+    fire.getAnimations().forEach(a=>a.cancel());
+
+    glow.getAnimations().forEach(a=>a.cancel());
+  }
+
+  fire.style.opacity="";
+  fire.style.transform="";
+
+  glow.style.opacity="";
+  glow.style.transform="";
+}
+
+async function blowCandlesSlowly(){
+
+  const msg=$("blowMessage");
+
+  /*
+    许愿时暂时隐藏提示文字，
+    但保留原布局高度，避免蛋糕突然跳动。
+  */
+
+  $("cakeScene").classList.add("wishing");
+
+  msg.hidden=false;
+
+  msg.textContent="准备好了吗？一起吹吧！";
+
+  await motion(msg,[
+    {opacity:0},
+    {opacity:1}
+  ],340);
+
+  await wait(BLOW_TIMING.prepare);
+
+  const messages=[
+    "呼——",
+    "再吹一根……",
+    "最后一根啦！"
+  ];
+
+  for(let i=0;i<3;i++){
+
+    msg.textContent=messages[i];
+
+    motion(msg,[
+      {opacity:.5},
+      {opacity:1}
+    ],280);
+
+    await blowOneCandle(i);
+
+    if(i<2){
+      await wait(BLOW_TIMING.interval);
+    }
+  }
+
+  msg.textContent="愿望一定会实现的";
+
+  await wait(BLOW_TIMING.smoke);
+
+  await motion(msg,[
+    {opacity:1},
+    {opacity:0}
+  ],360);
+
+  msg.hidden=true;
+
+  $("cakeScene").classList.remove("wishing");
+
+  candleState="done";
+
+  lockScene(false);
+
+  reward(
+    "candle",
+    "5JTZN5NJFF3U",
+    "一起吹了蜡烛，就算是一起沾了生日的好运啦，愿望一定会实现的！"
+  );
+}
+
+/* =====================================
+   12. 三个礼物盒
+===================================== */
+
+const giftData=[
+  {x:78,y:474,paint:"giftBlue",r:-9},
+  {x:726,y:436,paint:"giftViolet",r:8},
+  {x:672,y:900,paint:"giftPink",r:-6}
+];
+
+const openedGifts=new Set();
+
+function giftShape(paint="giftBlue",opened=false){
+
+  return `
+
+    <g class="box ${opened ? "opened" : ""}">
+
+      ${ellipse(0,43,47,11,"#3f648e",.18)}
+
+      <path d="M-39-13H39V35
+               Q39 42 32 42H-32
+               Q-39 42-39 35Z"
+            fill="url(#${paint})"
+            stroke="#7998bb"
+            stroke-width="1.7"/>
+
+      <path d="M25-10H39V36Q39 42 32 42H25Z"
+            fill="#5177a0" opacity=".2"/>
+
+      <path class="boxShadowLine"
+            d="M-37-8H35V0H-37Z"
+            fill="#3f7097" opacity=".2"/>
+
+      <path d="M-8-12H9V42H-8Z"
+            fill="url(#giftRibbon)"/>
+
+      <g class="boxInside">
+
+        <path d="M-39-13L-30-22H30L39-13
+                 L32-4H-32Z"
+              fill="#7390b4"
+              stroke="#e0eaff"
+              stroke-width="1.6"/>
+
+        <path d="M-33-13L-26-19H26L33-13
+                 L28-7H-28Z"
+              fill="#46577e"/>
+
+        <path d="M-30-13H30L27-7H-27Z"
+              fill="#354364"/>
+
+        ${line(
+          "M-37-12L-31-5H31L37-12",
+          "#f6f9ff",2.2
+        )}
+
+      </g>
+
+      <g class="boxRibbonTail">
+
+        ${line(
+          "M-8-11Q-23-29-28-17Q-33-9-26 3",
+          "#f6f8ff",5
+        )}
+
+        ${line(
+          "M8-10Q23-32 28-16Q31-7 25 1",
+          "#e7efff",4.5
+        )}
+
+      </g>
+
+      <g class="boxLid">
+
+        <rect x="-45" y="-28"
+              width="90" height="23"
+              rx="5"
+              fill="url(#${paint})"
+              stroke="#759bbd"
+              stroke-width="1.8"/>
+
+        ${line("M-42-24H39","#fff",2.3,.78)}
+
+        <rect x="-10" y="-28"
+              width="21" height="23"
+              fill="url(#giftRibbon)"/>
+
+        <path d="M0-27Q-24-64-32-43
+                 Q-39-27 0-27Z"
+              fill="#e6f4ff"
+              stroke="#87aeca"
+              stroke-width="2.3"/>
+
+        <path d="M0-27Q24-63 34-44
+                 Q40-28 0-27Z"
+              fill="#f3f9ff"
+              stroke="#87aeca"
+              stroke-width="2.3"/>
+
+        ${line(
+          "M-5-29Q-25-36-26-44 M5-29Q27-36 28-45",
+          "#a8c6df",3
+        )}
+
+        <rect x="-8" y="-36"
+              width="16" height="13" rx="5"
+              fill="url(#giftRibbon)"
+              stroke="#87a8c4"
+              stroke-width="1.3"/>
+
+        ${use("pearl",0,-30,.56)}
+
+      </g>
+
+      ${use("spark",-24,16,.56)}
+      ${use("spark",23,26,.35)}
+
+    </g>
+  `;
+}
+
+function drawGifts(){
+
+  $("cakeGifts").innerHTML=giftData.map((gift,i)=>`
+
+    <g id="gift${i}"
+       class="hot"
+       transform="translate(${gift.x} ${gift.y})
+                  rotate(${gift.r})"
+       aria-label="第${i+1}个礼物">
+
+      <g class="visual">
+
+        ${giftShape(gift.paint,openedGifts.has(i))}
+
+        ${use("spark",-47,-32,.58)}
+        ${use("spark",45,12,.45)}
+
+      </g>
+
+      <rect class="zone"
+            x="-59" y="-91"
+            width="118" height="150"
+            rx="22"/>
+
+    </g>
+
+  `).join("");
+
+  giftData.forEach((gift,i)=>{
+
+    interactive("gift"+i,()=>openGift(i));
+  });
+}
+
+drawGifts();
+
+function giftIcon(paint){
+
+  return `
+    <svg class="dialogIcon"
+         viewBox="-68 -99 136 160">
+
+      ${giftShape(paint,true)}
+
+    </svg>
+  `;
+}
+
+async function openGift(index){
+
+  if(sceneBusy) return;
+
+  lockScene(true);
+
+  const el=$("gift"+index);
+
+  const art=el.querySelector(".visual");
+
+  const first=!openedGifts.has(index);
+
+  sound("gift");
+
+  burstAt(el,first ? 19 : 10);
+
+  if(first){
+
+    await motion(art,[
+
+      {transform:"rotate(0) scale(1)"},
+
+      {
+        offset:.35,
+        transform:"rotate(-8deg) scale(.94)"
+      },
+
+      {
+        offset:.7,
+        transform:"rotate(7deg) scale(1.1)"
+      },
+
+      {transform:"rotate(0) scale(1)"}
+
+    ],360);
+
+    openedGifts.add(index);
+
+    el.querySelector(".box").classList.add("opened");
+
+    el.setAttribute(
+      "aria-label",
+      `查看第${index+1}个已经打开的礼物`
+    );
+
+    await wait(460);
+
+  }else{
+
+    await motion(art,[
+      "scale(1)",
+      "scale(1.07)",
+      "scale(1)"
+    ],270);
+  }
+
+  lockScene(false);
+
+  if(index===0){
+
+    showPanel(`
+
+      ${giftIcon("giftBlue")}
+
+      <h2>一份来自凛冬的祝福</h2>
+
+      <p>希望往后的每一个冬天，
+都有温暖的事情发生。</p>
+
+      <p class="smallText">也希望你每天都有值得开心的小事。</p>
+
+      <div class="actions">
+
+        <button id="giftOkay" class="primary">
+          收下这份祝福
+        </button>
+
+      </div>
+
+    `);
+
+    $("giftOkay").onclick=closeDialog;
+
+  }else if(index===1){
+
+    showPanel(`
+
+      ${giftIcon("giftViolet")}
+
+      <h2>偷偷送你一点好运</h2>
+
+      <p>愿你平安、自由、快乐，
+所期待的事情都能慢慢实现。</p>
+
+      <p class="smallText">谢谢你出现在我的生活里。</p>
+
+      <div class="actions">
+
+        <button id="giftOkay" class="primary">
+          接住好运！
+        </button>
+
+      </div>
+
+    `);
+
+    $("giftOkay").onclick=closeDialog;
+
+  }else{
+
+    showEggGift();
+  }
+}
+
+/* =====================================
+   13. 假彩蛋：敲三下鸡蛋
+===================================== */
+
+function showEggGift(){
+
+  let eggClicks=0;
+
+  showPanel(`
+
+    <h2>咦？这里怎么有一颗蛋？</h2>
+
+    <button id="eggButton" aria-label="敲一敲鸡蛋">
+
+      <svg viewBox="0 0 150 175">
+
+        <defs>
+
+          <clipPath id="eggTopClip">
+
+            <path d="M0 0H150V87
+                     L117 94 105 81 92 98
+                     78 82 64 94 50 80
+                     35 94 22 85 0 93Z"/>
+
+          </clipPath>
+
+          <clipPath id="eggBottomClip">
+
+            <path d="M0 92
+                     L22 84 35 93 50 79 64 93
+                     78 81 92 97 105 80 117 93
+                     150 86V175H0Z"/>
+
+          </clipPath>
+
+          <g id="wholeEgg">
+
+            <path d="M75 9
+                     C42 9 19 73 19 108
+                     C19 144 43 164 75 164
+                     C108 164 131 144 131 108
+                     C131 71 108 9 75 9Z"
+                  fill="url(#eggShellPaint)"
+                  stroke="#a3abd4"
+                  stroke-width="2.2"/>
+
+            ${line("M46 66Q49 39 67 25","#fff",7)}
+
+            <g fill="#b0b6da" opacity=".67">
+
+              <circle cx="43" cy="112" r="3"/>
+              <circle cx="92" cy="50" r="2.8"/>
+              <circle cx="107" cy="119" r="4"/>
+              <circle cx="70" cy="137" r="2.5"/>
+              <circle cx="87" cy="126" r="2"/>
+
+            </g>
+
+          </g>
+
+        </defs>
+
+        ${ellipse(75,158,55,11,"#8a93c2",.2)}
+
+        <g id="eggSurprise">
+
+          ${use("tinyStar",75,84,3.3)}
+          ${use("spark",26,60,.9)}
+          ${use("spark",122,103,.75)}
+
+        </g>
+
+        <g id="eggTop">
+
+          <use href="#wholeEgg"
+               clip-path="url(#eggTopClip)"/>
+
+        </g>
+
+        <g id="eggBottom">
+
+          <use href="#wholeEgg"
+               clip-path="url(#eggBottomClip)"/>
+
+        </g>
+
+        <path class="eggCrack crack1"
+              d="M65 56L74 70 65 81 78 92 71 104"
+              fill="none"
+              stroke="#7982ae"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+        <path class="eggCrack crack2"
+              d="M25 88L35 94 50 80 64 94
+                 78 82 92 98 105 81 117 94 127 87
+                 M92 98L99 111 91 123"
+              fill="none"
+              stroke="#7982ae"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+      </svg>
+
+    </button>
+
+    <p id="eggTip" class="smallText">
+      轻轻敲一敲试试？（0 / 3）
+    </p>
+
+  `);
+
+  const egg=$("eggButton");
+
+  egg.onclick=()=>{
+
+    if(eggClicks>=3) return;
+
+    eggClicks++;
+
+    sound("egg");
+
+    if(eggClicks===1){
+
+      egg.classList.add("stage1");
+
+      $("eggTip").textContent=
+        "好像有一点裂开了！（1 / 3）";
+    }
+
+    if(eggClicks===2){
+
+      egg.classList.add("stage2");
+
+      $("eggTip").textContent=
+        "再敲一下！（2 / 3）";
+    }
+
+    if(eggClicks<3){
+
+      motion(egg,[
+
+        {transform:"rotate(0) scale(1)"},
+
+        {
+          offset:.28,
+          transform:"rotate(-8deg) scale(.96)"
+        },
+
+        {
+          offset:.62,
+          transform:"rotate(7deg) scale(1.04)"
+        },
+
+        {transform:"rotate(0) scale(1)"}
+
+      ],340);
+
+    }else{
+
+      egg.disabled=true;
+
+      egg.classList.add("break");
+
+      $("eggTip").textContent="咔嚓！";
+
+      burstAt(egg,25);
+
+      sound("reward");
+
+      dialogLater(850,()=>{
+
+        showStory(
+
+          "恭喜你发现彩蛋！然而是空蛋！我的鸡蛋没那么好找，再接再厉吧！´∀`",
+
+          [
+            ["继续找彩蛋！",closeDialog]
+          ]
+        );
+      });
+
+      // 这是空蛋，不计入四个正式彩蛋。
+    }
+  };
+}
+
+/* =====================================
+   14. 像素小猫
+===================================== */
+
+function pixelArt(rows,palette,pixel){
+
+  const groups={};
+
+  rows.forEach((row,y)=>{
+
+    [...row].forEach((key,x)=>{
+
+      if(!palette[key]) return;
+
+      if(!groups[key]) groups[key]="";
+
+      groups[key]+=
+        `M${x*pixel} ${y*pixel}
+         h${pixel}v${pixel}h${-pixel}Z `;
+    });
+  });
+
+  return Object.keys(groups).map(key=>
+
+    `<path d="${groups[key]}"
+           fill="${palette[key]}"/>`
+
+  ).join("");
+}
+
+function drawCat(){
+
+  const rows=[
+
+    "....kk...........kk.....",
+    "....kwk.........kwk.....",
+    "....kwwk.......kwwk.....",
+    "....kpwwkkkkkkkwwpk.....",
+    "....kppwwwwwwwwwppk.....",
+    "...kwwwwwwwwwwwwwwwk....",
+    "...kwwwwwwwwwwwwwwwk....",
+    "..kwwwwwwwwwwwwwwwwwk...",
+    "..kwwwwwwwwwwwwwwwwwk...",
+    "..kwwwwwwwwwwwwwwwwwk...",
+    "..kwwppwwwwwwwwwppwwk...",
+    "...kwwwwwwwwwwwwwwwk....",
+    "....kwwwwwwwwwwwwwk.....",
+    ".....kkwwwwwwwwwkk......",
+    "......kbbbbbbbbbk.......",
+    ".....kwwbbbybbbwwk......",
+    ".....kwwwwwwwwwwwk...kk.",
+    "....kwwwwwwwwwwwwwk.kwwk",
+    "....kwswwwwwwwwwswkkwwk.",
+    "....kwswwwwwwwwwswwwwk..",
+    "....kwswwwwwwwwwswkkk...",
+    "....kwwwwwwwwwwwwwk.....",
+    "....kwwwkkwwkkwwwwk.....",
+    "....kkkkkkkkkkkkkkk....."
+
+  ];
+
+  const palette={
+    k:"#5d6a8e",
+    w:"#fbfaff",
+    p:"#efafc1",
+    s:"#c4cdec",
+    b:"#8d9ad0",
+    y:"#f5dc9a"
+  };
+
+  return `
+
+    <g id="catGroup"
+       class="hot"
+       aria-label="小猫"
+       transform="translate(148 862) rotate(-5)">
+
+      <g class="visual">
+
+        ${ellipse(0,50,54,12,"#565f9c",.2)}
+
+        <g transform="translate(-55 -56)"
+           shape-rendering="crispEdges">
+
+          ${pixelArt(rows,palette,4.6)}
+
+          <g id="catEyes">
+
+            <rect x="32.2" y="36.8"
+                  width="9.2" height="13.8"
+                  fill="#4a5470"/>
+
+            <rect x="69" y="36.8"
+                  width="9.2" height="13.8"
+                  fill="#4a5470"/>
+
+            <rect x="32.2" y="36.8"
+                  width="4.6" height="4.6"
+                  fill="#fff"/>
+
+            <rect x="69" y="36.8"
+                  width="4.6" height="4.6"
+                  fill="#fff"/>
+
+          </g>
+
+          <rect x="50.6" y="46"
+                width="9.2" height="4.6"
+                fill="#d28b9d"/>
+
+          ${line(
+            "M55 50V55H46M55 55H64",
+            "#5f688a",3
+          )}
+
+          ${line(
+            "M25 45H5M25 51L5 55M85 45H105M85 51L105 55",
+            "#767e9f",2.2
+          )}
+
+          <g id="catAngry">
+
+            ${line(
+              "M27 35L43 44M83 35L67 44",
+              "#525c7c",5
+            )}
+
+            ${line(
+              "M35 45H42M68 45H75",
+              "#4a5470",6
+            )}
+
+            ${line(
+              "M90 5H100V-5M110-5V5H120M90 15H100V25M110 25V15H120",
+              "#db6476",4
+            )}
+
+          </g>
+
+        </g>
+
+      </g>
+
+      <rect class="zone"
+            x="-66" y="-72"
+            width="137" height="138"
+            rx="17"/>
+
+    </g>
+  `;
+}
+
+/* =====================================
+   15. 像素吉他
+===================================== */
+
+function drawGuitar(){
+
+  return `
+
+    <g id="guitarGroup"
+       class="hot"
+       aria-label="像素吉他"
+       transform="translate(662 754) rotate(9)">
+
+      <g class="visual">
+
+        <g transform="rotate(26)"
+           shape-rendering="crispEdges">
+
+          <path d="M-10-113H10V-105H16V-82H10V-70
+                   H7V-16H18V-9H29V1H34V15H29V26H37
+                   V33H44V63H37V73H28V81H-28V73H-37
+                   V63H-44V33H-37V26H-29V15H-34V1
+                   H-29V-9H-18V-16H-7V-70H-10V-82
+                   H-16V-105H-10Z"
+                fill="#5d6a95"/>
+
+          <path d="M-7-108H7V-100H11V-86H6V-77H-6
+                   V-86H-11V-100H-7Z"
+                fill="#c3cdf0"/>
+
+          <path d="M-5-77H5V7H-5Z"
+                fill="#f3d6ad"/>
+
+          ${line(
+            "M-6-69H6M-6-60H6M-6-51H6M-6-42H6M-6-33H6M-6-24H6M-6-15H6M-6-6H6",
+            "#8f7f76",2
+          )}
+
+          <path d="M-16-8H-8V4H8V-8H16V-3H24V6
+                   H28V14H23V27H30V34H37V60H30V69
+                   H22V75H-22V69H-30V60H-37V34H-30
+                   V27H-23V14H-28V6H-24V-3H-16Z"
+                fill="#aebcf0"/>
+
+          <path d="M-25 31H-31V53H-25V61H-18V68
+                   H15V63H-12V57H-18V49H-23V36H-25Z"
+                fill="#e4eafb"/>
+
+          <rect x="-11" y="9"
+                width="22" height="25"
+                fill="#f0f3fd"/>
+
+          <rect x="-8" y="13"
+                width="16" height="17"
+                fill="#55629a"/>
+
+          <rect x="-16" y="44"
+                width="32" height="7"
+                fill="#5f6c8e"/>
+
+          <rect x="-11" y="44"
+                width="22" height="3"
+                fill="#fdfeff"/>
+
+          ${line(
+            "M-3-94V45M0-94V45M3-94V45",
+            "#fff",1.2
+          )}
+
+          ${line(
+            "M-12-102H-20M12-102H20M-12-94H-20M12-94H20M-12-86H-20M12-86H20",
+            "#5f6c8f",4
+          )}
+
+          <rect x="18" y="40"
+                width="6" height="6"
+                fill="#f5dfae"/>
+
+          <rect x="22" y="51"
+                width="6" height="6"
+                fill="#f5dfae"/>
+
+        </g>
+
+        ${use("spark",-40,-37,.6)}
+        ${use("spark",48,32,.5)}
+
+      </g>
+
+      <rect class="zone"
+            x="-65" y="-111"
+            width="145" height="205"
+            rx="30"/>
+
+    </g>
+  `;
+}
+
+$("cakePets").innerHTML=drawCat()+drawGuitar();
+
+/* =====================================
+   16. 通用弹窗管理
+===================================== */
+
+let dialogVersion=0;
+
+let closing=false;
+
+let previousFocus=null;
+
+function refreshPause(){
+
+  document.body.classList.toggle(
+    "paused",
+    !$("veil").hidden || document.hidden
+  );
+}
+
+function updateViewport(){
+
+  const viewport=window.visualViewport;
+
+  if(!viewport) return;
+
+  const veil=$("veil");
+
+  veil.style.left=viewport.offsetLeft+"px";
+  veil.style.top=viewport.offsetTop+"px";
+  veil.style.width=viewport.width+"px";
+  veil.style.height=viewport.height+"px";
+
+  veil.style.right="auto";
+  veil.style.bottom="auto";
+}
+
+function beginOverlay(){
+
+  const veil=$("veil");
+
+  if(veil.hidden){
+
+    previousFocus=document.activeElement;
+
+    veil.hidden=false;
+
+    $("app").inert=true;
+
+    motion(veil,[
+      {opacity:0},
+      {opacity:1}
+    ],180,"ease-out");
+  }
+
+  veil.inert=false;
+
+  closing=false;
+
+  updateViewport();
+
+  refreshPause();
+}
+
+function showPanel(html){
+
+  const version=++dialogVersion;
+
+  beginOverlay();
+
+  $("runner").hidden=true;
+
+  $("dialog").hidden=false;
+
+  const dialog=$("dialog");
+
+  if(dialog.getAnimations){
+
+    dialog.getAnimations().forEach(a=>a.cancel());
+  }
+
+  $("dialogBody").innerHTML=html;
+
+  dialog.scrollTop=0;
+
+  dialog.style.opacity="0";
+
+  requestAnimationFrame(()=>{
+
+    if(version!==dialogVersion) return;
+
+    dialog.style.opacity="1";
+
+    motion(dialog,[
+
+      {
+        opacity:0,
+        transform:"translate3d(0,9px,0) scale(.945)"
+      },
+
+      {
+        offset:.72,
+        opacity:1,
+        transform:"translate3d(0,-1px,0) scale(1.007)"
+      },
+
+      {
+        opacity:1,
+        transform:"translate3d(0,0,0) scale(1)"
+      }
+
+    ],315,"cubic-bezier(.18,.76,.25,1)");
+
+    dialog.focus({preventScroll:true});
+  });
+
+  return version;
+}
+
+function dialogLater(ms,fn){
+
+  const version=dialogVersion;
+
+  setTimeout(()=>{
+
+    if(
+      version===dialogVersion &&
+      !$("veil").hidden &&
+      !closing
+    ){
+      fn();
+    }
+
+  },ms);
+}
+
+async function closeDialog(){
+
+  const veil=$("veil");
+
+  if(veil.hidden || closing) return;
+
+  closing=true;
+
+  const version=++dialogVersion;
+
+  veil.inert=true;
+
+  if(!$("dialog").hidden){
+
+    motion($("dialog"),[
+      {opacity:1,transform:"scale(1)"},
+      {opacity:0,transform:"scale(.966)"}
+    ],185,"ease-out");
+  }
+
+  await motion(veil,[
+    {opacity:1},
+    {opacity:0}
+  ],205,"ease-out");
+
+  if(version!==dialogVersion) return;
+
+  veil.hidden=true;
+
+  veil.inert=false;
+
+  $("runner").hidden=true;
+
+  $("dialog").hidden=false;
+
+  $("dialogBody").innerHTML="";
+
+  $("app").inert=false;
+
+  closing=false;
+
+  refreshPause();
+
+  if(
+    previousFocus &&
+    previousFocus.isConnected &&
+    typeof previousFocus.focus==="function"
+  ){
+
+    try{
+
+      previousFocus.focus({preventScroll:true});
+
+    }catch(error){}
+  }
+}
+
+$("dialogClose").onclick=closeDialog;
+
+$("runClose").onclick=closeDialog;
+
+$("veil").addEventListener("click",event=>{
+
+  if(
+    event.target===$("veil") &&
+    $("runner").hidden
+  ){
+    closeDialog();
+  }
+});
+
+document.addEventListener("keydown",event=>{
+
+  if(event.key==="Escape" && !$("veil").hidden){
+
+    event.preventDefault();
+
+    closeDialog();
+
+    return;
+  }
+
+  if(event.key!=="Tab" || $("veil").hidden) return;
+
+  const active=$("runner").hidden
+    ? $("dialog")
+    : $("runner");
+
+  const focusable=[...active.querySelectorAll(
+    "button:not([disabled]),input:not([disabled])"
+  )].filter(el=>el.offsetParent!==null);
+
+  if(!focusable.length) return;
+
+  const first=focusable[0];
+
+  const last=focusable[focusable.length-1];
+
+  if(event.shiftKey && document.activeElement===first){
+
+    event.preventDefault();
+
+    last.focus();
+
+  }else if(
+    !event.shiftKey &&
+    document.activeElement===last
+  ){
+
+    event.preventDefault();
+
+    first.focus();
+  }
+});
+
+function showStory(text,choices=[],subtext=""){
+
+  showPanel(`
+
+    <p id="storyText" class="bigText"></p>
+
+    ${subtext
+      ? '<p id="storySub" class="smallText"></p>'
+      : ""
+    }
+
+    <div class="actions" id="storyActions"></div>
+
+  `);
+
+  $("storyText").textContent=text;
+
+  if(subtext){
+
+    $("storySub").textContent=subtext;
+  }
+
+  choices.forEach(([label,action],i)=>{
+
+    const button=document.createElement("button");
+
+    button.className=i===0
+      ? "primary"
+      : "secondary";
+
+    button.textContent=label;
+
+    button.onclick=()=>{
+
+      if(closing) return;
+
+      sound("tap");
+
+      action();
+    };
+
+    $("storyActions").appendChild(button);
+  });
+}
+
+function shakeInput(input){
+
+  sound("error");
+
+  motion(input,[
+
+    "translateX(0)",
+    "translateX(-6px)",
+    "translateX(6px)",
+    "translateX(-4px)",
+    "translateX(4px)",
+    "translateX(0)"
+
+  ],340,"ease-in-out");
+}
+
+function normalizeAnswer(value){
+
+  return value
+    .normalize("NFKC")
+    .replace(
+      /[\s\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,
+      ""
+    );
+}
+
+function showQuiz({
+  title,
+  question="",
+  placeholder="在这里输入答案",
+  check,
+  wrong="好像不对哦，再想想？",
+  correct,
+  extraButton=null
+}){
+
+  showPanel(`
+
+    <h2 id="quizTitle"></h2>
+
+    ${question ? '<p id="quizQuestion"></p>' : ""}
+
+    <form id="quizForm">
+
+      <input id="quizInput"
+             class="quizInput"
+             type="text"
+             maxlength="100"
+             autocomplete="off"
+             autocapitalize="off"
+             autocorrect="off"
+             spellcheck="false">
+
+      <div id="quizFeedback"
+           class="feedback"
+           aria-live="polite"></div>
+
+      <div class="actions">
+
+        <button id="quizSubmit"
+                class="primary"
+                type="submit">
+          确认答案
+        </button>
+
+        ${extraButton ? `
+          <button id="quizExtra"
+                  class="secondary"
+                  type="button"></button>
+        ` : ""}
+
+      </div>
+
+    </form>
+
+  `);
+
+  $("quizTitle").textContent=title;
+
+  if(question){
+
+    $("quizQuestion").textContent=question;
+  }
+
+  const input=$("quizInput");
+
+  const feedback=$("quizFeedback");
+
+  input.placeholder=placeholder;
+
+  let submitted=false;
+
+  $("quizForm").onsubmit=event=>{
+
+    event.preventDefault();
+
+    if(submitted || closing) return;
+
+    if(check(input.value)){
+
+      submitted=true;
+
+      input.blur();
+
+      sound("gift");
+
+      correct();
+
+    }else{
+
+      feedback.textContent=wrong;
+
+      shakeInput(input);
+
+      input.focus({preventScroll:true});
+
+      input.select();
+    }
+  };
+
+  input.oninput=()=>{
+
+    feedback.textContent="";
+  };
+
+  if(extraButton){
+
+    $("quizExtra").textContent=extraButton.text;
+
+    $("quizExtra").onclick=extraButton.action;
+  }
+}
+
+/* =====================================
+   17. 四个彩蛋与奖励收藏
+===================================== */
+
+const foundEggs=new Set();
+
+const collectedRewards=new Map();
+
+const rewardNames={
+  cat:"小猫的秘密",
+  guitar:"吉他的秘密",
+  candle:"一起许下的愿望",
+  rabbitA:"红烧兔子支线",
+  rabbitB:"兔子本兔支线"
+};
+
+function updateEggCounter(){
+
+  const left=4-foundEggs.size;
+
+  const labels=[
+
+    "彩蛋全部找到啦！ヾ(●´∇｀●)ﾉ～",
+
+    "还有一个彩蛋",
+
+    "还有两个彩蛋",
+
+    "还有三个彩蛋",
+
+    "总共有四个彩蛋"
+
+  ];
+
+  $("eggHuntCount").textContent=labels[left];
+
+  $("eggHuntTitle").classList.toggle(
+    "completed",left===0
+  );
+
+  /*
+    更新计数时只修改胶囊里面的文字，
+    不会移除下面的群友互助提示。
+  */
+
+  motion($("eggHuntCount"),[
+
+    {
+      opacity:.4,
+      transform:"scale(.89)"
+    },
+
+    {
+      offset:.72,
+      opacity:1,
+      transform:"scale(1.06)"
+    },
+
+    {
+      opacity:1,
+      transform:"scale(1)"
+    }
+
+  ],410);
+}
+
+function rewardMarkup(code){
+
+  return `
+
+    <button class="rewardCard"
+            type="button"
+            aria-label="复制奖励码">
+
+      <code>${code}</code>
+
+      <small>点击复制奖励码</small>
+
+    </button>
+
+  `;
+}
+
+function wireCopyButtons(){
+
+  document.querySelectorAll(
+    "#dialogBody .rewardCard"
+  ).forEach(card=>{
+
+    card.onclick=async()=>{
+
+      const code=card.querySelector("code");
+
+      const label=card.querySelector("small");
+
+      const text=code.textContent;
+
+      let copied=false;
+
+      try{
+
+        if(navigator.clipboard?.writeText){
+
+          await navigator.clipboard.writeText(text);
+
+          copied=true;
+        }
+
+      }catch(error){}
+
+      if(!copied){
+
+        let area;
+
+        try{
+
+          area=document.createElement("textarea");
+
+          area.value=text;
+
+          area.readOnly=true;
+
+          area.style.cssText=`
+            position:fixed;
+            top:0;
+            left:-9999px;
+            opacity:0;
+          `;
+
+          $("dialog").appendChild(area);
+
+          area.select();
+
+          copied=document.execCommand("copy");
+
+        }catch(error){
+
+        }finally{
+
+          if(area) area.remove();
+        }
+      }
+
+      if(copied){
+
+        label.textContent="已复制！";
+
+        sound("tap");
+
+      }else{
+
+        const range=document.createRange();
+
+        range.selectNodeContents(code);
+
+        const selection=window.getSelection();
+
+        selection.removeAllRanges();
+
+        selection.addRange(range);
+
+        label.textContent="已选中，请手动复制";
+      }
+    };
+  });
+}
+
+function reward(key,code,message="",branchKey=null){
+
+  const firstDiscovery=!foundEggs.has(key);
+
+  foundEggs.add(key);
+
+  const storageKey=branchKey || key;
+
+  collectedRewards.set(storageKey,{
+    title:rewardNames[storageKey],
+    code,
+    message
+  });
+
+  updateEggCounter();
+
+  showPanel(`
+
+    <h2>
+      ${firstDiscovery
+        ? "找到一个彩蛋！"
+        : "你的专属奖励"
+      }
+    </h2>
+
+    <p id="rewardMessage"></p>
+
+    ${rewardMarkup(code)}
+
+    <div class="actions">
+
+      <button id="takeReward" class="primary">
+        收下奖励
+      </button>
+
+    </div>
+
+  `);
+
+  $("rewardMessage").textContent=
+    message || "恭喜你发现了藏起来的小秘密！";
+
+  wireCopyButtons();
+
+  $("takeReward").onclick=closeDialog;
+
+  sound("reward");
+
+  dialogLater(190,()=>{
+
+    const p=centerOf($("dialog"));
+
+    burst(p.x,p.y-35,28);
+  });
+}
+
+$("eggHuntTitle").onclick=()=>{
+
+  if(sceneBusy || !$("veil").hidden) return;
+
+  if(!collectedRewards.size){
+
+    showStory(
+
+      "总共有四个彩蛋",
+
+      [
+        ["我去找找看！",closeDialog]
+      ],
+
+      "有些小秘密，需要多点几下才能发现哦。"
+    );
+
+    return;
+  }
+
+  showPanel(`
+
+    <h2>已经发现的奖励</h2>
+
+    <p class="smallText">
+      彩蛋进度：${foundEggs.size} / 4
+    </p>
+
+    ${[...collectedRewards.values()].map(item=>`
+
+      <div class="rewardItem">
+
+        <strong>✦ ${item.title}</strong>
+
+        ${rewardMarkup(item.code)}
+
+      </div>
+
+    `).join("")}
+
+    <div class="actions">
+
+      <button class="primary" id="closeCollection">
+        继续探索
+      </button>
+
+    </div>
+
+  `);
+
+  wireCopyButtons();
+
+  $("closeCollection").onclick=closeDialog;
+};
+
+/* =====================================
+   18. 猫猫彩蛋
+===================================== */
+
+let catClicks=0;
+
+let catBubbleTimer=0;
+
+let catBubbleVersion=0;
+
+function catSay(text,time=1250){
+
+  clearTimeout(catBubbleTimer);
+
+  const version=++catBubbleVersion;
+
+  const bubble=$("catBubble");
+
+  bubble.hidden=false;
+
+  bubble.textContent=text;
+
+  if(bubble.getAnimations){
+
+    bubble.getAnimations().forEach(a=>a.cancel());
+  }
+
+  motion(bubble,[
+
+    {
+      opacity:0,
+      transform:"translate3d(0,7px,0) scale(.9)"
+    },
+
+    {
+      opacity:1,
+      transform:"translate3d(0,0,0) scale(1)"
+    }
+
+  ],250,spring);
+
+  catBubbleTimer=setTimeout(async()=>{
+
+    await motion(bubble,[
+      {opacity:1},
+      {opacity:0}
+    ],180);
+
+    if(version===catBubbleVersion){
+
+      bubble.hidden=true;
+    }
+
+  },time);
+}
+
+interactive("catGroup",async()=>{
+
+  if(foundEggs.has("cat")){
+
+    reward("cat","FPLASTMUG6X4");
+
+    return;
+  }
+
+  const cat=$("catGroup");
+
+  catClicks++;
+
+  sound("cat");
+
+  motion(cat.querySelector(".visual"),[
+
+    {
+      transform:"translateY(0) scale(1)"
+    },
+
+    {
+      offset:.47,
+      transform:"translateY(-9px) scale(1.04)"
+    },
+
+    {
+      transform:"translateY(0) scale(1)"
+    }
+
+  ],380,spring);
+
+  if(catClicks===1){
+
+    catSay("喵喵？");
+
+  }else if(catClicks===2){
+
+    catSay("老吴老吴老吴！");
+
+  }else{
+
+    lockScene(true);
+
+    cat.classList.add("angry");
+
+    catSay("哈！",1150);
+
+    await wait(1080);
+
+    catClicks=0;
+
+    cat.classList.remove("angry");
+
+    $("catBubble").hidden=true;
+
+    lockScene(false);
+
+    const answers=[
+      "小宝",
+      "⩌⌯⩌！汪",
+      "⩌⌯⩌"
+    ].map(normalizeAnswer);
+
+    showQuiz({
+
+      title:"给小猫取个名字吧",
+
+      question:"联想答一人（群里活跃的人，平时称呼或者群名都行）",
+
+      check:value=>
+        answers.includes(normalizeAnswer(value)),
+
+      wrong:"喵？再仔细想一想！",
+
+      correct:()=>{
+
+        reward("cat","FPLASTMUG6X4");
+      }
+    });
+  }
+});
+
+/* =====================================
+   19. 吉他彩蛋
+===================================== */
+
+let guitarClicks=0;
+
+interactive("guitarGroup",async()=>{
+
+  sound("guitar");
+
+  floatNote();
+
+  motion($("guitarGroup").querySelector(".visual"),[
+
+    {transform:"rotate(0deg)"},
+
+    {offset:.25,transform:"rotate(-6deg)"},
+
+    {offset:.58,transform:"rotate(5deg)"},
+
+    {transform:"rotate(0deg)"}
+
+  ],390);
+
+  guitarClicks++;
+
+  if(guitarClicks<3) return;
+
+  guitarClicks=0;
+
+  lockScene(true);
+
+  await wait(830);
+
+  lockScene(false);
+
+  showQuiz({
+
+    title:"吉他的小问题",
+
+    question:"我最喜欢的歌手是？\n（提示：我发过）",
+
+    check:value=>normalizeAnswer(value)==="陈奕迅",
+
+    wrong:"不对哦，再想想我发过什么？",
+
+    correct:()=>{
+
+      showStory(
+
+        "答对啦！你是不是一直都有在偷偷关注我？",
+
+        [
+
+          [
+
+            "当然了！",
+
+            ()=>{
+
+              showStory(
+
+                "我就知道 ^_^",
+
+                [
+
+                  [
+                    "看看奖励",
+
+                    ()=>reward(
+                      "guitar","4HEGYD2BSY9B"
+                    )
+                  ]
+                ]
+              );
+            }
+          ],
+
+          [
+
+            "才没有！",
+
+            ()=>{
+
+              showStory(
+
+                "傲娇系吗？我吃这一款 ^_^",
+
+                [
+
+                  [
+                    "看看奖励",
+
+                    ()=>reward(
+                      "guitar","4HEGYD2BSY9B"
+                    )
+                  ]
+                ]
+              );
+            }
+          ]
+        ]
+      );
+    }
+  });
+});
+
+/* =====================================
+   20. 乌萨奇隐藏彩蛋
+   无论生气到了什么程度，
+   都始终保持同一张无辜的脸。
+===================================== */
+
+let rabbitStage=0;
+
+let rabbitAnimating=false;
+
+let rabbitRoute="choose";
+
+const rabbitDock=$("rabbitDock");
+
+const rabbitBtn=$("rabbitBtn");
+
+const earTips=$("earTips");
+
+/* 第一次点击：扯耳朵，然后偷偷探头 */
+
+async function rabbitEarPull(){
+
+  sound("bunny");
+
+  await Promise.all([
+
+    motion(earTips,[
+
+      {
+        offset:0,
+        transform:"translate3d(0,-75%,0)",
+        opacity:.84
+      },
+
+      {
+        offset:.29,
+        transform:"translate3d(0,-44%,0)",
+        opacity:1
+      },
+
+      {
+        offset:.52,
+        transform:"translate3d(0,-67%,0)",
+        opacity:1
+      },
+
+      {
+        offset:.72,
+        transform:"translate3d(0,-55%,0)",
+        opacity:.95
+      },
+
+      {
+        offset:1,
+        transform:"translate3d(0,-115%,0)",
+        opacity:0
+      }
+
+    ],740,"cubic-bezier(.27,.7,.28,1)","forwards"),
+
+    motion($("tipLeft"),[
+
+      "rotate(0deg) scaleY(1)",
+
+      "rotate(-7deg) scaleY(1.23)",
+
+      "rotate(5deg) scaleY(.94)",
+
+      "rotate(0deg) scaleY(1)"
+
+    ],620),
+
+    motion($("tipRight"),[
+
+      "rotate(0deg) scaleY(1)",
+
+      "rotate(8deg) scaleY(1.17)",
+
+      "rotate(-4deg) scaleY(.94)",
+
+      "rotate(0deg) scaleY(1)"
+
+    ],660)
+
+  ]);
+
+  earTips.hidden=true;
+
+  rabbitBtn.tabIndex=0;
+
+  rabbitDock.classList.add("peek");
+
+  rabbitBtn.setAttribute(
+    "aria-label","偷偷探头的乌萨奇"
+  );
+
+  sound("peek");
+
+  await wait(810);
+
+  await motion($("rabbitPose"),[
+
+    "rotate(-5deg)",
+
+    "rotate(-10deg)",
+
+    "rotate(-5deg)"
+
+  ],420);
+
+  rabbitStage=1;
+}
+
+/* 第二次点击：兔子正立着被扯下来 */
+
+async function pullRabbitDownUpright(){
+
+  sound("bunny");
+
+  rabbitDock.classList.add("down");
+
+  rabbitBtn.setAttribute(
+    "aria-label","正在装无辜的乌萨奇"
+  );
+
+  await Promise.all([
+
+    motion($("leftEar"),[
+
+      "rotate(0deg) scaleY(1)",
+
+      "rotate(-10deg) scaleY(1.15)",
+
+      "rotate(7deg) scaleY(.93)",
+
+      "rotate(-3deg) scaleY(1.04)",
+
+      "rotate(0deg) scaleY(1)"
+
+    ],920),
+
+    motion($("rightEar"),[
+
+      "rotate(0deg) scaleY(1)",
+
+      "rotate(12deg) scaleY(1.12)",
+
+      "rotate(-6deg) scaleY(.94)",
+
+      "rotate(0deg) scaleY(1)"
+
+    ],910)
+
+  ]);
+
+  await motion(rabbitBtn,[
+
+    "translate3d(0,0,0)",
+
+    "translate3d(0,4px,0)",
+
+    "translate3d(0,-3px,0)",
+
+    "translate3d(0,0,0)"
+
+  ],410,spring);
+
+  rabbitDock.classList.remove("peek");
+
+  rabbitDock.classList.add("innocent");
+
+  rabbitStage=2;
+}
+
+/*
+  第三次：生气，身体逐渐变红。
+  没有任何更换表情的代码。
+*/
+
+async function rabbitGetAnnoyed(){
+
+  sound("annoyed");
+
+  rabbitDock.classList.remove("innocent");
+
+  rabbitDock.classList.add("annoyed");
+
+  rabbitBtn.setAttribute(
+    "aria-label","开始生气的乌萨奇"
+  );
+
+  /*
+    通过跺脚和耳朵抖动来表现生气。
+    保持原来的眉毛、眼睛、嘴巴。
+  */
+
+  await Promise.all([
+
+    motion(rabbitBtn,[
+
+      {
+        transform:"translate3d(0,0,0) rotate(0deg)"
+      },
+
+      {
+        offset:.2,
+        transform:"translate3d(0,-7px,0) rotate(-3deg)"
+      },
+
+      {
+        offset:.4,
+        transform:"translate3d(0,4px,0) rotate(2deg)"
+      },
+
+      {
+        offset:.58,
+        transform:"translate3d(-2px,0,0) rotate(-2deg)"
+      },
+
+      {
+        offset:.74,
+        transform:"translate3d(2px,0,0) rotate(2deg)"
+      },
+
+      {
+        transform:"translate3d(0,0,0) rotate(0deg)"
+      }
+
+    ],730),
+
+    motion($("leftEar"),[
+
+      "rotate(0deg)",
+
+      "rotate(-12deg)",
+
+      "rotate(7deg)",
+
+      "rotate(0deg)"
+
+    ],720),
+
+    motion($("rightEar"),[
+
+      "rotate(0deg)",
+
+      "rotate(13deg)",
+
+      "rotate(-6deg)",
+
+      "rotate(0deg)"
+
+    ],710)
+
+  ]);
+
+  rabbitStage=3;
+}
+
+/*
+  第四次：彻底气红。
+  仍然保持原本的无辜脸。
+*/
+
+async function rabbitGetFurious(){
+
+  rabbitDock.classList.add("furious");
+
+  rabbitBtn.setAttribute(
+    "aria-label","非常生气的乌萨奇"
+  );
+
+  // 气得左右发抖，但脸部没有发生任何变化。
+
+  await motion(rabbitBtn,[
+
+    "translate3d(0,0,0) rotate(0deg)",
+
+    "translate3d(-3px,0,0) rotate(-4deg)",
+
+    "translate3d(3px,0,0) rotate(4deg)",
+
+    "translate3d(-3px,0,0) rotate(-4deg)",
+
+    "translate3d(2px,0,0) rotate(3deg)",
+
+    "translate3d(0,0,0) rotate(0deg)"
+
+  ],650);
+
+  await wait(180);
+
+  // 顶着原来的表情扑上来咬人。
+
+  sound("bite");
+
+  await motion(rabbitBtn,[
+
+    {
+      transform:"translate3d(0,0,0) scale(1)"
+    },
+
+    {
+      offset:.23,
+      transform:"translate3d(-3px,3px,0) scale(.94)"
+    },
+
+    {
+      offset:.52,
+      transform:"translate3d(8px,-7px,0) scale(1.19) rotate(5deg)"
+    },
+
+    {
+      offset:.73,
+      transform:"translate3d(2px,1px,0) scale(1.04)"
+    },
+
+    {
+      transform:"translate3d(0,0,0) scale(1) rotate(0deg)"
+    }
+
+  ],510,"cubic-bezier(.22,.72,.32,1)");
+
+  rabbitStage=4;
+
+  await wait(280);
+
+  showRabbitChoices();
+}
+
+/* 统一的兔子点击事件 */
+
+async function handleRabbit(event){
+
+  event.stopPropagation();
+
+  if(
+    rabbitAnimating ||
+    sceneBusy ||
+    currentScene!=="cake" ||
+    !$("veil").hidden
+  ) return;
+
+  rabbitAnimating=true;
+
+  lockScene(true);
+
+  try{
+
+    switch(rabbitStage){
+
+      case 0:
+
+        await rabbitEarPull();
+
+        break;
+
+      case 1:
+
+        await pullRabbitDownUpright();
+
+        break;
+
+      case 2:
+
+        await rabbitGetAnnoyed();
+
+        break;
+
+      case 3:
+
+        await rabbitGetFurious();
+
+        break;
+
+      case 4:
+
+        if(rabbitRoute==="ready"){
+
+          showRabbitGameReady();
+
+        }else if(rabbitRoute==="run"){
+
+          startRabbitChase(false);
+
+        }else if(rabbitRoute==="password"){
+
+          showRabbitPassword();
+
+        }else{
+
+          showRabbitChoices();
+        }
+
+        break;
+    }
+
+  }finally{
+
+    rabbitAnimating=false;
+
+    lockScene(false);
+  }
+}
+
+earTips.addEventListener("click",handleRabbit);
+
+rabbitBtn.addEventListener("click",handleRabbit);
+
+/* =====================================
+   21. 兔子的两条剧情支线
+===================================== */
+
+function showRabbitChoices(){
+
+  rabbitRoute="choose";
+
+  showStory(
+
+    "兔子咬了你一口！此时你的选择是：",
+
+    [
+
+      [
+        "做成红烧兔子！",
+
+        ()=>{
+
+          showStory(
+
+            "赞成！少放点辣，我吃不了辣♪(^∇^*)",
+
+            [
+
+              [
+                "看看奖励",
+
+                ()=>{
+
+                  rabbitRoute="choose";
+
+                  reward(
+                    "rabbit",
+                    "FLGBHCFXVYT7",
+                    "",
+                    "rabbitA"
+                  );
+                }
+              ]
+            ]
+          );
+        }
+      ],
+
+      [
+        "我就是兔子本兔！",
+
+        ()=>{
+
+          showRabbitGameReady();
+        }
+      ]
+    ]
+  );
+}
+
+/*
+  兔子本兔支线的准备弹窗。
+  不使用倒计时，不自动开始小游戏。
+*/
+
+function showRabbitGameReady(){
+
+  rabbitRoute="ready";
+
+  showStory(
+
+    "抓到本体就更应该红烧了！<(｀^´)>",
+
+    [
+
+      [
+        "好的",
+
+        ()=>{
+
+          // 只有亲自点击这个按钮才开始。
+
+          startRabbitChase(true);
+        }
+      ]
+    ]
+  );
+}
+
+/* =====================================
+   22. 抓三次逃跑礼物的小游戏
+===================================== */
+
+let chaseClicks=0;
+
+let chaseMoving=false;
+
+let chaseX=.5;
+let chaseY=.45;
+
+let chaseSession=0;
+
+const field=$("chaseField");
+
+const mover=$("giftMover");
+
+const runningGift=$("runGift");
+
+function updateGiftBounds(){
+
+  if($("runner").hidden) return;
+
+  const w=field.clientWidth;
+
+  const h=field.clientHeight;
+
+  if(w<=0 || h<=0) return;
+
+  const preferred=clamp(
+    Math.min(innerWidth,innerHeight)*.29,
+    84,128
+  );
+
+  const safeSize=Math.max(
+    1,
+    Math.min(
+      preferred,
+      w-4,
+      h-4
+    )
+  );
+
+  const value=safeSize+"px";
+
+  if(
+    field.style.getPropertyValue("--giftSize")!==value
+  ){
+
+    field.style.setProperty("--giftSize",value);
+  }
+}
+
+if("ResizeObserver" in window){
+
+  const observer=new ResizeObserver(()=>{
+
+    if(!$("runner").hidden){
+
+      updateGiftBounds();
+    }
+  });
+
+  observer.observe(field);
+}
+
+function placeRunningGift(x,y,animate=true){
+
+  chaseX=clamp(x,0,1);
+
+  chaseY=clamp(y,0,1);
+
+  if(!animate){
+
+    mover.style.transition="none";
+  }
+
+  mover.style.transform=
+    `translate3d(${chaseX*100}%,${chaseY*100}%,0)`;
+
+  if(!animate){
+
+    requestAnimationFrame(()=>{
+
+      requestAnimationFrame(()=>{
+
+        mover.style.transition="";
+      });
+    });
+  }
+}
+
+function chooseNewGiftPosition(){
+
+  const freeWidth=Math.max(
+    0,
+    field.clientWidth-runningGift.offsetWidth
+  );
+
+  const freeHeight=Math.max(
+    0,
+    field.clientHeight-runningGift.offsetHeight
+  );
+
+  const diagonal=Math.hypot(
+    freeWidth,freeHeight
+  );
+
+  let best={
+    x:chaseX,
+    y:chaseY,
+    distance:-1
+  };
+
+  for(let i=0;i<28;i++){
+
+    const x=rand(.025,.975);
+
+    const y=rand(.025,.975);
+
+    const distance=Math.hypot(
+      (x-chaseX)*freeWidth,
+      (y-chaseY)*freeHeight
+    );
+
+    if(distance>best.distance){
+
+      best={x,y,distance};
+    }
+
+    if(distance>diagonal*.42){
+
+      return {x,y};
+    }
+  }
+
+  return best;
+}
+
+function updateRunProgress(){
+
+  $("runProgress").textContent=
+    `已经抓到 ${chaseClicks} / 3 次`;
+}
+
+function startRabbitChase(reset=true){
+
+  /*
+    首次进入必须已经显示准备弹窗。
+    中途退出后，再次点击兔子可以继续之前的进度。
+  */
+
+  if(reset && rabbitRoute!=="ready") return;
+
+  if(!reset && rabbitRoute!=="run") return;
+
+  if(!reset && chaseClicks>=3){
+
+    showRabbitPassword();
+
+    return;
+  }
+
+  rabbitRoute="run";
+
+  chaseSession++;
+
+  if(reset){
+
+    chaseClicks=0;
+
+    chaseX=.5;
+
+    chaseY=.45;
+  }
+
+  chaseMoving=false;
+
+  ++dialogVersion;
+
+  beginOverlay();
+
+  $("dialog").hidden=true;
+
+  $("runner").hidden=false;
+
+  $("dialogBody").innerHTML="";
+
+  $("runGiftArt").innerHTML=`
+
+    ${giftShape("giftPink")}
+
+    ${use("spark",-51,-33,.66)}
+
+    ${use("spark",50,4,.62)}
+
+  `;
+
+  runningGift.disabled=false;
+
+  updateGiftBounds();
+
+  placeRunningGift(chaseX,chaseY,false);
+
+  updateRunProgress();
+
+  sound("gift");
+
+  motion($("runGiftArt"),[
+
+    {
+      opacity:0,
+      transform:"scale(.25) rotate(-15deg)"
+    },
+
+    {
+      offset:.7,
+      opacity:1,
+      transform:"scale(1.12) rotate(7deg)"
+    },
+
+    {
+      opacity:1,
+      transform:"scale(1) rotate(0deg)"
+    }
+
+  ],590,spring);
+
+  runningGift.focus({preventScroll:true});
+}
+
+runningGift.addEventListener("click",async event=>{
+
+  event.stopPropagation();
+
+  if(
+    chaseMoving ||
+    chaseClicks>=3 ||
+    $("runner").hidden ||
+    closing
+  ) return;
+
+  chaseMoving=true;
+
+  const session=chaseSession;
+
+  const version=dialogVersion;
+
+  chaseClicks++;
+
+  updateRunProgress();
+
+  sound("gift");
+
+  burstAt(runningGift,13);
+
+  const art=$("runGiftArt");
+
+  motion(art,[
+
+    {
+      transform:"scale(1) rotate(0deg)"
+    },
+
+    {
+      offset:.22,
+      transform:"scale(.82) rotate(-10deg)"
+    },
+
+    {
+      offset:.62,
+      transform:"scale(1.08) rotate(8deg)"
+    },
+
+    {
+      transform:"scale(1) rotate(0deg)"
+    }
+
+  ],410,spring);
+
+  const pos=chooseNewGiftPosition();
+
+  // 每次点击都会改变位置。
+
+  placeRunningGift(pos.x,pos.y,true);
+
+  if(chaseClicks===3){
+
+    rabbitRoute="password";
+
+    runningGift.disabled=true;
+
+    $("runProgress").textContent=
+      "抓到啦！3 / 3";
+
+    await wait(490);
+
+    if(
+      session!==chaseSession ||
+      version!==dialogVersion ||
+      $("runner").hidden
+    ) return;
+
+    // 抓到第三次才打开礼物。
+
+    art.querySelector(".box").classList.add("opened");
+
+    burstAt(runningGift,24);
+
+    sound("gift");
+
+    await wait(750);
+
+    if(
+      session!==chaseSession ||
+      version!==dialogVersion ||
+      $("runner").hidden
+    ) return;
+
+    chaseMoving=false;
+
+    showRabbitPassword();
+
+  }else{
+
+    await wait(440);
+
+    if(
+      session===chaseSession &&
+      version===dialogVersion
+    ){
+
+      chaseMoving=false;
+    }
+  }
+});
+
+/* =====================================
+   23. 兔子本兔暗号验证
+===================================== */
+
+function showRabbitPassword(){
+
+  rabbitRoute="password";
+
+  showQuiz({
+
+    title:"暗号",
+
+    placeholder:"请输入暗号",
+
+    check:value=>value.trim()==="SDA51DFS",
+
+    wrong:"冒充兔子的也拿去红烧了！o_O",
+
+    correct:()=>{
+
+      rabbitRoute="choose";
+
+      reward(
+
+        "rabbit",
+
+        "32WK29BCW78G",
+
+        "既然那么执着那就给兔子吧┐(´-｀)┌（不情不愿）",
+
+        "rabbitB"
+      );
+    },
+
+    extraButton:{
+
+      text:"重新选择",
+
+      action:()=>{
+
+        rabbitRoute="choose";
+
+        showRabbitChoices();
+      }
+    }
+  });
+}
+
+/* =====================================
+   24. 新版蛋糕与提示文字自适应布局
+===================================== */
+
+function layoutCakeScene(){
+
+  if($("cakeScene").hidden) return;
+
+  const scene=$("cakeScene");
+
+  const stage=$("cakeStage");
+
+  const game=$("gameField");
+
+  const lane=$("rabbitLane");
+
+  const gameWidth=game.clientWidth;
+
+  const gameHeight=game.clientHeight;
+
+  if(gameWidth<=0 || gameHeight<=0) return;
+
+  /*
+    根据剩余空间确定蛋糕大小。
+    增加群友提示后，蛋糕不会覆盖提示文字。
+  */
+
+  const cakeWidth=Math.min(
+
+    gameWidth,
+
+    scene.clientHeight*.75,
+
+    gameHeight*800/780
+
+  );
+
+  stage.style.width=cakeWidth+"px";
+
+  const cakeHeight=cakeWidth*780/800;
+
+  const stageTop=
+    game.offsetTop+(gameHeight-cakeHeight)/2;
+
+  const stageLeft=(gameWidth-cakeWidth)/2;
+
+  /*
+    兔子落地位置位于群友提示下方，
+    同时尽量避开左边礼物盒。
+  */
+
+  const landing=Math.max(
+    10,
+    game.offsetTop-lane.offsetTop+5
+  );
+
+  const desiredWidth=Math.min(
+    gameWidth*.24,
+    scene.clientHeight*.153,
+    138
+  );
+
+  const rabbitLeft=Math.max(
+    gameWidth*.045,
+    9
+  );
+
+  const giftTop=
+    stageTop+(383-198)*cakeWidth/800;
+
+  const giftLeft=
+    stageLeft+18*cakeWidth/800;
+
+  let actualWidth=desiredWidth;
+
+  if(rabbitLeft+desiredWidth>giftLeft){
+
+    const availableHeight=
+      giftTop-(landing+lane.offsetTop)-7;
+
+    actualWidth=Math.min(
+      desiredWidth,
+      Math.max(38,availableHeight/1.5)
+    );
+  }
+
+  actualWidth=Math.max(
+    30,
+    Math.min(actualWidth,gameWidth*.26)
+  );
+
+  lane.style.setProperty(
+    "--rw",actualWidth+"px"
+  );
+
+  lane.style.setProperty(
+    "--rl",rabbitLeft+"px"
+  );
+
+  lane.style.setProperty(
+    "--landing",landing+"px"
+  );
+
+  /*
+    小屏幕时稍微调整箭头高度，
+    防止“装无辜ing”挡住火苗。
+  */
+
+  const label=$("rabbitLabel");
+
+  const flameTop=
+    stageTop+(243-198)*cakeWidth/800;
+
+  const firstCandleLeft=
+    stageLeft+329*cakeWidth/800;
+
+  const labelRight=
+    rabbitLeft+
+    actualWidth*.91+
+    label.offsetWidth;
+
+  let labelY=actualWidth*1.5*.46;
+
+  if(labelRight>firstCandleLeft){
+
+    const room=
+      flameTop-(landing+lane.offsetTop)-17;
+
+    labelY=Math.max(
+      14,
+      Math.min(labelY,room)
+    );
+  }
+
+  label.style.top=labelY+"px";
+}
+
+/* =====================================
+   25. 屏幕尺寸变化
+===================================== */
+
+let resizeFrame=0;
+
+function handleResize(){
+
+  cancelAnimationFrame(resizeFrame);
+
+  resizeFrame=requestAnimationFrame(()=>{
+
+    updateViewport();
+
+    if(!$("cardScene").hidden){
+
+      drawCardBackground();
+    }
+
+    if(!$("cakeScene").hidden){
+
+      drawBackgroundDecor();
+
+      layoutCakeScene();
+    }
+
+    if(!$("runner").hidden){
+
+      updateGiftBounds();
+    }
+  });
+}
+
+window.addEventListener(
+  "resize",handleResize,{passive:true}
+);
+
+if(window.visualViewport){
+
+  window.visualViewport.addEventListener(
+    "resize",()=>{
+
+      updateViewport();
+
+      if(!$("runner").hidden){
+
+        updateGiftBounds();
+      }
+
+    },{passive:true}
+  );
+
+  window.visualViewport.addEventListener(
+    "scroll",updateViewport,{passive:true}
+  );
+}
+
+if("ResizeObserver" in window){
+
+  const layoutObserver=new ResizeObserver(()=>{
+
+    if(!$("cakeScene").hidden){
+
+      layoutCakeScene();
+    }
+  });
+
+  layoutObserver.observe($("gameField"));
+}
+
+/* =====================================
+   26. 页面初始化
+===================================== */
+
+updateEggCounter();
+
+updateViewport();
+
+refreshPause();
+
+</script>
+</body>
+</html>
+
