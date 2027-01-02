@@ -2438,6 +2438,487 @@ body.locked #eggHuntTitle{
   }
 }
 </style>
+
+<style id="winterServingStyleV2">
+
+
+#wcDock{
+  position:relative;
+  flex:0 0 auto;
+  width:min(98%,555px);
+  height:clamp(75px,min(24vw,12.4vh),123px);
+  height:clamp(75px,min(24vw,12.4dvh),123px);
+  margin:0 auto 6px;
+  z-index:28;
+  pointer-events:none;
+  overflow:visible;
+}
+
+#wcDock[hidden]{
+  display:none!important;
+}
+
+#wcPrompt{
+  position:absolute;
+  left:50%;
+  top:43%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:max-content;
+  max-width:94%;
+  min-height:38px;
+  padding:10px 23px;
+  transform:translate3d(-50%,-50%,0);
+  border-radius:26px;
+  color:#566692;
+  font-size:clamp(13px,3.55vw,17px);
+  line-height:1.5;
+  letter-spacing:1px;
+  font-weight:600;
+  white-space:nowrap;
+  background:linear-gradient(145deg,#fffffff7,#f0f0fcf7);
+  border:1px solid white;
+  box-shadow:
+    0 7px 18px #5c6e9f29,
+    inset 0 0 0 3px #dce1f455;
+  pointer-events:none;
+  animation:wcPromptPop .65s cubic-bezier(.2,.92,.3,1.19);
+}
+
+@keyframes wcPromptPop{
+  0%{
+    opacity:0;
+    transform:translate3d(-50%,-18%,0) scale(.71);
+  }
+  65%{
+    opacity:1;
+    transform:translate3d(-50%,-54%,0) scale(1.055);
+  }
+  100%{
+    opacity:1;
+    transform:translate3d(-50%,-50%,0) scale(1);
+  }
+}
+
+#wcPlates{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:center;
+  justify-items:center;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+
+.wcSeat{
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+
+.wcPortion{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  pointer-events:auto;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-user-drag:none;
+  transform-origin:50% 55%;
+  overflow:visible;
+  cursor:grab;
+  outline:none!important;
+  border:0;
+  background:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.wcPortion svg{
+  width:100%;
+  height:100%;
+  display:block;
+  overflow:visible;
+  pointer-events:none;
+}
+
+.wcSeat.wcLift{
+  z-index:90;
+}
+
+.wcPortion.wcMoving{
+  cursor:grabbing;
+  will-change:transform;
+}
+
+.wcFoodArt{
+  transform-box:fill-box;
+  transform-origin:50% 85%;
+  pointer-events:none;
+}
+
+.wcPlateArt{
+  transform-box:fill-box;
+  transform-origin:center;
+  transition:opacity .3s;
+}
+
+.wcPlateCrumbs{
+  opacity:0;
+  transition:opacity .3s;
+}
+
+.wcPortion.wcBitten .wcPlateCrumbs{
+  opacity:.47;
+}
+
+.wcPortion.wcEmpty{
+  pointer-events:none!important;
+  cursor:default;
+}
+
+.wcPortion.wcEmpty .wcFood{
+  display:none;
+}
+
+.wcPortion.wcEmpty .wcPlateArt{
+  opacity:.7;
+}
+
+.wcPortion.wcEmpty .wcPlateCrumbs{
+  opacity:.95;
+}
+
+#cakeSvg #wcKnife{
+  cursor:pointer;
+  outline:none!important;
+  touch-action:manipulation;
+}
+
+#cakeSvg #wcKnife:focus,
+#cakeSvg #wcKnife:focus-visible,
+.wcPortion:focus,
+.wcPortion:focus-visible{
+  outline:none!important;
+}
+
+#cakeSvg #wcKnife .wcKnifeShine{
+  opacity:0;
+}
+
+#cakeSvg #wcKnife.wcReady .wcKnifeShine{
+  animation:wcKnifeGleam 3.1s ease-in-out infinite;
+}
+
+#cakeSvg #wcKnife.wcInactive,
+#cakeSvg #wcKnife.wcInactive .zone{
+  pointer-events:none!important;
+  cursor:default;
+}
+
+#cakeSvg #wcKnifeArt{
+  transform-box:fill-box;
+  transform-origin:center;
+}
+
+#cakeSvg #wcKnife.wcReady #wcKnifeArt{
+  animation:wcKnifeBreath 3.7s ease-in-out infinite;
+}
+
+@keyframes wcKnifeGleam{
+  0%,63%,100%{opacity:.05}
+  77%{opacity:1}
+  86%{opacity:.25}
+  91%{opacity:.7}
+}
+
+@keyframes wcKnifeBreath{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-2.5px)}
+}
+
+#wcEffects,
+#wcInterior,
+#wcEffects *,
+#wcInterior *{
+  pointer-events:none!important;
+}
+
+body.paused #wcKnifeArt,
+body.paused .wcKnifeShine{
+  animation-play-state:paused!important;
+}
+
+body.locked #wcDock button{
+  pointer-events:none!important;
+}
+
+@media(max-height:600px){
+  #wcDock{
+    height:clamp(53px,12vh,75px);
+    margin:0 auto 2px;
+  }
+
+  #wcPrompt{
+    padding:7px 16px;
+    font-size:12px;
+    min-height:31px;
+  }
+}
+
+@media(max-height:390px){
+  #wcDock{
+    height:49px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  #wcPrompt,
+  #wcKnifeArt,
+  .wcKnifeShine{
+    animation:none!important;
+  }
+}
+
+</style>
+
+<style id="wcV3Style">
+
+
+.wcYummyBubble{
+  position:fixed;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  width:max-content;
+
+  max-width:calc(100vw - 24px);
+
+  min-height:37px;
+
+  margin:0;
+
+  padding:9px 18px;
+
+  border-radius:23px;
+
+  border:1.5px solid white;
+
+  background:
+    radial-gradient(
+      ellipse at 45% 0%,
+      #fff,
+      transparent 85%
+    ),
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #f0effc
+    );
+
+  color:#65719d;
+
+  font-family:
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+
+  font-size:clamp(13px,3.65vw,17px);
+
+  line-height:1.4;
+
+  letter-spacing:1px;
+
+  font-weight:600;
+
+  white-space:nowrap;
+
+  box-shadow:
+    0 7px 18px #59699b2e,
+    0 2px 6px #6572a51c,
+    inset 0 0 0 3px #e9ecf880;
+
+  pointer-events:none!important;
+
+  user-select:none;
+
+  -webkit-user-select:none;
+
+  z-index:170;
+
+  opacity:0;
+
+  transform-origin:50% 100%;
+
+  will-change:opacity,transform;
+
+  backface-visibility:hidden;
+}
+
+.wcYummyBubble.wcRabbitYummy{
+  color:#916d82;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #fff1f3
+    );
+
+  box-shadow:
+    0 7px 18px #92647b28,
+    inset 0 0 0 3px #f9e4eb85;
+}
+
+.wcYummyBubble.wcMoonYummy{
+  color:#6c75a3;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #efefff
+    );
+
+  box-shadow:
+    0 7px 18px #6873aa33,
+    inset 0 0 0 3px #e6e7fa;
+}
+
+.wcYummyBubble.wcCatYummy{
+  color:#617aa2;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #edf6ff
+    );
+
+  box-shadow:
+    0 7px 18px #5975a32b,
+    inset 0 0 0 3px #e2eefb;
+}
+
+.wcBiteSurface{
+  pointer-events:none;
+}
+
+.wcPortion.wcBitten .wcPlateCrumbs{
+  opacity:.78;
+}
+
+.wcPortion.wcEmpty .wcPlateCrumbs{
+  opacity:.96;
+}
+
+@media(max-width:350px){
+
+  .wcYummyBubble{
+    font-size:13px;
+
+    min-height:33px;
+
+    padding:8px 14px;
+  }
+}
+
+@media(max-height:500px){
+
+  .wcYummyBubble{
+    min-height:31px;
+
+    font-size:12px;
+
+    padding:7px 13px;
+  }
+}
+
+
+</style>
+
+
+
+<style id="wcV41Style">
+
+
+#wcDock .wc4DirtyPlate{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  padding:0;
+  margin:0;
+  background:none;
+  border:0;
+
+  cursor:pointer;
+
+  pointer-events:auto;
+  touch-action:manipulation;
+
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+
+  -webkit-tap-highlight-color:transparent;
+
+  transform-origin:50% 76%;
+  backface-visibility:hidden;
+
+  outline:none!important;
+}
+
+#wcDock .wc4DirtyPlate svg{
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:visible;
+}
+
+#wcDock .wc4DirtyPlate:focus,
+#wcDock .wc4DirtyPlate:focus-visible{
+  outline:none!important;
+}
+
+#wcDock .wc4DirtyPlate.wc4Flying{
+  pointer-events:none!important;
+  will-change:transform;
+  cursor:default;
+}
+
+#wcDock .wcSeat.wc4Collecting{
+  z-index:95;
+  pointer-events:none!important;
+}
+
+#wcDock .wc4DirtyPlate:disabled{
+  cursor:default;
+}
+
+body.locked #wcDock .wc4DirtyPlate{
+  pointer-events:none!important;
+}
+
+
+</style>
 </head>
 
 <body>
@@ -5950,6 +6431,8 @@ async function blowCandlesSlowly(){
   giveReward("candle");
 
   unlockAchievement("wish");
+
+  document.dispatchEvent(new Event("winter-wish-finished"));
 }
 
 /* =====================================
@@ -6918,6 +7401,29 @@ const ACHIEVEMENTS=[
     ownLine:true
   }
 ];
+
+
+
+ACHIEVEMENTS.push(
+{
+  "id": "cakeGreedy",
+  "group": "birthday",
+  "title": "小馋猫怎么那么贪吃，想想其他人呢！",
+  "face": "-_-||"
+},
+{
+  "id": "cakeShare",
+  "group": "birthday",
+  "title": "生日蛋糕就应该人人有份才对！",
+  "face": ""
+},
+{
+  "id": "cakeBigEater",
+  "group": "birthday",
+  "title": "∑(°Д°)？哪来的超级大胃袋，去去去",
+  "face": ""
+}
+);
 
 const STORAGE_KEY="winter-birthday-achievements-v1";
 
@@ -8898,6 +9404,4682 @@ updateEggCounter();
 updateViewport();
 
 refreshPause();
+
+
+
+/* WINTER_SERVING_V4_1_BEGIN */
+
+
+
+
+
+
+
+(function installWinterServingV2(){
+
+  "use strict";
+
+  const cake=$("cakeSvg");
+
+
+
+  const WC_STATS_KEY=
+    "winter-birthday-cake-eating-v3";
+
+  /*
+    独立保存吃蛋糕次数。
+    不修改原有的成就储存键。
+  */
+
+  const WC_STATS={
+
+    totalSelf:0,
+
+    fullRounds:0
+  };
+
+  function wcSafeNumber(value){
+
+    const number=Number(value);
+
+    if(
+      !Number.isFinite(number) ||
+      number<0
+    ){
+
+      return 0;
+    }
+
+    return Math.min(
+      Math.floor(number),
+      Number.MAX_SAFE_INTEGER
+    );
+  }
+
+  function wcLoadStats(){
+
+    try{
+
+      const raw=localStorage.getItem(
+        WC_STATS_KEY
+      );
+
+      if(!raw) return;
+
+      const data=JSON.parse(raw);
+
+      if(
+        !data ||
+        typeof data!=="object"
+      ) return;
+
+      WC_STATS.totalSelf=
+        wcSafeNumber(data.totalSelf);
+
+      WC_STATS.fullRounds=
+        wcSafeNumber(data.fullRounds);
+
+    }catch(error){
+
+      /*
+        沙盒预览或不允许本地存储的浏览器，
+        仍然能够在当前页面正常累计。
+      */
+    }
+  }
+
+  function wcSaveStats(){
+
+    try{
+
+      localStorage.setItem(
+
+        WC_STATS_KEY,
+
+        JSON.stringify({
+
+          totalSelf:WC_STATS.totalSelf,
+
+          fullRounds:WC_STATS.fullRounds
+        })
+      );
+
+    }catch(error){}
+  }
+
+  wcLoadStats();
+
+  /*
+    修改颜文字。
+    原有成就ID保持一致，
+    已解锁的用户也可以看到新名字。
+  */
+
+  const wcShareAchievement=
+    achievementMap.get("cakeShare");
+
+  if(wcShareAchievement){
+
+    wcShareAchievement.title=
+      "生日蛋糕就应该人人有份才对！";
+
+    wcShareAchievement.face="≧∇≦";
+
+    wcShareAchievement.ownLine=false;
+  }
+
+  /*
+    大胃袋成就统一判定。
+
+    条件一：任意两轮独自吃完四块。
+    条件二：累计独自吃完八块。
+  */
+
+  function wcCheckBigEater(){
+
+    if(
+
+      WC_STATS.fullRounds>=2 ||
+
+      WC_STATS.totalSelf>=8
+
+    ){
+
+      unlockAchievement(
+        "cakeBigEater"
+      );
+    }
+  }
+
+  /*
+    允许处理之前已保存但还没有显示成就的情况。
+  */
+
+  if(
+
+    WC_STATS.totalSelf>=8 ||
+
+    WC_STATS.fullRounds>=2
+
+  ){
+
+    if(
+      !earnedAchievements.has(
+        "cakeBigEater"
+      )
+    ){
+
+      earnedAchievements.add(
+        "cakeBigEater"
+      );
+
+      saveAchievements();
+    }
+  }
+
+  /*
+    多标签页进度同步。
+  */
+
+  window.addEventListener(
+    "storage",event=>{
+
+      if(
+
+        event.key!==WC_STATS_KEY ||
+
+        !event.newValue
+
+      ) return;
+
+      try{
+
+        const data=JSON.parse(
+          event.newValue
+        );
+
+        WC_STATS.totalSelf=Math.max(
+
+          WC_STATS.totalSelf,
+
+          wcSafeNumber(data.totalSelf)
+        );
+
+        WC_STATS.fullRounds=Math.max(
+
+          WC_STATS.fullRounds,
+
+          wcSafeNumber(data.fullRounds)
+        );
+
+        wcCheckBigEater();
+
+      }catch(error){}
+    }
+  );
+
+  /* ==========================================
+     呀米呀米对话框
+  ========================================== */
+
+  const wcBubbles=new Map();
+
+  function wcRemoveBubble(id){
+
+    const old=wcBubbles.get(id);
+
+    if(!old) return;
+
+    clearTimeout(old.timer);
+
+    if(old.node.getAnimations){
+
+      old.node.getAnimations().forEach(
+        animation=>animation.cancel()
+      );
+    }
+
+    old.node.remove();
+
+    wcBubbles.delete(id);
+  }
+
+  function wcPositionBubble(
+    bubble,target
+  ){
+
+    const width=bubble.offsetWidth;
+
+    const height=bubble.offsetHeight;
+
+    const viewportWidth=
+      window.visualViewport?.width ||
+      innerWidth;
+
+    const viewportHeight=
+      window.visualViewport?.height ||
+      innerHeight;
+
+    let x=target.x-width/2;
+
+    let y=target.y-height-
+      target.radius-8;
+
+    if(target.id==="cat"){
+
+      const rect=$("catGroup")
+        .getBoundingClientRect();
+
+      x=rect.left+
+        rect.width*.56-
+        width/2;
+
+      y=rect.top-height-9;
+
+      if(y<12){
+
+        y=rect.bottom+8;
+      }
+
+    }else if(target.id==="rabbit"){
+
+      const face=$("rabbitFace")
+        .getBoundingClientRect();
+
+      const rabbit=$("rabbitBtn")
+        .getBoundingClientRect();
+
+      x=rabbit.right+6;
+
+      y=face.top+
+        face.height*.47-
+        height/2;
+
+      if(
+        x+width>viewportWidth-12
+      ){
+
+        x=face.left+
+          face.width/2-
+          width/2;
+
+        y=face.top-height-15;
+      }
+
+    }else if(target.id==="moon"){
+
+      const rect=$("skyBtn")
+        .getBoundingClientRect();
+
+      x=rect.left+2;
+
+      y=rect.top-height-12;
+
+      if(y<10){
+
+        x=rect.right+8;
+
+        y=rect.top+
+          rect.height/2-
+          height/2;
+      }
+    }
+
+    x=Math.max(
+
+      10,
+
+      Math.min(
+        x,
+        viewportWidth-width-10
+      )
+    );
+
+    y=Math.max(
+
+      10,
+
+      Math.min(
+        y,
+        viewportHeight-height-12
+      )
+    );
+
+    bubble.style.left=x+"px";
+
+    bubble.style.top=y+"px";
+  }
+
+  function wcShowYummy(target){
+
+    if(!target) return;
+
+    wcRemoveBubble(target.id);
+
+    const bubble=document.createElement(
+      "div"
+    );
+
+    const classes={
+
+      cat:"wcCatYummy",
+
+      rabbit:"wcRabbitYummy",
+
+      moon:"wcMoonYummy"
+    };
+
+    bubble.className=
+
+      "wcYummyBubble "+
+
+      (classes[target.id] || "");
+
+    bubble.setAttribute(
+      "role","status"
+    );
+
+    bubble.setAttribute(
+      "aria-live","polite"
+    );
+
+    bubble.textContent="呀米呀米";
+
+    document.body.appendChild(bubble);
+
+    wcPositionBubble(
+      bubble,target
+    );
+
+    const record={
+
+      node:bubble,
+
+      target,
+
+      timer:0
+    };
+
+    wcBubbles.set(
+      target.id,record
+    );
+
+    bubble.style.opacity="1";
+
+    motion(bubble,[
+
+      {
+        opacity:0,
+
+        transform:
+          "translate3d(0,9px,0) scale(.65)"
+      },
+
+      {
+        offset:.58,
+
+        opacity:1,
+
+        transform:
+          "translate3d(0,-3px,0) scale(1.075)"
+      },
+
+      {
+        offset:.82,
+
+        opacity:1,
+
+        transform:
+          "translate3d(0,1px,0) scale(.98)"
+      },
+
+      {
+        opacity:1,
+
+        transform:
+          "translate3d(0,0,0) scale(1)"
+      }
+
+    ],reducedMotion ? 120 : 460,
+    "cubic-bezier(.2,.85,.3,1.08)");
+
+    record.timer=setTimeout(async()=>{
+
+      if(
+        wcBubbles.get(target.id)!==record
+      ) return;
+
+      await motion(bubble,[
+
+        {
+          opacity:1,
+
+          transform:
+            "translate3d(0,0,0) scale(1)"
+        },
+
+        {
+          opacity:0,
+
+          transform:
+            "translate3d(0,-8px,0) scale(.91)"
+        }
+
+      ],reducedMotion ? 100 : 310);
+
+      if(
+        wcBubbles.get(target.id)===record
+      ){
+
+        bubble.remove();
+
+        wcBubbles.delete(
+          target.id
+        );
+      }
+
+    },2100);
+  }
+
+  window.addEventListener(
+    "resize",()=>{
+
+      wcBubbles.forEach(record=>{
+
+        if(record.node.isConnected){
+
+          wcPositionBubble(
+
+            record.node,
+
+            record.target
+          );
+        }
+      });
+
+    },{passive:true}
+  );
+
+  /*
+    更明显的碎屑效果。
+  */
+
+  function wcBigBiteCrumbs(
+    piece,firstBite
+  ){
+
+    const rect=piece.button
+      .getBoundingClientRect();
+
+    const x=
+
+      rect.left+
+
+      rect.width*
+
+      (firstBite ? .37 : .6);
+
+    const y=
+
+      rect.top+
+
+      rect.height*.48;
+
+    const colors=[
+
+      "#f4d19e",
+
+      "#d4a16c",
+
+      "#fff4d6",
+
+      "#fffdfa",
+
+      "#e9adc2",
+
+      "#ab98d5",
+
+      "#add2ef"
+    ];
+
+    const amount=reducedMotion
+
+      ? 4
+
+      : firstBite ? 15 : 19;
+
+    for(let i=0;i<amount;i++){
+
+      const particle=
+        document.createElement("i");
+
+      const size=rand(2,5.4);
+
+      const distance=rand(12,39);
+
+      const angle=rand(
+        -Math.PI,-.12
+      );
+
+      const dx=
+        Math.cos(angle)*distance;
+
+      const dy=
+        Math.sin(angle)*distance;
+
+      particle.className="fxPiece";
+
+      particle.style.cssText=`
+
+        left:${x}px;
+
+        top:${y}px;
+
+        width:${size}px;
+
+        height:${size*rand(.6,1.05)}px;
+
+        border-radius:${
+          i%3===0
+            ? "50%"
+            : "33% 58% 42% 61%"
+        };
+
+        background:${
+          colors[i%colors.length]
+        };
+
+        box-shadow:
+          0 1px 1px #bb987b25;
+      `;
+
+      $("confettiLayer").appendChild(
+        particle
+      );
+
+      motion(particle,[
+
+        {
+          opacity:0,
+
+          transform:
+            "translate3d(0,0,0) scale(.4)"
+        },
+
+        {
+          offset:.21,
+
+          opacity:1,
+
+          transform:
+            `translate3d(
+              ${dx*.62}px,
+              ${dy*.8}px,
+              0
+            ) rotate(70deg) scale(1.06)`
+        },
+
+        {
+          offset:.58,
+
+          opacity:.94,
+
+          transform:
+            `translate3d(
+              ${dx}px,
+              ${dy+13}px,
+              0
+            ) rotate(150deg) scale(.88)`
+        },
+
+        {
+          opacity:0,
+
+          transform:
+            `translate3d(
+              ${dx*1.19}px,
+              ${dy+54}px,
+              0
+            ) rotate(260deg) scale(.38)`
+        }
+
+      ],rand(460,730),
+      "cubic-bezier(.22,.65,.28,1)")
+      .then(()=>particle.remove());
+    }
+  }
+
+
+
+
+  const ns="http://www.w3.org/2000/svg";
+
+  const S={
+
+    phase:"hidden",
+
+    round:0,
+
+    pieces:[],
+
+    selfEaten:0,
+
+    firstAllSelf:false,
+
+    recipients:new Set(),
+
+    rewardShown:false,
+
+    dragging:null,
+
+    feeding:false,
+
+    openingMade:false
+  };
+
+  const sharingReward={
+
+    title:"给好孩子的奖励^^",
+
+    code:"V7SF2LWU6LLK"
+  };
+
+  const dock=document.createElement("section");
+
+  dock.id="wcDock";
+
+  dock.hidden=true;
+
+  dock.setAttribute("aria-label","生日甜点");
+
+  dock.innerHTML=`
+    <div id="wcPrompt" role="status" hidden>
+      点击刀切蛋糕啦
+    </div>
+    <div id="wcPlates" hidden></div>
+  `;
+
+  $("cakeFoot").before(dock);
+
+  const prompt=$("wcPrompt");
+
+  const plates=$("wcPlates");
+
+  function svgNode(tag,attrs={}){
+
+    const node=document.createElementNS(ns,tag);
+
+    Object.entries(attrs).forEach(([key,value])=>{
+
+      node.setAttribute(key,String(value));
+    });
+
+    return node;
+  }
+
+  function svgGroup(id){
+
+    return svgNode("g",{id});
+  }
+
+  function smooth(t){
+
+    return t*t*(3-2*t);
+  }
+
+  function frameAnimation(duration,callback){
+
+    return new Promise((resolve,reject)=>{
+
+      const total=reducedMotion
+        ? Math.min(duration,145)
+        : duration;
+
+      let start=null;
+
+      function step(now){
+
+        try{
+
+          if(start===null) start=now;
+
+          const t=Math.min(1,(now-start)/total);
+
+          callback(t);
+
+          if(t<1){
+
+            requestAnimationFrame(step);
+
+          }else{
+
+            resolve();
+          }
+
+        }catch(error){
+
+          reject(error);
+        }
+      }
+
+      requestAnimationFrame(step);
+    });
+  }
+
+  function cakeScreenPoint(x,y){
+
+    const matrix=cake.getScreenCTM();
+
+    if(!matrix){
+
+      return centerOf(cake);
+    }
+
+    const p=cake.createSVGPoint();
+
+    p.x=x;
+    p.y=y;
+
+    return p.matrixTransform(matrix);
+  }
+
+  /* ==========================================
+     独立素材和渐变
+  ========================================== */
+
+  function makeServingAssets(){
+
+    let html="";
+
+    const gradients=[
+
+      [
+        "wcSteel",
+        "7e8e9d/0 e3ebf2/.14 ffffff/.29 b1c2d0/.48 edf3f8/.67 8a9cac/.89 e1ebf3/1",
+        "v"
+      ],
+
+      [
+        "wcReflection",
+        "778b9e/0 aebfcd/.17 ffffff/.32 d6e3ed/.45 9bafc1/.7 ffffff/.89 94a8bb/1",
+        "h"
+      ],
+
+      [
+        "wcEdge",
+        "ffffff b6c7d6 8499ae ffffff",
+        "v"
+      ],
+
+      [
+        "wcHandle",
+        "96a3c4/0 d9e5f7/.16 ffffff/.36 f3f6fc/.57 b3c3df/.86 8599ba/1",
+        "v"
+      ],
+
+      [
+        "wcGold",
+        "a87635/0 e2bd74/.19 fff6cb/.39 d5a650/.64 f9e3aa/.83 9d7034/1",
+        "v"
+      ],
+
+      [
+        "wcPlate",
+        "ffffff eef5ff c1cee7 96afd2",
+        "d"
+      ],
+
+      [
+        "wcPlateInside",
+        "cad9ef ffffff f3f7ff",
+        "v"
+      ],
+
+      [
+        "wcSponge",
+        "fff0cd f8dba3 ebc08a d5a06c",
+        "v"
+      ],
+
+      [
+        "wcSpongeDark",
+        "e2b17b f3d4a1 e1ac75",
+        "d"
+      ],
+
+      [
+        "wcFoam",
+        "ffffff fffaf4 e6e4ec",
+        "v"
+      ],
+
+      [
+        "wcBerry",
+        "ffd5df f198b3 d9688e",
+        "v"
+      ],
+
+      [
+        "wcBlueberry",
+        "d8cdf5 af95d7 7c6bae",
+        "v"
+      ],
+
+      [
+        "wcCakeTop",
+        "ffffff ecf7ff b5d9f2",
+        "d"
+      ],
+
+      [
+        "wcSideIce",
+        "a6cce8 79a9d0 638db6",
+        "d"
+      ],
+
+      [
+        "wcFruitPink",
+        "fff1f4 f28ca8 c65377",
+        "r"
+      ],
+
+      [
+        "wcFruitBlue",
+        "d7d9f8 9694c9 655e9e",
+        "r"
+      ]
+    ];
+
+    gradients.forEach(item=>{
+
+      html+=gradient(...item);
+    });
+
+    let teeth="";
+
+    for(let i=0;i<19;i++){
+
+      const x=-113+i*5.35;
+
+      teeth+=`M${x} 1.6l2.65 1.7 2.7-1.7 `;
+    }
+
+    html+=`
+
+      <g id="wcKnifeAsset">
+
+        <path d="M-212-21
+                 Q-225-15-216-4
+                 L-124-5
+                 L-107-4
+                 L0 4
+                 L-119 9
+                 L-208 5Z"
+              fill="#466180"
+              opacity=".19"
+              transform="translate(0 5)"/>
+
+        <path d="M-210-26
+                 C-220-25-224-17-220-9
+                 Q-218-3-209-3
+                 L-142-5
+                 Q-132-5-123-9
+                 L-123-23
+                 Q-129-27-141-28Z"
+              fill="url(#wcHandle)"
+              stroke="#8398b5"
+              stroke-width="1.4"/>
+
+        <path d="M-212-22
+                 Q-201-25-176-23
+                 L-143-24
+                 Q-133-24-130-20"
+              fill="none"
+              stroke="white"
+              stroke-width="3.2"
+              stroke-linecap="round"/>
+
+        <path d="M-213-8
+                 Q-192-6-161-9
+                 L-133-10"
+              fill="none"
+              stroke="#899bbc"
+              stroke-width="1.4"
+              stroke-linecap="round"/>
+
+        <path d="M-216-21Q-227-14-215-7"
+              fill="none"
+              stroke="url(#wcGold)"
+              stroke-width="4"/>
+
+        ${[-199,-170,-141].map(x=>`
+
+          <circle cx="${x}" cy="-15.5"
+                  r="4.2"
+                  fill="url(#wcGold)"
+                  stroke="#b18a4b"
+                  stroke-width=".8"/>
+
+          <circle cx="${x-1}" cy="-16.7"
+                  r="1.25" fill="white"/>
+
+          <path d="M${x-1.8}-14L${x+1.8}-17"
+                stroke="#a97b3d"
+                stroke-width=".7"/>
+
+        `).join("")}
+
+        <path d="M-128-28
+                 Q-134-22-131-6
+                 Q-128-2-121-3
+                 L-113-4
+                 L-112-29Z"
+              fill="url(#wcGold)"
+              stroke="#ae874c"
+              stroke-width="1.2"/>
+
+        <path d="M-125-26V-6"
+              stroke="#fff1be"
+              stroke-width="2.3"/>
+
+        <path d="M-117-27
+                 Q-106-33-85-31
+                 L-40-27
+                 Q-10-23 2-4
+                 Q4-1 0 1
+                 L-116 3Z"
+              fill="url(#wcSteel)"
+              stroke="#758ba0"
+              stroke-width="1.25"
+              stroke-linejoin="round"/>
+
+        <path d="M-115-25
+                 Q-97-30-76-28
+                 L-41-24
+                 Q-18-20-5-7
+                 L-116-6Z"
+              fill="url(#wcReflection)"
+              opacity=".89"/>
+
+        <path d="M-116-6
+                 L-5-7
+                 Q4-2 0 1
+                 L-116 3Z"
+              fill="url(#wcEdge)"/>
+
+        <path d="M-115-5L-8-5"
+              stroke="#f8fdff"
+              stroke-width="1.5"/>
+
+        <path d="M-115 1L-2 0"
+              stroke="#71879b"
+              stroke-width="1.1"/>
+
+        <path d="${teeth}"
+              stroke="#8496a8"
+              stroke-width=".85"
+              fill="none"/>
+
+        <path d="M-103-26Q-70-29-39-22"
+              fill="none"
+              stroke="#fff"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              opacity=".9"/>
+
+        <path d="M-80-25L-64-24-87-7-103-7Z"
+              fill="#fff"
+              opacity=".38"/>
+
+        <path d="M-51-22L-45-21-65-7-72-7Z"
+              fill="#fff"
+              opacity=".49"/>
+
+        <path d="M-117-29V3"
+              stroke="#f9e1aa"
+              stroke-width="2"/>
+
+      </g>
+
+      <g id="wcPlateAsset">
+
+        <ellipse cx="62" cy="104"
+                 rx="54" ry="15"
+                 fill="#586b9e"
+                 opacity=".2"/>
+
+        <ellipse cx="60" cy="97"
+                 rx="55" ry="19.5"
+                 fill="#91a6cb"
+                 stroke="#839abe"
+                 stroke-width="1.2"/>
+
+        <path d="M5 93
+                 Q7 110 32 114
+                 Q60 120 88 114
+                 Q111 108 115 93Z"
+              fill="url(#wcPlate)"
+              stroke="#a4b8da"
+              stroke-width="1"/>
+
+        <ellipse cx="60" cy="92"
+                 rx="55" ry="20"
+                 fill="url(#wcPlate)"
+                 stroke="#fff"
+                 stroke-width="2"/>
+
+        <ellipse cx="60" cy="92"
+                 rx="49" ry="16.5"
+                 fill="none"
+                 stroke="#c8a269"
+                 stroke-width="1.2"/>
+
+        <ellipse cx="60" cy="92"
+                 rx="43" ry="13"
+                 fill="url(#wcPlateInside)"
+                 stroke="#e5edfa"
+                 stroke-width="1.5"/>
+
+        <path d="M18 99Q55 115 101 99"
+              fill="none"
+              stroke="#fff"
+              stroke-width="1.7"
+              stroke-linecap="round"/>
+
+        ${Array.from({length:18},(_,i)=>{
+
+          const a=i/18*Math.PI*2;
+
+          return circle(
+            60+Math.cos(a)*51,
+            92+Math.sin(a)*17.7,
+            .96,
+            i%2===0 ? "#fff" : "#d7b47b"
+          );
+
+        }).join("")}
+
+      </g>
+    `;
+
+    $("assets").insertAdjacentHTML(
+      "beforeend",html
+    );
+  }
+
+  makeServingAssets();
+
+  /* ==========================================
+     永久存在的蛋糕刀
+  ========================================== */
+
+  const effects=svgGroup("wcEffects");
+
+  const knife=svgGroup("wcKnife");
+
+  knife.setAttribute("class","hot wcInactive");
+
+  knife.setAttribute("aria-label","蛋糕刀");
+
+  knife.setAttribute("aria-disabled","true");
+
+  knife.style.display="none";
+
+  knife.innerHTML=`
+
+    <g id="wcKnifeArt">
+
+      <use href="#wcKnifeAsset"/>
+
+      <g class="wcKnifeShine">
+
+        ${use("spark",-47,-22,.53)}
+
+        ${use("spark",-161,-24,.32)}
+
+      </g>
+
+    </g>
+
+    <rect class="zone"
+          x="-231" y="-47"
+          width="244" height="64"
+          rx="17"/>
+  `;
+
+  cake.append(effects,knife);
+
+  const HOME=[560,947,4,1.44];
+
+  let knifePose=HOME.slice();
+
+  function setKnifePose(pose){
+
+    const [x,y,angle,size]=pose;
+
+    knifePose=pose.slice();
+
+    knife.setAttribute(
+      "transform",
+      `translate(${x} ${y})
+       rotate(${angle})
+       scale(${size})`
+    );
+  }
+
+  setKnifePose(HOME);
+
+  function setKnifeAvailable(value){
+
+    knife.classList.toggle("wcReady",value);
+
+    knife.classList.toggle("wcInactive",!value);
+
+    knife.setAttribute(
+      "aria-disabled",String(!value)
+    );
+
+    knife.setAttribute(
+      "tabindex",value ? "0" : "-1"
+    );
+  }
+
+  async function moveKnife(
+    destination,duration,
+    lift=0,saw=0,progress=null
+  ){
+
+    const start=knifePose.slice();
+
+    await frameAnimation(duration,t=>{
+
+      const q=smooth(t);
+
+      const wave=Math.sin(Math.PI*t);
+
+      const scratch=
+        Math.sin(t*Math.PI*8)*saw*wave;
+
+      const next=start.map(
+        (value,i)=>
+          value+(destination[i]-value)*q
+      );
+
+      next[0]+=scratch;
+
+      next[1]-=lift*wave;
+
+      next[2]+=Math.sin(t*Math.PI)*2.2;
+
+      setKnifePose(next);
+
+      if(progress) progress(q);
+    });
+
+    setKnifePose(destination);
+  }
+
+  async function revealKnife(){
+
+    if(
+      S.phase!=="hidden" ||
+      candleState!=="done"
+    ) return;
+
+    S.phase="waiting";
+
+    while(
+      !$("veil").hidden ||
+      sceneBusy ||
+      closing
+    ){
+
+      await wait(120);
+    }
+
+    await wait(250);
+
+    dock.hidden=false;
+
+    prompt.hidden=false;
+
+    plates.hidden=true;
+
+    knife.style.display="";
+
+    layoutCakeScene();
+
+    requestAnimationFrame(layoutCakeScene);
+
+    sound("jewel");
+
+    S.phase="ready";
+
+    setKnifeAvailable(true);
+
+    motion(knife,[
+      {opacity:0},
+      {opacity:1}
+    ],500);
+  }
+
+  document.addEventListener(
+    "winter-wish-finished",
+    revealKnife
+  );
+
+  /* ==========================================
+     蛋糕胚和夹心
+  ========================================== */
+
+  const A={x:166,y:582};
+
+  const B={x:247,y:619};
+
+  const I={x:219,y:563};
+
+  const depth=172;
+
+  function wallPoint(p,offset=0){
+
+    return p.x+" "+(p.y+offset);
+  }
+
+  function cakeWall(p1,p2,dark=false){
+
+    const rng=makeRnd(dark ? 735 : 332);
+
+    let html="";
+
+    const sponge=dark
+      ? "wcSpongeDark"
+      : "wcSponge";
+
+    const bands=[
+
+      [0,11,"wcFoam"],
+
+      [11,48,sponge],
+
+      [48,55,"wcFoam"],
+
+      [55,63,"wcBerry"],
+
+      [63,72,"wcFoam"],
+
+      [72,107,sponge],
+
+      [107,115,"wcFoam"],
+
+      [115,123,"wcBlueberry"],
+
+      [123,132,"wcFoam"],
+
+      [132,163,sponge],
+
+      [163,172,"wcFoam"]
+    ];
+
+    bands.forEach(([a,b,paint])=>{
+
+      const d=
+        `M${wallPoint(p1,a)}
+         L${wallPoint(p2,a)}
+         L${wallPoint(p2,b)}
+         L${wallPoint(p1,b)}Z`;
+
+      html+=path(
+        d,
+        "url(#"+paint+")",
+        'stroke="#e5cbae" stroke-width=".55"'
+      );
+
+      if(paint.includes("Sponge")){
+
+        for(let j=0;j<46;j++){
+
+          const t=.06+rng()*.88;
+
+          const x=p1.x+(p2.x-p1.x)*t;
+
+          const y=
+            p1.y+(p2.y-p1.y)*t+
+            a+2+rng()*(b-a-4);
+
+          html+=ellipse(
+            x,y,
+            .45+rng()*1.12,
+            .38+rng()*.83,
+            j%3===0 ? "#fff1c8" : "#ae7546",
+            .24+rng()*.22
+          );
+        }
+      }
+    });
+
+    [9,49,71,107,131,163].forEach(y=>{
+
+      html+=line(
+        `M${wallPoint(p1,y)}
+         L${wallPoint(p2,y)}`,
+        "#fff9ed",1.5,.79
+      );
+    });
+
+    if(dark){
+
+      html+=path(
+
+        `M${wallPoint(p1)}
+         L${wallPoint(p2)}
+         L${wallPoint(p2,depth)}
+         L${wallPoint(p1,depth)}Z`,
+
+        "#474d76",
+
+        'opacity=".17"'
+      );
+    }
+
+    return html;
+  }
+
+  /* ==========================================
+     这个缺口只会创建一次
+     后续所有切割都不会恢复、扩大或改变它
+  ========================================== */
+
+  function createPermanentOpening(){
+
+    if(S.openingMade) return;
+
+    S.openingMade=true;
+
+    const outline=`
+      M166 582
+      L219 563
+      L247 619
+      L247 791
+      Q194 774 166 754Z
+    `;
+
+    $("assets").insertAdjacentHTML(
+
+      "beforeend",
+
+      `
+        <mask id="wcPermanentHole"
+              maskUnits="userSpaceOnUse"
+              x="0" y="0"
+              width="800" height="1000">
+
+          <rect width="800" height="1000"
+                fill="white"/>
+
+          <path d="${outline}"
+                fill="black"
+                stroke="black"
+                stroke-width="1.2"/>
+
+        </mask>
+      `
+    );
+
+    $("lowerCake").setAttribute(
+      "mask","url(#wcPermanentHole)"
+    );
+
+    const inside=svgGroup("wcInterior");
+
+    inside.innerHTML=`
+
+      <path d="M166 754L219 735L247 791
+               Q196 780 166 754Z"
+            fill="#b8c7de"/>
+
+      <path d="M166 754L219 735L247 791
+               Q196 780 166 754Z"
+            fill="#687a9f" opacity=".24"/>
+
+      ${cakeWall(A,I,true)}
+
+      ${cakeWall(I,B,false)}
+
+      ${line(
+        "M219 563V735",
+        "#8a6b60",2.4,.55
+      )}
+
+      ${line(
+        "M166 582L219 563L247 619",
+        "#fffdf7",4.1
+      )}
+
+      ${line(
+        "M166 586L219 567L247 623",
+        "#c2aa96",1.5,.7
+      )}
+
+      ${line(
+        "M166 582V754M247 619V791",
+        "#f6f4ec",2.2,.84
+      )}
+
+      ${circle(202,764,2.4,"#cd9f6b")}
+      ${circle(219,771,1.9,"#d9ad77")}
+      ${circle(231,781,2.3,"#e1b888")}
+      ${circle(198,772,1.5,"#e6bc8a")}
+
+    `;
+
+    $("lowerCake").after(inside);
+
+    /*
+      缺口前方的装饰仅第一次切割时调整一次。
+    */
+
+    $("cakeFront").querySelectorAll(
+      "use"
+    ).forEach(element=>{
+
+      const transform=
+        element.getAttribute("transform") || "";
+
+      const match=transform.match(
+        /translate\(([-\d.]+)\s+([-\d.]+)\)/
+      );
+
+      if(!match) return;
+
+      const x=Number(match[1]);
+
+      const y=Number(match[2]);
+
+      if(x<252 && y>700){
+
+        element.setAttribute(
+          "transform",
+          "translate(43 13) "+transform
+        );
+      }
+    });
+  }
+
+  function detachedPiece(){
+
+    return `
+
+      ${cakeWall(A,I,true)}
+
+      ${cakeWall(I,B,false)}
+
+      <path d="M166 582
+               Q192 606 247 619
+               L247 791
+               Q192 778 166 754Z"
+            fill="url(#cakeBody)"
+            stroke="#85abc8"
+            stroke-width="1.5"/>
+
+      <path d="M166 582
+               Q192 606 247 619
+               L247 791
+               Q192 778 166 754Z"
+            fill="url(#cakeDepth)"/>
+
+      <path d="M166 582
+               L219 563
+               L247 619
+               Q192 606 166 582Z"
+            fill="url(#cakeTop)"
+            stroke="#effaff"
+            stroke-width="2"/>
+
+      ${line(
+        "M167 586Q195 617 246 623",
+        "#fff",5.2
+      )}
+
+      ${line(
+        "M169 597Q191 642 213 625Q228 645 246 633",
+        "#edf6ff",3.5
+      )}
+
+      ${line(
+        "M167 749Q192 772 247 786",
+        "#b7cbe7",11
+      )}
+
+      ${Array.from({length:8},(_,i)=>{
+
+        const x=167+i/7*79;
+
+        const y=frontY(
+          x,400,735,243,72
+        );
+
+        return use("cream",x,y,.79,i*3);
+
+      }).join("")}
+
+      ${use("pearl",181,610,.53)}
+      ${use("goldPearl",206,623,.48)}
+      ${use("pearl",230,633,.53)}
+    `;
+  }
+
+  /* ==========================================
+     蛋糕刀切割音效
+  ========================================== */
+
+  function cuttingSound(){
+
+    if(!musicEnabled || !ensureAudio()) return;
+
+    try{
+
+      const ctx=audioContext;
+
+      const duration=.42;
+
+      const n=Math.floor(
+        ctx.sampleRate*duration
+      );
+
+      const buffer=ctx.createBuffer(
+        1,n,ctx.sampleRate
+      );
+
+      const samples=buffer.getChannelData(0);
+
+      for(let i=0;i<n;i++){
+
+        const t=i/n;
+
+        samples[i]=
+          (Math.random()*2-1)*
+          Math.sin(Math.PI*t)*
+          (.36+.64*Math.abs(Math.sin(t*15)));
+      }
+
+      const source=ctx.createBufferSource();
+
+      const filter=ctx.createBiquadFilter();
+
+      const volume=ctx.createGain();
+
+      const time=ctx.currentTime;
+
+      filter.type="bandpass";
+
+      filter.frequency.setValueAtTime(
+        1750,time
+      );
+
+      filter.frequency.linearRampToValueAtTime(
+        750,time+duration
+      );
+
+      filter.Q.value=.7;
+
+      volume.gain.value=.061;
+
+      source.buffer=buffer;
+
+      source.connect(filter);
+
+      filter.connect(volume);
+
+      volume.connect(masterGain);
+
+      source.start();
+
+      source.onended=()=>{
+
+        source.disconnect();
+
+        filter.disconnect();
+
+        volume.disconnect();
+      };
+
+    }catch(error){}
+  }
+
+  function knifeClink(){
+
+    if(!musicEnabled || !ensureAudio()) return;
+
+    try{
+
+      const now=audioContext.currentTime;
+
+      synth(
+        1430,now,.32,.055,masterGain
+      );
+
+      synth(
+        2170,now+.015,.44,.022,masterGain
+      );
+
+    }catch(error){}
+  }
+
+  /* ==========================================
+     切割线条
+  ========================================== */
+
+  function makeCutLine(a,b,repeat=false){
+
+    const group=svgNode("g");
+
+    const d=
+      `M${a.x} ${a.y}
+       L${b.x} ${b.y}`;
+
+    group.innerHTML=`
+
+      <path d="${d}"
+            pathLength="100"
+            fill="none"
+            stroke="${repeat ? "#af8463" : "#766b74"}"
+            stroke-width="${repeat ? 2.5 : 3.4}"
+            stroke-linecap="round"
+            opacity="${repeat ? .4 : .58}"/>
+
+      <path d="${d}"
+            pathLength="100"
+            fill="none"
+            stroke="#fffaf0"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            transform="translate(1.2 -1.1)"/>
+    `;
+
+    group.setAttribute(
+      "stroke-dasharray","100 105"
+    );
+
+    group.setAttribute(
+      "stroke-dashoffset","101"
+    );
+
+    effects.appendChild(group);
+
+    return group;
+  }
+
+  async function sliceSide(outer,angle,repeat){
+
+    const topLine=makeCutLine(
+      I,outer,repeat
+    );
+
+    cuttingSound();
+
+    await moveKnife(
+
+      [outer.x,outer.y-2,angle,.82],
+
+      repeat ? 460 : 650,
+
+      0,
+
+      2.1,
+
+      q=>{
+
+        topLine.setAttribute(
+          "stroke-dashoffset",
+          100*(1-q)
+        );
+      }
+    );
+
+    const downLine=makeCutLine(
+
+      outer,
+
+      {
+        x:outer.x,
+        y:outer.y+depth
+      },
+
+      repeat
+    );
+
+    cuttingSound();
+
+    await moveKnife(
+
+      [
+        outer.x,
+        outer.y+depth,
+        23,
+        .82
+      ],
+
+      repeat ? 620 : 850,
+
+      0,
+
+      4,
+
+      q=>{
+
+        downLine.setAttribute(
+          "stroke-dashoffset",
+          100*(1-q)
+        );
+      }
+    );
+
+    knifeClink();
+
+    await moveKnife(
+
+      [
+        outer.x-25,
+        outer.y+depth-53,
+        4,
+        .82
+      ],
+
+      340,
+
+      5
+    );
+  }
+
+  /* ==========================================
+     切割主流程
+  ========================================== */
+
+  async function cutCake(){
+
+    /*
+      V4：必须收好上一轮的所有盘子。
+      第一轮尚未切蛋糕时不受限制。
+    */
+
+    if(
+
+      S.pieces.length>0 &&
+
+      !wc4AllPlatesStored()
+
+    ) return;
+
+      
+
+    if(
+      !canPlay() ||
+      S.phase!=="ready" ||
+      S.feeding ||
+      S.dragging ||
+      candleState!=="done"
+    ) return;
+
+    /*
+      必须上一轮四块全部使用完毕。
+      不设置最大轮数。
+    */
+
+    if(
+      S.pieces.length &&
+      !S.pieces.every(piece=>piece.used)
+    ) return;
+
+    S.phase="cutting";
+
+    S.round++;
+
+    S.selfEaten=0;
+
+    const first=S.round===1;
+
+    lockScene(true);
+
+    setKnifeAvailable(false);
+
+    let origin=null;
+
+    try{
+
+      if(!prompt.hidden){
+
+        await motion(prompt,[
+
+          {opacity:1},
+
+          {opacity:0}
+
+        ],220);
+
+        prompt.hidden=true;
+      }
+
+      if(!plates.hidden){
+
+        await motion(plates,[
+
+          {opacity:1},
+
+          {opacity:0}
+
+        ],230);
+
+        plates.hidden=true;
+
+        plates.innerHTML="";
+      }
+
+      effects.replaceChildren();
+
+      sound("jewel");
+
+      /*
+        每轮都从同一个永久停靠位置拿起刀。
+      */
+
+      await moveKnife(
+
+        [I.x,I.y-43,15,.82],
+
+        first ? 860 : 715,
+
+        112
+      );
+
+      await moveKnife(
+
+        [I.x,I.y,15,.82],
+
+        295
+      );
+
+      /*
+        第二次及以后依然沿原缺口切割，
+        从不解除大蛋糕的遮罩。
+      */
+
+      await sliceSide(A,15,!first);
+
+      await moveKnife(
+
+        [I.x,I.y-3,27,.82],
+
+        first ? 615 : 480,
+
+        54
+      );
+
+      await sliceSide(B,27,!first);
+
+      await moveKnife(
+
+        [
+          B.x-76,
+          B.y+depth-120,
+          -12,
+          .82
+        ],
+
+        400,
+
+        12
+      );
+
+      effects.replaceChildren();
+
+      if(first){
+
+        /*
+          只在第一轮切出真实的蛋糕缺口。
+        */
+
+        createPermanentOpening();
+
+        const wedge=svgGroup("wcDetached");
+
+        wedge.innerHTML=detachedPiece();
+
+        effects.appendChild(wedge);
+
+        sound("gift");
+
+        await frameAnimation(880,t=>{
+
+          const q=smooth(t);
+
+          wedge.setAttribute(
+
+            "transform",
+
+            `translate(${-65*q}
+                       ${-46*Math.sin(t*Math.PI)+17*q})
+             rotate(${-6*q} 210 680)`
+          );
+        });
+
+        await wait(150);
+
+        await frameAnimation(570,t=>{
+
+          const q=smooth(t);
+
+          const x=145*(1-q)+304*q;
+
+          const y=697*(1-q)+851*q;
+
+          const scale=1-.72*q;
+
+          wedge.setAttribute(
+
+            "transform",
+
+            `translate(${x} ${y})
+             rotate(${-6*(1-q)})
+             scale(${scale})
+             translate(-210 -680)`
+          );
+
+          wedge.setAttribute(
+
+            "opacity",
+
+            t<.65 ? 1 : (1-t)/.35
+          );
+        });
+
+        origin=cakeScreenPoint(304,851);
+
+        wedge.remove();
+
+      }else{
+
+        /*
+          后续轮次只播放切割动作。
+          不重新创建缺口。
+          不移动装饰。
+          不重画大蛋糕。
+          不恢复完整蛋糕。
+        */
+
+        origin=cakeScreenPoint(218,739);
+
+        const sparkle=svgNode("g");
+
+        sparkle.innerHTML=`
+
+          ${use("spark",185,647,.47)}
+
+          ${use("spark",224,681,.41)}
+
+          ${use("spark",207,726,.36)}
+        `;
+
+        effects.appendChild(sparkle);
+
+        await motion(sparkle,[
+
+          {opacity:0},
+
+          {opacity:1},
+
+          {opacity:0}
+
+        ],380);
+
+        sparkle.remove();
+      }
+
+      /*
+        切割结束后刀回到原来的位置。
+        整个过程中不删除蛋糕刀。
+      */
+
+      await moveKnife(HOME,650,48);
+
+      knifeClink();
+
+      effects.replaceChildren();
+
+      createPortions();
+
+      await platePortions(origin);
+
+      S.phase="served";
+
+    }catch(error){
+
+      console.error("切割动画异常：",error);
+
+      if(first && !S.openingMade){
+
+        try{
+
+          createPermanentOpening();
+
+        }catch(ignore){}
+      }
+
+      createPortions();
+
+      S.pieces.forEach(piece=>{
+
+        piece.button.style.opacity="1";
+      });
+
+      S.phase="served";
+
+    }finally{
+
+      effects.replaceChildren();
+
+      setKnifePose(HOME);
+
+      setKnifeAvailable(
+        S.phase==="ready"
+      );
+
+      lockScene(false);
+
+      layoutCakeScene();
+    }
+  }
+
+  interactive("wcKnife",cutCake);
+
+  setKnifeAvailable(false);
+
+  /* ==========================================
+     三角形小蛋糕
+  ========================================== */
+
+  function cakeSliceMarkup(index,clipId){
+
+    const colors=[
+
+      "#a9cfe9",
+
+      "#e9aec5",
+
+      "#bcb2e1",
+
+      "#a6d2d4"
+    ];
+
+    const rng=makeRnd(
+      831+index*57
+    );
+
+    let texture="";
+
+    [
+      [43,50],
+      [58,65],
+      [73,80]
+    ].forEach(([a,b])=>{
+
+      for(let n=0;n<22;n++){
+
+        const x=26+rng()*54;
+
+        const y=
+          a+rng()*(b-a)+
+          (x-23)*11/60;
+
+        texture+=ellipse(
+
+          x,y,
+
+          .4+rng()*.7,
+
+          .3+rng()*.5,
+
+          n%3===0
+            ? "#fff1c6"
+            : "#b67d49",
+
+          .32+rng()*.19
+        );
+      }
+    });
+
+    const toppings=[
+
+      `
+        <path d="M44 25
+                 Q32 15 40 8
+                 Q45 2 51 8
+                 Q58 3 62 12
+                 Q64 20 49 31Z"
+              fill="url(#wcFruitPink)"
+              stroke="#cb6381"
+              stroke-width="1"/>
+
+        <path d="M42 9L38 4 47 7
+                 50 1 53 7 60 5 56 12Z"
+              fill="#80aa8b"/>
+
+        ${circle(44,15,1,"#ffe8bc")}
+        ${circle(51,19,1,"#ffe8bc")}
+        ${circle(55,13,1,"#ffe8bc")}
+        ${circle(47,22,1,"#ffe8bc")}
+      `,
+
+      `
+        ${circle(47,19,10,"url(#wcFruitBlue)")}
+
+        ${circle(62,23,8,"url(#wcFruitBlue)")}
+
+        ${ellipse(44,15,3,1.8,"#fff",.65)}
+
+        ${ellipse(60,20,2.3,1.3,"#fff",.65)}
+
+        ${line(
+          "M44 18L48 21 51 17",
+          "#68608e",1.5
+        )}
+      `,
+
+      `
+        ${use("rosePink",49,20,.39,-12)}
+
+        ${use("goldPearl",65,24,.5)}
+      `,
+
+      `
+        ${use("shellBlush",49,20,.38,-12)}
+
+        ${use("pearl",61,24,.55)}
+
+        ${use("goldPearl",70,28,.4)}
+      `
+    ];
+
+    return `
+
+      <svg viewBox="0 -5 120 126"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <g class="wcPlateArt">
+
+          <use href="#wcPlateAsset"/>
+
+          <g class="wcPlateCrumbs">
+
+            ${circle(36,89,1.5,"#d9ad79")}
+
+            ${circle(43,94,1.8,"#d9ad79")}
+
+            ${circle(54,98,1.2,"#e6bf86")}
+
+            ${circle(73,92,1.4,"#eda4bb")}
+
+            ${circle(62,89,1.3,"#d7ab77")}
+
+            ${ellipse(47,97,2.4,1,"#fff8ec")}
+
+          </g>
+
+        </g>
+
+        <defs>
+
+          <clipPath id="${clipId}"
+                    clipPathUnits="userSpaceOnUse">
+
+            <path class="wcBitePath"
+                  d="${biteOutline(0)}"/>
+
+          </clipPath>
+
+        </defs>
+
+        <g class="wcFood">
+
+          <g class="wcFoodArt">
+
+            <g clip-path="url(#${clipId})">
+
+              ${ellipse(
+                62,91,39,10,
+                "#697fa1",.24
+              )}
+
+              <path d="M23 35L83 46
+                       L83 94L23 83Z"
+                    fill="url(#wcSponge)"
+                    stroke="#d4a36e"
+                    stroke-width="1.2"/>
+
+              <path d="M83 46
+                       Q100 36 100 27
+                       L100 76
+                       Q99 85 83 94Z"
+                    fill="url(#wcSideIce)"
+                    stroke="#7b9fc4"
+                    stroke-width="1.2"/>
+
+              <path d="M23 36L83 47
+                       L83 53L23 42Z"
+                    fill="url(#wcFoam)"/>
+
+              <path d="M23 43L83 54
+                       L83 62L23 51Z"
+                    fill="url(#wcSponge)"/>
+
+              <path d="M23 51L83 62
+                       L83 68L23 57Z"
+                    fill="url(#wcFoam)"/>
+
+              <path d="M23 53
+                       Q33 53 40 57
+                       Q46 56 52 59
+                       Q62 61 68 61
+                       L83 64L83 67
+                       L23 56Z"
+                    fill="url(#wcBerry)"/>
+
+              <path d="M23 57L83 68
+                       L83 77L23 66Z"
+                    fill="url(#wcSponge)"/>
+
+              <path d="M23 66L83 77
+                       L83 83L23 72Z"
+                    fill="url(#wcFoam)"/>
+
+              <path d="M23 68
+                       Q33 68 41 72
+                       Q53 74 64 75
+                       L83 79L83 82
+                       L23 71Z"
+                    fill="url(#wcBlueberry)"/>
+
+              <path d="M23 72L83 83
+                       L83 92L23 81Z"
+                    fill="url(#wcSponge)"/>
+
+              ${texture}
+
+              ${line(
+                "M24 81L82 92",
+                "#fff4d9",2
+              )}
+
+              ${line(
+                "M83 48V92",
+                "#8c94b0",1.5,.5
+              )}
+
+              ${line(
+                "M86 49Q96 44 98 36",
+                "#e9f5ff",2.2
+              )}
+
+              ${line(
+                "M87 56Q94 52 98 46",
+                "#f6fbff",1.3,.73
+              )}
+
+              <path d="M23 34L70 14
+                       Q94 15 100 27
+                       Q101 36 83 46Z"
+                    fill="url(#wcCakeTop)"
+                    stroke="#99bad7"
+                    stroke-width="1.4"/>
+
+              <path d="M23 34L83 46L83 52
+                       Q77 47 71 49
+                       Q63 49 60 45
+                       Q54 48 48 43
+                       Q41 45 35 40
+                       Q29 42 23 39Z"
+                    fill="#fffdf9"
+                    stroke="#e4e4ec"
+                    stroke-width=".8"/>
+
+              <path d="M83 46
+                       Q97 38 100 27
+                       L100 33
+                       Q97 43 83 52Z"
+                    fill="${colors[index]}"
+                    opacity=".86"/>
+
+              ${line(
+                "M27 33L68 17Q89 17 96 26",
+                "#fff",2
+              )}
+
+              ${use("cream",69,20,.52)}
+
+              ${use("cream",79,23,.49)}
+
+              ${use("cream",88,27,.43)}
+
+              ${toppings[index]}
+
+              ${use("pearl",38,31,.38)}
+
+              ${use("goldPearl",56,34,.32)}
+
+              ${use("spark",78,10,.36)}
+
+            </g>
+
+          </g>
+
+        </g>
+
+      </svg>
+    `;
+  }
+
+  /* ==========================================
+     真实圆弧状咬痕
+     不是简单缩小整个蛋糕
+  ========================================== */
+
+  
+
+function biteOutline(x){
+
+  /*
+    x=0：
+    保留完整的蛋糕。
+
+    x=43：
+    从三角形尖端咬掉约四成，
+    中心的牙印深入至蛋糕中部。
+
+    x=116：
+    整块蛋糕全部消失。
+  */
+
+  const amount=Math.max(
+
+    0,
+
+    Math.min(1,x/43)
+  );
+
+  const upper=x-2*amount;
+
+  const a=x+6*amount;
+
+  const b=x+15*amount;
+
+  const c=x+10*amount;
+
+  const d=x+21*amount;
+
+  const e=x+12*amount;
+
+  const f=x+17*amount;
+
+  const g=x+7*amount;
+
+  return `
+
+    M${x} -20
+
+    H150
+
+    V145
+
+    H${x}
+
+    V96
+
+    Q${a} 91 ${g} 85
+
+    Q${b} 81 ${c} 73
+
+    Q${d} 67 ${e} 58
+
+    Q${d+2*amount} 49 ${c} 42
+
+    Q${f+2*amount} 32 ${g} 27
+
+    Q${b} 17 ${upper} 10
+
+    L${x} -20
+
+    Z
+  `;
+}
+
+function createPortions(){
+
+    plates.replaceChildren();
+
+    plates.hidden=false;
+
+    S.pieces=[];
+
+    for(let i=0;i<4;i++){
+
+      const seat=document.createElement("div");
+
+      seat.className="wcSeat";
+
+      const button=document.createElement(
+        "button"
+      );
+
+      button.type="button";
+
+      button.className="wcPortion";
+
+      button.style.opacity="0";
+
+      button.setAttribute(
+
+        "aria-label",
+
+        "第"+(i+1)+"份生日蛋糕"
+      );
+
+      const clipId=
+        "wcBite"+S.round+"_"+i;
+
+      button.innerHTML=cakeSliceMarkup(
+        i,clipId
+      );
+
+      const piece={
+
+        index:i,
+
+        seat,
+
+        button,
+
+        used:false,
+
+        finishing:false,
+
+        returning:false,
+
+        bites:0,
+
+        chewPromise:Promise.resolve(),
+
+        clip:button.querySelector(
+          ".wcBitePath"
+        ),
+
+        food:button.querySelector(
+          ".wcFoodArt"
+        )
+      };
+
+      S.pieces.push(piece);
+
+      seat.appendChild(button);
+
+      plates.appendChild(seat);
+
+      bindPiece(piece);
+    }
+  }
+
+  async function platePortions(origin){
+
+    const start=origin || centerOf(plates);
+
+    await Promise.all(
+
+      S.pieces.map(async(piece,i)=>{
+
+        const button=piece.button;
+
+        const target=centerOf(button);
+
+        const dx=start.x-target.x;
+
+        const dy=start.y-target.y;
+
+        await wait(
+          reducedMotion ? i*25 : i*105
+        );
+
+        button.style.opacity="1";
+
+        await motion(button,[
+
+          {
+            opacity:0,
+
+            transform:
+              `translate3d(${dx}px,${dy}px,0)
+               scale(.18) rotate(-14deg)`
+          },
+
+          {
+            offset:.39,
+
+            opacity:1,
+
+            transform:
+              `translate3d(${dx*.51}px,
+                           ${dy*.43-18}px,0)
+               scale(.72)
+               rotate(${i%2 ? 7 : -7}deg)`
+          },
+
+          {
+            offset:.78,
+
+            opacity:1,
+
+            transform:
+              "translate3d(0,3px,0) scale(1.05,.93)"
+          },
+
+          {
+            opacity:1,
+
+            transform:
+              "translate3d(0,0,0) scale(1)"
+          }
+
+        ],reducedMotion ? 200 : 710,
+        "cubic-bezier(.22,.73,.27,1)");
+
+        sound("tap");
+      })
+    );
+  }
+
+  /* ==========================================
+     碎屑
+  ========================================== */
+
+  function foodCrumbs(x,y,count=11){
+
+    const colors=[
+
+      "#e4b77e",
+
+      "#f9ddab",
+
+      "#fff6dc",
+
+      "#f2b3c8",
+
+      "#d4c6eb",
+
+      "#ffffff",
+
+      "#bcdaf0"
+    ];
+
+    if(reducedMotion){
+
+      count=Math.min(count,4);
+    }
+
+    for(let i=0;i<count;i++){
+
+      const crumb=document.createElement("i");
+
+      const size=rand(2.1,5.1);
+
+      const dx=rand(-29,29);
+
+      const dy=rand(-24,-2);
+
+      crumb.className="fxPiece";
+
+      crumb.style.cssText=`
+        left:${x}px;
+        top:${y}px;
+        width:${size}px;
+        height:${size*.8}px;
+        border-radius:${i%2===0 ? "55%" : "30%"};
+        background:${colors[i%colors.length]};
+      `;
+
+      $("confettiLayer").appendChild(
+        crumb
+      );
+
+      motion(crumb,[
+
+        {
+          opacity:0,
+
+          transform:
+            "translate3d(0,0,0) scale(.45)"
+        },
+
+        {
+          offset:.25,
+
+          opacity:1,
+
+          transform:
+            `translate3d(${dx*.63}px,
+                         ${dy}px,0)
+             rotate(60deg) scale(1)`
+        },
+
+        {
+          opacity:0,
+
+          transform:
+            `translate3d(${dx}px,
+                         ${dy+43}px,0)
+             rotate(235deg) scale(.4)`
+        }
+
+      ],rand(430,680)).then(
+        ()=>crumb.remove()
+      );
+    }
+  }
+
+  /* ==========================================
+     第一口和第二口
+  ========================================== */
+
+  
+
+async function performBite(
+  piece,start,end,duration,small=false
+){
+
+  const firstBite=small;
+
+  sound("bite");
+
+  wcBigBiteCrumbs(
+    piece,firstBite
+  );
+
+  if(firstBite){
+
+    /*
+      当大口咬下时，
+      移除已经失去支撑的浮空水果。
+      仍然保留右半边的装饰奶油。
+    */
+
+    const food=piece.food;
+
+    if(food){
+
+      const localUses=
+        food.querySelectorAll("use");
+
+      localUses.forEach(node=>{
+
+        const value=
+          node.getAttribute("transform") || "";
+
+        const match=value.match(
+          /translate\(([-\d.]+)\s+([-\d.]+)\)/
+        );
+
+        if(!match) return;
+
+        const x=Number(match[1]);
+
+        const y=Number(match[2]);
+
+        if(x<47 && y<40){
+
+          node.style.opacity="0";
+        }
+      });
+    }
+  }
+
+  const actualDuration=firstBite
+
+    ? 310
+
+    : duration;
+
+  const clip=piece.clip;
+
+  await Promise.all([
+
+    frameAnimation(
+      actualDuration,t=>{
+
+        const q=smooth(t);
+
+        const progress=firstBite
+
+          ? 1-Math.pow(1-q,1.55)
+
+          : q;
+
+        const value=
+
+          start+
+
+          (end-start)*progress;
+
+        clip.setAttribute(
+          "d",biteOutline(value)
+        );
+      }
+    ),
+
+    motion(piece.food,[
+
+      {
+        transform:
+          "translateY(0) scale(1) rotate(0deg)"
+      },
+
+      {
+        offset:.18,
+
+        transform:
+          firstBite
+
+            ? "translateY(3px) scale(1.09,.85) rotate(-4deg)"
+
+            : "translateY(3px) scale(1.08,.88) rotate(-5deg)"
+      },
+
+      {
+        offset:.45,
+
+        transform:
+          firstBite
+
+            ? "translateY(-5px) scale(.92,1.09) rotate(4deg)"
+
+            : "translateY(-5px) scale(.91,1.08) rotate(4deg)"
+      },
+
+      {
+        offset:.73,
+
+        transform:
+          "translateY(1px) scale(1.04,.97) rotate(-1.5deg)"
+      },
+
+      {
+        transform:
+          "translateY(0) scale(1) rotate(0deg)"
+      }
+
+    ],actualDuration+110,
+    "cubic-bezier(.22,.82,.25,1.08)")
+
+  ]);
+
+  clip.setAttribute(
+    "d",biteOutline(end)
+  );
+
+  if(firstBite){
+
+    /*
+      增加断面细节，
+      强化第一口咬掉蛋糕后的立体感。
+    */
+
+    wcAddBiteSurface(piece);
+  }
+}
+
+function wcAddBiteSurface(piece){
+
+  const food=piece.food;
+
+  if(!food) return;
+
+  const old=food.querySelector(
+    ".wcBiteSurface"
+  );
+
+  if(old) old.remove();
+
+  const surface=svgNode("g",{
+
+    class:"wcBiteSurface"
+  });
+
+  surface.setAttribute(
+    "opacity","0"
+  );
+
+  surface.innerHTML=`
+
+    <path d="M50 27
+             Q61 32 53 42
+             Q66 49 55 58
+             Q64 67 53 73
+             Q58 81 50 85"
+          fill="none"
+          stroke="#b08468"
+          stroke-width="2.8"
+          stroke-linecap="round"
+          opacity=".49"/>
+
+    <path d="M50 27
+             Q61 32 53 42
+             Q66 49 55 58
+             Q64 67 53 73
+             Q58 81 50 85"
+          fill="none"
+          stroke="#fff3d6"
+          stroke-width="1.7"
+          stroke-linecap="round"/>
+
+    <path d="M52 41
+             Q59 44 60 48"
+          fill="none"
+          stroke="#fffdf7"
+          stroke-width="3.1"
+          stroke-linecap="round"/>
+
+    <path d="M55 57
+             Q59 58 62 62"
+          fill="none"
+          stroke="#f4b9c8"
+          stroke-width="2.8"
+          stroke-linecap="round"/>
+
+    <path d="M53 73
+             Q57 73 59 77"
+          fill="none"
+          stroke="#c7b0e4"
+          stroke-width="2.6"
+          stroke-linecap="round"/>
+
+    ${circle(57,51,1.25,"#e8bc80")}
+
+    ${circle(56,70,1.05,"#e7be88")}
+
+    ${circle(54,82,1.2,"#d7a36a")}
+
+    ${circle(52,35,1.15,"#fffaf0")}
+
+    ${circle(58,46,1.15,"#fffdfa")}
+
+  `;
+
+  food.appendChild(surface);
+
+  motion(surface,[
+
+    {opacity:0},
+
+    {opacity:1}
+
+  ],160).then(()=>{
+
+    if(surface.isConnected){
+
+      surface.setAttribute(
+        "opacity","1"
+      );
+    }
+  });
+}
+
+
+
+function tapCake(piece){
+
+  if(
+
+    !canPlay() ||
+
+    S.phase!=="served" ||
+
+    S.feeding ||
+
+    piece.used ||
+
+    piece.finishing ||
+
+    piece.returning
+
+  ) return;
+
+  if(piece.bites===0){
+
+    piece.bites=1;
+
+    piece.button.classList.add(
+      "wcBitten"
+    );
+
+    piece.chewPromise=performBite(
+
+      piece,
+
+      0,
+
+      43,
+
+      310,
+
+      true
+
+    ).catch(error=>{
+
+      console.error(
+        "第一口动画异常",error
+      );
+
+      piece.clip.setAttribute(
+
+        "d",
+
+        biteOutline(43)
+      );
+    });
+
+    return;
+  }
+
+  /*
+    第二次点击没有时间限制。
+    快速点击两次也会依次播放两次动画。
+  */
+
+  if(piece.bites===1){
+
+    piece.bites=2;
+
+    piece.finishing=true;
+
+    finishEating(piece);
+  }
+}
+
+
+
+async function finishEating(piece){
+
+  try{
+
+    await piece.chewPromise;
+
+    const surface=piece.food.querySelector(
+      ".wcBiteSurface"
+    );
+
+    if(surface){
+
+      surface.remove();
+    }
+
+    await performBite(
+
+      piece,
+
+      43,
+
+      116,
+
+      330,
+
+      false
+    );
+
+  }catch(error){
+
+    console.error(
+      "第二口动画异常",error
+    );
+
+  }finally{
+
+    if(!piece.used){
+
+      consumePiece(
+        piece,"self"
+      );
+    }
+  }
+}
+
+function availableRecipients(){
+
+    const targets=[];
+
+    const cat=$("catGroup");
+
+    if(cat){
+
+      const rect=cat.getBoundingClientRect();
+
+      targets.push({
+
+        id:"cat",
+
+        x:rect.left+rect.width*.49,
+
+        y:rect.top+rect.height*.45,
+
+        radius:Math.max(
+          29,rect.width*.65
+        )
+      });
+    }
+
+    if(
+      rabbitStage>=2 &&
+      rabbitDock.classList.contains("down") &&
+      !rabbitAnimating
+    ){
+
+      const rect=$("rabbitFace")
+        .getBoundingClientRect();
+
+      targets.push({
+
+        id:"rabbit",
+
+        x:rect.left+rect.width*.5,
+
+        y:rect.top+rect.height*.72,
+
+        radius:Math.max(
+          34,rect.width*.91
+        )
+      });
+    }
+
+    if(
+      $("skyBtn").classList.contains("moonMode") &&
+      !moonAnimating
+    ){
+
+      const rect=$("skyBtn")
+        .getBoundingClientRect();
+
+      targets.push({
+
+        id:"moon",
+
+        x:rect.left+rect.width/2,
+
+        y:rect.top+rect.height/2,
+
+        radius:Math.max(
+          33,rect.width*.83
+        )
+      });
+    }
+
+    return targets;
+  }
+
+  function detectRecipient(x,y,piece){
+
+    const rect=piece.button
+      .getBoundingClientRect();
+
+    const cx=rect.left+rect.width*.5;
+
+    const cy=rect.top+rect.height*.46;
+
+    let selected=null;
+
+    let nearest=Infinity;
+
+    availableRecipients().forEach(target=>{
+
+      const fingerDistance=Math.hypot(
+        target.x-x,target.y-y
+      );
+
+      const foodDistance=Math.hypot(
+        target.x-cx,target.y-cy
+      );
+
+      const d=Math.min(
+        fingerDistance,foodDistance
+      );
+
+      if(
+        d<=target.radius &&
+        d<nearest
+      ){
+
+        nearest=d;
+
+        selected=target;
+      }
+    });
+
+    return selected;
+  }
+
+  /* ==========================================
+     吃蛋糕时的角色动画
+  ========================================== */
+
+  async function recipientReaction(target){
+
+    wcShowYummy(target);
+
+
+    sound("bite");
+
+    foodCrumbs(
+      target.x,target.y,13
+    );
+
+    if(target.id==="cat"){
+
+      
+
+      const visual=$("catGroup")
+        .querySelector(".visual");
+
+      await motion(visual,[
+
+        {
+          transform:"translateY(0) scale(1)"
+        },
+
+        {
+          offset:.23,
+
+          transform:
+            "translateY(3px) scale(1.08,.91)"
+        },
+
+        {
+          offset:.5,
+
+          transform:
+            "translateY(-12px) scale(.95,1.08)"
+        },
+
+        {
+          offset:.76,
+
+          transform:
+            "translateY(2px) scale(1.05,.95)"
+        },
+
+        {
+          transform:"translateY(0) scale(1)"
+        }
+
+      ],640,spring);
+
+      sound("cat");
+
+    }else if(target.id==="rabbit"){
+
+      /*
+        只改变颜色。
+        不改变原来的眼睛、嘴巴、腮红和表情。
+      */
+
+      rabbitDock.classList.remove(
+        "annoyed",
+        "furious",
+        "innocent"
+      );
+
+      if(
+        rabbitStage>=3 &&
+        rabbitRoute==="choose"
+      ){
+
+        rabbitStage=2;
+      }
+
+      rabbitBtn.setAttribute(
+        "aria-label",
+        "奶黄色的小兔子"
+      );
+
+      await Promise.all([
+
+        motion(rabbitBtn,[
+
+          {
+            transform:
+              "translate3d(0,0,0) scale(1)"
+          },
+
+          {
+            offset:.24,
+
+            transform:
+              "translate3d(0,3px,0) scale(1.08,.91)"
+          },
+
+          {
+            offset:.49,
+
+            transform:
+              "translate3d(0,-10px,0) scale(.96,1.08)"
+          },
+
+          {
+            offset:.72,
+
+            transform:
+              "translate3d(0,2px,0) scale(1.04,.96)"
+          },
+
+          {
+            transform:
+              "translate3d(0,0,0) scale(1)"
+          }
+
+        ],680,spring),
+
+        motion($("leftEar"),[
+
+          "rotate(0deg)",
+
+          "rotate(-12deg)",
+
+          "rotate(5deg)",
+
+          "rotate(0deg)"
+
+        ],680),
+
+        motion($("rightEar"),[
+
+          "rotate(0deg)",
+
+          "rotate(12deg)",
+
+          "rotate(-5deg)",
+
+          "rotate(0deg)"
+
+        ],680)
+
+      ]);
+
+      sound("bunny");
+
+    }else if(target.id==="moon"){
+
+      const moon=$("skyBtn")
+        .querySelector(".moonIcon");
+
+      await motion(moon,[
+
+        {
+          transform:"scale(1) rotate(0deg)"
+        },
+
+        {
+          offset:.25,
+
+          transform:
+            "scale(.82,1.06) rotate(-13deg)"
+        },
+
+        {
+          offset:.52,
+
+          transform:
+            "scale(1.28) rotate(12deg)"
+        },
+
+        {
+          offset:.77,
+
+          transform:
+            "scale(.96) rotate(-5deg)"
+        },
+
+        {
+          transform:"scale(1) rotate(0deg)"
+        }
+
+      ],710,spring);
+
+      sound("moon");
+    }
+
+    burst(
+      target.x,target.y,10
+    );
+  }
+
+  /* ==========================================
+     拖动与点击分开判定
+  ========================================== */
+
+  function bindPiece(piece){
+
+    const button=piece.button;
+
+    button.addEventListener(
+      "contextmenu",
+      event=>event.preventDefault()
+    );
+
+    button.addEventListener(
+      "dragstart",
+      event=>event.preventDefault()
+    );
+
+    /*
+      禁止浏览器自动生成的click重复执行吃蛋糕。
+      所有点击由pointerup统一处理。
+    */
+
+    button.addEventListener(
+      "click",event=>{
+
+        event.preventDefault();
+
+        event.stopPropagation();
+      }
+    );
+
+    button.addEventListener(
+      "keydown",event=>{
+
+        if(
+          event.key!=="Enter" &&
+          event.key!==" "
+        ) return;
+
+        event.preventDefault();
+
+        if(
+          !event.repeat &&
+          !S.dragging
+        ){
+
+          tapCake(piece);
+        }
+      }
+    );
+
+    button.addEventListener(
+      "pointerdown",event=>{
+
+        if(
+          !canPlay() ||
+          S.phase!=="served" ||
+          S.dragging ||
+          S.feeding ||
+          piece.used ||
+          piece.finishing ||
+          piece.returning ||
+          event.isPrimary===false ||
+          event.button!==0
+        ) return;
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+        const rect=button
+          .getBoundingClientRect();
+
+        S.dragging={
+
+          id:event.pointerId,
+
+          piece,
+
+          startX:event.clientX,
+
+          startY:event.clientY,
+
+          originX:rect.left+rect.width/2,
+
+          originY:rect.top+rect.height/2,
+
+          dx:0,
+
+          dy:0,
+
+          moved:false,
+
+          started:performance.now()
+        };
+
+        try{
+
+          button.setPointerCapture(
+            event.pointerId
+          );
+
+        }catch(error){}
+      }
+    );
+
+    button.addEventListener(
+      "lostpointercapture",event=>{
+
+        if(
+          S.dragging &&
+          S.dragging.id===event.pointerId &&
+          S.dragging.piece===piece
+        ){
+
+          cancelDrag();
+        }
+      }
+    );
+  }
+
+  function writeDragPosition(drag,x,y){
+
+    const dx=x-drag.startX;
+
+    const dy=y-drag.startY;
+
+    /*
+      允许手指正常点击时存在少量抖动。
+      移动超过7像素才进入拖动模式。
+    */
+
+    if(
+      !drag.moved &&
+      Math.hypot(dx,dy)>7
+    ){
+
+      drag.moved=true;
+
+      drag.piece.seat.classList.add(
+        "wcLift"
+      );
+
+      drag.piece.button.classList.add(
+        "wcMoving"
+      );
+
+      sound("tap");
+    }
+
+    if(!drag.moved) return;
+
+    drag.dx=dx;
+
+    drag.dy=dy-8;
+
+    drag.piece.button.style.transform=
+
+      `translate3d(${drag.dx}px,
+                   ${drag.dy}px,0)
+       scale(1.08)`;
+  }
+
+  window.addEventListener(
+    "pointermove",event=>{
+
+      const drag=S.dragging;
+
+      if(
+        !drag ||
+        drag.id!==event.pointerId
+      ) return;
+
+      event.preventDefault();
+
+      writeDragPosition(
+
+        drag,
+
+        event.clientX,
+
+        event.clientY
+      );
+
+    },{passive:false}
+  );
+
+  function releaseDragCapture(drag){
+
+    try{
+
+      const button=drag.piece.button;
+
+      if(
+        button.hasPointerCapture(drag.id)
+      ){
+
+        button.releasePointerCapture(
+          drag.id
+        );
+      }
+
+    }catch(error){}
+  }
+
+  function clearDragVisual(piece){
+
+    piece.button.style.transform="";
+
+    piece.button.style.opacity="1";
+
+    piece.seat.classList.remove(
+      "wcLift"
+    );
+
+    piece.button.classList.remove(
+      "wcMoving"
+    );
+  }
+
+  async function returnPlate(drag){
+
+    const piece=drag.piece;
+
+    piece.returning=true;
+
+    try{
+
+      await motion(piece.button,[
+
+        {
+          transform:
+            `translate3d(${drag.dx}px,
+                         ${drag.dy}px,0)
+             scale(1.08)`
+        },
+
+        {
+          offset:.76,
+
+          transform:
+            "translate3d(0,-3px,0) scale(1.015)"
+        },
+
+        {
+          transform:
+            "translate3d(0,0,0) scale(1)"
+        }
+
+      ],370,"cubic-bezier(.22,.79,.27,1)");
+
+    }finally{
+
+      /*
+        回到原位时只复位拖动位置。
+        不重画蛋糕，因此原来的咬痕会保留。
+      */
+
+      clearDragVisual(piece);
+
+      piece.returning=false;
+    }
+  }
+
+  async function deliverCake(drag,target){
+
+    const piece=drag.piece;
+
+    if(
+      piece.used ||
+      piece.finishing
+    ){
+
+      await returnPlate(drag);
+
+      return;
+    }
+
+    S.feeding=true;
+
+    piece.finishing=true;
+
+    lockScene(true);
+
+    try{
+
+      /*
+        已经吃过一口的蛋糕也可以继续分享。
+      */
+
+      await piece.chewPromise;
+
+      const dx=target.x-drag.originX;
+
+      const dy=target.y-drag.originY;
+
+      await motion(piece.button,[
+
+        {
+
+          transform:
+            `translate3d(${drag.dx}px,
+                         ${drag.dy}px,0)
+             scale(1.08)`,
+
+          opacity:1
+        },
+
+        {
+
+          offset:.58,
+
+          transform:
+            `translate3d(${dx}px,
+                         ${dy-7}px,0)
+             scale(.68) rotate(7deg)`,
+
+          opacity:1
+        },
+
+        {
+
+          transform:
+            `translate3d(${dx}px,
+                         ${dy}px,0)
+             scale(.12) rotate(-9deg)`,
+
+          opacity:0
+        }
+
+      ],510,"cubic-bezier(.24,.77,.25,1)");
+
+      piece.button.style.opacity="0";
+
+      await recipientReaction(target);
+
+    }catch(error){
+
+      console.error(
+        "分享蛋糕动画异常",error
+      );
+
+    }finally{
+
+      S.feeding=false;
+
+      lockScene(false);
+
+      if(!piece.used){
+
+        consumePiece(
+          piece,target.id
+        );
+      }
+
+      clearDragVisual(piece);
+    }
+  }
+
+  window.addEventListener(
+    "pointerup",event=>{
+
+      const drag=S.dragging;
+
+      if(
+        !drag ||
+        drag.id!==event.pointerId
+      ) return;
+
+      event.preventDefault();
+
+      writeDragPosition(
+
+        drag,
+
+        event.clientX,
+
+        event.clientY
+      );
+
+      S.dragging=null;
+
+      releaseDragCapture(drag);
+
+      if(!drag.moved){
+
+        const elapsed=
+          performance.now()-drag.started;
+
+        /*
+          长按但没有移动时，不误判为吃蛋糕。
+        */
+
+        if(elapsed<750){
+
+          tapCake(drag.piece);
+        }
+
+        return;
+      }
+
+      if(
+        !canPlay() ||
+        S.feeding
+      ){
+
+        returnPlate(drag);
+
+        return;
+      }
+
+      const target=detectRecipient(
+
+        event.clientX,
+
+        event.clientY,
+
+        drag.piece
+      );
+
+      if(target){
+
+        deliverCake(
+          drag,target
+        );
+
+      }else{
+
+        returnPlate(drag);
+      }
+
+    },{passive:false}
+  );
+
+  function cancelDrag(){
+
+    const drag=S.dragging;
+
+    if(!drag) return;
+
+    S.dragging=null;
+
+    releaseDragCapture(drag);
+
+    clearDragVisual(drag.piece);
+  }
+
+  window.addEventListener(
+    "pointercancel",event=>{
+
+      if(
+        S.dragging &&
+        S.dragging.id===event.pointerId
+      ){
+
+        cancelDrag();
+      }
+    }
+  );
+
+  window.addEventListener(
+    "resize",cancelDrag,
+    {passive:true}
+  );
+
+  window.addEventListener(
+    "blur",cancelDrag
+  );
+
+  document.addEventListener(
+    "visibilitychange",()=>{
+
+      if(document.hidden){
+
+        cancelDrag();
+      }
+    }
+  );
+
+  /* ==========================================
+     分享奖励
+  ========================================== */
+
+  function showSharingReward(){
+
+    collectedRewards.set(
+      "cakeSharing",
+      sharingReward
+    );
+
+    showPanel(`
+
+      <div style="
+        font-size:46px;
+        margin:0 auto 10px;
+      ">🍰</div>
+
+      <h2>给好孩子的奖励^^</h2>
+
+      ${rewardMarkup(sharingReward.code)}
+
+      <div class="actions">
+
+        <button id="wcReceiveReward"
+                class="primary">
+
+          收下奖励
+
+        </button>
+
+      </div>
+    `);
+
+    wireCopyButtons();
+
+    $("wcReceiveReward").onclick=
+      closeDialog;
+
+    sound("reward");
+
+    dialogLater(190,()=>{
+
+      const p=centerOf($("dialog"));
+
+      burst(
+        p.x,p.y-30,27
+      );
+    });
+  }
+
+  /* ==========================================
+     消耗一份蛋糕
+  ========================================== */
+
+  
+
+
+
+
+
+  /* ==========================================
+     1. 盘子堆设置
+  ========================================== */
+
+  
+
+
+
+  /* ==========================================
+     1. 脏盘子素材
+
+     延续原来的蓝白色瓷盘、
+     金色盘沿、蛋糕碎屑和奶油。
+  ========================================== */
+
+  const wc4PlateAsset=
+    svgGroup("wc4DirtyPlateAsset");
+
+  wc4PlateAsset.innerHTML=`
+
+    <use href="#wcPlateAsset"/>
+
+    <g opacity=".91">
+
+      <ellipse cx="45" cy="95.2"
+               rx="6.8" ry="1.7"
+               fill="#d6b489"
+               opacity=".22"/>
+
+      <path d="M39 94
+               Q43 91 49 94
+               Q50 96 44 96
+               Q40 96 39 94Z"
+            fill="#f7e4c7"
+            opacity=".79"/>
+
+      <path d="M66 87
+               Q72 85 81 89
+               Q74 91 66 89Z"
+            fill="#eaa7bd"
+            opacity=".63"/>
+
+      <path d="M65 88
+               Q72 87 76 89"
+            fill="none"
+            stroke="#fff7f8"
+            stroke-width="1.5"
+            stroke-linecap="round"/>
+
+      <path d="M48 86
+               Q52 82 57 85
+               Q62 87 55 90
+               Q49 91 48 86Z"
+            fill="#fffdf7"
+            stroke="#e5dceb"
+            stroke-width=".7"/>
+
+      ${ellipse(
+        52,85.5,2.5,1.1,
+        "#ffffff",.94
+      )}
+
+      ${circle(35,89,1.65,"#d7a76e")}
+
+      ${circle(43,94,1.85,"#d6ab76")}
+
+      ${circle(54,98,1.18,"#e4bd84")}
+
+      ${circle(72,92,1.45,"#eca2b8")}
+
+      ${circle(63,90,1.36,"#c99965")}
+
+      ${circle(80,95,1.05,"#b6a1d8")}
+
+      ${circle(58,93,1.1,"#ebc58b")}
+
+      <path d="M84 88Q88 85 91 88"
+            fill="none"
+            stroke="#f7e9ce"
+            stroke-width="2"
+            stroke-linecap="round"/>
+
+    </g>
+  `;
+
+  $("assets").appendChild(
+    wc4PlateAsset
+  );
+
+  /* ==========================================
+     2. 判断四个盘子是否已经全部收走
+  ========================================== */
+
+  function wc4AllPlatesStored(){
+
+    return (
+
+      S.pieces.length===4 &&
+
+      S.pieces.every(piece=>
+
+        piece.used===true &&
+
+        piece.wc4DishState==="stored"
+
+      )
+    );
+  }
+
+  /* ==========================================
+     3. 收完盘子后恢复蛋糕刀
+  ========================================== */
+
+  function wc4RefreshKnife(){
+
+    if(S.phase!=="served") return;
+
+    if(!wc4AllPlatesStored()){
+
+      setKnifeAvailable(false);
+
+      return;
+    }
+
+    /*
+      最后一个盘子完全移出屏幕后，
+      才可以开始下一次切割。
+    */
+
+    S.phase="ready";
+
+    plates.hidden=true;
+
+    setKnifeAvailable(true);
+
+    motion($("wcKnifeArt"),[
+
+      {
+        transform:
+          "translateY(0) scale(1)"
+      },
+
+      {
+        offset:.43,
+
+        transform:
+          "translateY(-4px) scale(1.035)"
+      },
+
+      {
+        offset:.75,
+
+        transform:
+          "translateY(1px) scale(.99)"
+      },
+
+      {
+        transform:
+          "translateY(0) scale(1)"
+      }
+
+    ],490,spring);
+  }
+
+  /* ==========================================
+     4. 新版收盘子动画
+
+     不再创建盘子堆。
+     直接把脏盘子移动到屏幕之外。
+  ========================================== */
+
+  async function wc4CollectPlate(
+    piece,button
+  ){
+
+    if(
+
+      !canPlay() ||
+
+      S.phase!=="served" ||
+
+      S.feeding ||
+
+      S.dragging ||
+
+      !S.pieces.includes(piece) ||
+
+      !piece.used ||
+
+      piece.wc4DishState!=="dirty"
+
+    ) return;
+
+    /*
+      每个盘子分别管理状态。
+
+      不锁定整个页面，
+      可以连续点击多个盘子。
+    */
+
+    piece.wc4DishState="moving";
+
+    button.disabled=true;
+
+    button.classList.add(
+      "wc4Flying"
+    );
+
+    piece.seat.classList.add(
+      "wc4Collecting"
+    );
+
+    try{
+
+      const rect=
+        button.getBoundingClientRect();
+
+      /*
+        前两个向左滑出，
+        后两个向右滑出。
+      */
+
+      const direction=
+
+        piece.index<2 ? -1 : 1;
+
+      const screenWidth=Math.max(
+
+        document.documentElement.clientWidth,
+
+        window.innerWidth
+      );
+
+      /*
+        根据盘子的实际位置计算移动距离。
+
+        额外预留足够空间，
+        确保盘沿和阴影也能完全移出屏幕。
+      */
+
+      const margin=Math.max(
+
+        36,
+
+        rect.width*.42
+      );
+
+      const dx=direction<0
+
+        ? -rect.right-margin
+
+        : screenWidth-rect.left+margin;
+
+      const distance=Math.abs(dx);
+
+      const lift=Math.min(
+
+        21,
+
+        Math.max(
+
+          11,
+
+          rect.height*.17
+        )
+      );
+
+      const duration=reducedMotion
+
+        ? 110
+
+        : Math.min(
+
+            550,
+
+            Math.max(
+
+              345,
+
+              285+distance*.42
+            )
+          );
+
+      const rotation=direction*8;
+
+      sound("tap");
+
+      if(reducedMotion){
+
+        await motion(button,[
+
+          {opacity:1},
+
+          {opacity:0}
+
+        ],110,"ease-out","forwards");
+
+      }else{
+
+        await motion(button,[
+
+          /*
+            原地起始
+          */
+
+          {
+            offset:0,
+
+            transform:
+              "translate3d(0,0,0) rotate(0deg) scale(1)"
+          },
+
+          /*
+            轻轻拿起盘子
+          */
+
+          {
+            offset:.18,
+
+            transform:
+
+              `translate3d(
+                ${dx*.038}px,
+                ${-lift*.48}px,
+                0
+              )
+              rotate(${direction*1.8}deg)
+              scale(1.035)`
+          },
+
+          /*
+            顺着自然弧线滑动
+          */
+
+          {
+            offset:.45,
+
+            transform:
+
+              `translate3d(
+                ${dx*.28}px,
+                ${-lift}px,
+                0
+              )
+              rotate(${rotation*.65}deg)
+              scale(1.012)`
+          },
+
+          /*
+            加速离开蛋糕下方
+          */
+
+          {
+            offset:.72,
+
+            transform:
+
+              `translate3d(
+                ${dx*.65}px,
+                ${-lift*.72}px,
+                0
+              )
+              rotate(${rotation}deg)
+              scale(.99)`
+          },
+
+          /*
+            完全滑出屏幕
+          */
+
+          {
+            offset:1,
+
+            transform:
+
+              `translate3d(
+                ${dx}px,
+                ${-lift*.35}px,
+                0
+              )
+              rotate(${rotation*.82}deg)
+              scale(.98)`
+          }
+
+        ],duration,
+
+        "cubic-bezier(.27,.12,.48,.98)",
+
+        "forwards");
+      }
+
+    }catch(error){
+
+      console.error(
+        "收盘子动画异常：",error
+      );
+
+    }finally{
+
+      /*
+        真正删除盘子元素。
+        不保留任何叠放盘子或隐藏素材副本。
+      */
+
+      button.remove();
+
+      piece.seat.classList.remove(
+
+        "wc4Collecting",
+
+        "wcLift"
+      );
+
+      piece.wc4DishState="stored";
+
+      /*
+        检查最后一个盘子是否已经移走。
+      */
+
+      wc4RefreshKnife();
+    }
+  }
+
+  /* ==========================================
+     5. 吃完蛋糕后留下脏盘子
+  ========================================== */
+
+  function wc4CreateDirtyPlate(piece){
+
+    piece.wc4DishState="dirty";
+
+    const button=document.createElement(
+      "button"
+    );
+
+    button.type="button";
+
+    button.className="wc4DirtyPlate";
+
+    button.setAttribute(
+
+      "aria-label",
+
+      "第"+(piece.index+1)+"个空盘子"
+    );
+
+    button.innerHTML=`
+
+      <svg viewBox="0 -5 120 126"
+           xmlns="http://www.w3.org/2000/svg"
+           aria-hidden="true">
+
+        <use href="#wc4DirtyPlateAsset"/>
+
+      </svg>
+    `;
+
+    /*
+      使用新的按钮，不沿用原来的吃蛋糕事件。
+      防止第二口蛋糕刚吃完就误触收盘。
+    */
+
+    button.addEventListener(
+
+      "click",
+
+      event=>{
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+        wc4CollectPlate(
+
+          piece,
+
+          button
+        );
+      }
+    );
+
+    button.addEventListener(
+
+      "contextmenu",
+
+      event=>event.preventDefault()
+    );
+
+    button.addEventListener(
+
+      "dragstart",
+
+      event=>event.preventDefault()
+    );
+
+    piece.button.disabled=true;
+
+    /*
+      保留原来的座位宽度。
+
+      收走其中一个盘子后，
+      其他三个盘子不会突然重新排列。
+    */
+
+    piece.seat.replaceChildren(
+      button
+    );
+
+    const plateArt=
+      button.querySelector("svg");
+
+    motion(plateArt,[
+
+      {
+        opacity:.8,
+
+        transform:
+          "translateY(-2px) scale(.98)"
+      },
+
+      {
+        offset:.64,
+
+        opacity:1,
+
+        transform:
+          "translateY(1px) scale(1.015)"
+      },
+
+      {
+        opacity:1,
+
+        transform:
+          "translateY(0) scale(1)"
+      }
+
+    ],250,spring);
+  }
+
+  /* ==========================================
+     6. 每一块蛋糕的使用和成就判定
+  ========================================== */
+
+  function consumePiece(piece,recipient){
+
+    if(
+
+      !piece ||
+
+      piece.used ||
+
+      !S.pieces.includes(piece)
+
+    ) return;
+
+    /*
+      防止重复结算。
+    */
+
+    piece.used=true;
+
+    piece.finishing=true;
+
+    piece.wc4EatenBySelf=
+
+      recipient==="self";
+
+    piece.wc4Recipient=recipient;
+
+    /*
+      吃完蛋糕不代表已经收完盘子。
+    */
+
+    setKnifeAvailable(false);
+
+    wc4CreateDirtyPlate(piece);
+
+    if(recipient==="self"){
+
+      S.selfEaten++;
+
+      WC_STATS.totalSelf++;
+
+    }else if(
+
+      recipient==="cat" ||
+
+      recipient==="rabbit" ||
+
+      recipient==="moon"
+
+    ){
+
+      /*
+        分享对象可以跨轮累计。
+      */
+
+      S.recipients.add(
+        recipient
+      );
+    }
+
+    /* ========================================
+       小馋猫成就
+
+       不再限制第一轮。
+       只判断本轮的四块蛋糕。
+    ======================================== */
+
+    const wc4ThisRoundAllSelf=
+
+      S.pieces.length===4 &&
+
+      S.pieces.every(item=>
+
+        item.used===true &&
+
+        item.wc4EatenBySelf===true &&
+
+        item.wc4Recipient==="self"
+
+      );
+
+    if(wc4ThisRoundAllSelf){
+
+      WC_STATS.fullRounds++;
+
+      unlockAchievement(
+        "cakeGreedy"
+      );
+    }
+
+    /* ========================================
+       超级大胃袋成就
+
+       保留V3累计机制。
+    ======================================== */
+
+    if(recipient==="self"){
+
+      wcSaveStats();
+
+      wcCheckBigEater();
+    }
+
+    /* ========================================
+       分享成就和奖励
+    ======================================== */
+
+    const everyone=
+
+      S.recipients.has("cat") &&
+
+      S.recipients.has("rabbit") &&
+
+      S.recipients.has("moon");
+
+    if(
+
+      everyone &&
+
+      !S.rewardShown
+
+    ){
+
+      S.rewardShown=true;
+
+      unlockAchievement(
+        "cakeShare"
+      );
+
+      showSharingReward();
+    }
+
+    /*
+      这里不恢复蛋糕刀。
+
+      需要由最后一个盘子的收走动画
+      完成以后才恢复。
+    */
+  }
+
+  /* ==========================================
+     7. 补发旧版本遗漏的小馋猫成就
+  ========================================== */
+
+  function wc4RestoreGreedyAchievement(){
+
+    if(
+
+      WC_STATS.fullRounds<1 ||
+
+      earnedAchievements.has(
+        "cakeGreedy"
+      )
+
+    ) return;
+
+    const restore=()=>{
+
+      if(
+
+        WC_STATS.fullRounds>=1 &&
+
+        !earnedAchievements.has(
+          "cakeGreedy"
+        )
+
+      ){
+
+        unlockAchievement(
+          "cakeGreedy"
+        );
+      }
+    };
+
+    const scene=$("cakeScene");
+
+    if(!scene.hidden){
+
+      restore();
+
+      return;
+    }
+
+    if("MutationObserver" in window){
+
+      const observer=
+        new MutationObserver(()=>{
+
+          if(scene.hidden) return;
+
+          observer.disconnect();
+
+          setTimeout(
+            restore,1000
+          );
+        });
+
+      observer.observe(
+
+        scene,
+
+        {
+          attributes:true,
+
+          attributeFilter:["hidden"]
+        }
+      );
+
+    }else{
+
+      const timer=setInterval(()=>{
+
+        if(scene.hidden) return;
+
+        clearInterval(timer);
+
+        restore();
+
+      },500);
+    }
+  }
+
+  wc4RestoreGreedyAchievement();
+
+
+if(
+    earnedAchievements.has("cakeShare")
+  ){
+
+    collectedRewards.set(
+      "cakeSharing",
+      sharingReward
+    );
+  }
+})();
+
+
+
+
+
+
+
+/* WINTER_SERVING_V4_1_END */
 
 })();
 </script>
